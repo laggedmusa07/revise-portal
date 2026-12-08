@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-ink">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F1218" />
+<title>Mathematics Notes — Revise.</title>
+<meta name="description" content="AS and A2 Mathematics chapter notes: official revision notes plus your own personal notes, saved in your browser." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0F1218',
+          panel: '#171B23',
+          line: '#272D38',
+          fg: '#E8EAED',
+          muted: '#9AA3B2',
+          hi: '#F2C94C',
+        },
+        fontFamily: {
+          sans: ['Geist', 'system-ui', 'sans-serif'],
+          mono: ['Geist Mono', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { -webkit-font-smoothing: antialiased; }
+  .hl { background: linear-gradient(transparent 58%, rgba(242,201,76,0.35) 58%); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .45s ease both; }
+  dialog::backdrop { background: rgba(5, 7, 10, 0.72); backdrop-filter: blur(4px); }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] > summary .chev { transform: rotate(180deg); }
+</style>
+</head>
+<body class="bg-ink text-fg font-sans min-h-screen">
+
+<header class="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
+  <div class="mx-auto max-w-6xl flex items-center justify-between gap-4 px-4 py-3 md:px-6">
+    <a href="index.html" class="inline-flex items-center gap-2 rounded-lg px-2 py-1 -ml-2 text-sm text-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 transition">
+      <span aria-hidden="true">&larr;</span> Back to Home
+    </a>
+    <p class="text-sm font-semibold tracking-tight">Revise<span class="text-hi">.</span> <span class="text-muted font-normal">/</span> Mathematics</p>
+  </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
+
+  <section class="pt-10 md:pt-14 rise">
+    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · MAT</p>
+    <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <h1 class="text-4xl md:text-6xl font-semibold tracking-tight"><span class="hl">Mathematics</span></h1>
+      <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
+        + Add Note
+      </button>
+    </div>
+    <p class="mt-4 max-w-xl text-muted leading-relaxed text-pretty">
+      Choose your level, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
+    </p>
+  </section>
+
+  <!-- Level selector -->
+  <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose level">
+    <div role="tablist" aria-label="Level" class="grid grid-cols-2 gap-3 md:max-w-xl">
+      <button role="tab" id="tab-AS" data-level="AS" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Year 1</span>
+        <span class="mt-1 text-xl md:text-2xl font-semibold">AS Level</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-A2" data-level="A2" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Year 2</span>
+        <span class="mt-1 text-xl md:text-2xl font-semibold">A2 Level</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Chapters -->
+  <section class="mt-10" aria-labelledby="chaptersHeading">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="chaptersHeading" class="text-lg font-semibold">Chapters</h2>
+      <button id="toggleAll" class="text-sm text-muted hover:text-fg underline-offset-4 hover:underline">Expand all</button>
+    </div>
+    <div id="chapterList" role="tabpanel" class="mt-4 flex flex-col gap-3"></div>
+  </section>
+</main>
+
+<!-- Add Note modal -->
+<dialog id="noteDialog" aria-labelledby="noteDialogTitle" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-line bg-panel p-0 text-fg">
+  <form id="noteForm" class="flex flex-col gap-4 p-6" novalidate>
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 id="noteDialogTitle" class="text-lg font-semibold">Add a personal note</h2>
+        <p class="text-sm text-muted leading-relaxed">Only you can see this — it&apos;s saved in this browser.</p>
+      </div>
+      <button type="button" data-close class="rounded-md p-1 text-muted hover:text-fg" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="noteTitle" class="text-sm font-medium">Title</label>
+      <input id="noteTitle" required maxlength="80" placeholder="e.g. Projectile tips" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for="noteChapter" class="text-sm font-medium">Chapter</label>
+      <select id="noteChapter" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for="noteContent" class="text-sm font-medium">Content</label>
+      <textarea id="noteContent" required rows="7" maxlength="10000" placeholder="Write your note…" class="resize-y rounded-lg border border-line bg-ink px-3 py-2 text-sm leading-relaxed placeholder:text-muted focus:border-hi focus:outline-none"></textarea>
+    </div>
+
+    <p id="noteError" role="alert" class="hidden text-sm text-hi"></p>
+
+    <div class="flex gap-2 pt-1">
+      <button type="button" data-close class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
+      <button type="submit" class="flex-1 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Save note</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Delete confirm -->
+<dialog id="confirmDialog" aria-labelledby="confirmTitle" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-line bg-panel p-0 text-fg">
+  <div class="flex flex-col gap-4 p-6">
+    <h2 id="confirmTitle" class="text-lg font-semibold">Delete this note?</h2>
+    <p class="text-sm text-muted leading-relaxed" id="confirmText"></p>
+    <div class="flex gap-2">
+      <button type="button" id="confirmCancel" class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
+      <button type="button" id="confirmOk" class="flex-1 rounded-lg bg-fg px-4 py-2 text-sm font-medium text-ink hover:bg-hi">Delete</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-line bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
+
+<script>
+/* =========================================================
+   EDIT HERE: chapters for each level.
+   `id` must be unique and is used to link ADMIN_NOTES.
+   ========================================================= */
+const CHAPTERS = {
+  AS: [
+    { id: 'as-quadratics',  title: 'Quadratics' },
+    { id: 'as-functions',   title: 'Functions' },
+    { id: 'as-coordinate',  title: 'Coordinate Geometry' },
+    { id: 'as-trig',        title: 'Circular Measure & Trigonometry' },
+    { id: 'as-series',      title: 'Series' },
+    { id: 'as-diff',        title: 'Differentiation' },
+    { id: 'as-integration', title: 'Integration' },
+  ],
+  A2: [
+    { id: 'a2-algebra',     title: 'Algebra & Partial Fractions' },
+    { id: 'a2-logs',        title: 'Logarithms & Exponentials' },
+    { id: 'a2-trig',        title: 'Further Trigonometry' },
+    { id: 'a2-calculus',    title: 'Further Calculus' },
+    { id: 'a2-numerical',   title: 'Numerical Methods' },
+    { id: 'a2-vectors',     title: 'Vectors' },
+    { id: 'a2-complex',     title: 'Complex Numbers' },
+  ],
+};
+
+/* =========================================================
+   EDIT HERE: official notes. Visible to everyone, read-only.
+   level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
+   ========================================================= */
+const ADMIN_NOTES = [
+  { id: 'adm-1', level: 'AS', chapter: 'as-quadratics', title: 'Discriminant & Completing the Square',
+    content: `For ax² + bx + c = 0, x = (−b ± √(b² − 4ac)) / 2a.\n\nDiscriminant b² − 4ac:\n• > 0 → two distinct real roots\n• = 0 → one repeated root\n• < 0 → no real roots\n\nCompleted square: a(x + p)² + q has vertex at (−p, q).` },
+  { id: 'adm-2', level: 'AS', chapter: 'as-functions', title: 'Composite & Inverse Functions',
+    content: `fg(x) means apply g first, then f.\n\nAn inverse exists only for one-one functions.\nTo find f⁻¹: write y = f(x), swap x and y, rearrange for y.\nThe domain of f⁻¹ is the range of f; graphs reflect in y = x.` },
+  { id: 'adm-3', level: 'AS', chapter: 'as-coordinate', title: 'Lines & Circles',
+    content: `Gradient m = (y₂ − y₁)/(x₂ − x₁); y − y₁ = m(x − x₁).\nPerpendicular gradients: m₁ × m₂ = −1.\nMidpoint: ((x₁ + x₂)/2, (y₁ + y₂)/2).\n\nCircle: (x − a)² + (y − b)² = r², centre (a, b).\nA tangent is perpendicular to the radius at the point of contact.` },
+  { id: 'adm-4', level: 'AS', chapter: 'as-trig', title: 'Radians & Identities',
+    content: `Arc length s = rθ; sector area A = ½r²θ (θ in radians).\n\nsin²θ + cos²θ = 1\ntan θ = sin θ / cos θ\n\nFind all solutions in the given interval using the graph or CAST diagram.` },
+  { id: 'adm-5', level: 'AS', chapter: 'as-series', title: 'Binomial, AP & GP',
+    content: `(a + b)ⁿ = Σ ⁿCᵣ aⁿ⁻ʳ bʳ\n\nArithmetic: uₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d]\nGeometric: uₙ = arⁿ⁻¹; Sₙ = a(1 − rⁿ)/(1 − r)\nSum to infinity (|r| < 1): S∞ = a/(1 − r)` },
+  { id: 'adm-6', level: 'AS', chapter: 'as-diff', title: 'Differentiation Rules',
+    content: `d/dx(xⁿ) = nxⁿ⁻¹\nChain rule: dy/dx = dy/du × du/dx\n\nStationary points: dy/dx = 0.\nd²y/dx² > 0 → minimum; < 0 → maximum.\n\nTangent gradient = dy/dx; normal gradient = −1 / (dy/dx).` },
+  { id: 'adm-7', level: 'AS', chapter: 'as-integration', title: 'Integration Basics',
+    content: `∫xⁿ dx = xⁿ⁺¹/(n + 1) + C (n ≠ −1)\n∫(ax + b)ⁿ dx = (ax + b)ⁿ⁺¹ / [a(n + 1)] + C\n\nArea under curve: ∫ₐᵇ y dx\nVolume of revolution about x-axis: π∫ₐᵇ y² dx` },
+  { id: 'adm-8', level: 'A2', chapter: 'a2-logs', title: 'Log Laws',
+    content: `log a + log b = log ab\nlog a − log b = log (a/b)\nlog aⁿ = n log a\n\nln and eˣ are inverses: ln(eˣ) = x.\nLinearise y = axⁿ as ln y = ln a + n ln x.` },
+  { id: 'adm-9', level: 'A2', chapter: 'a2-calculus', title: 'Product, Quotient & By Parts',
+    content: `Product: (uv)′ = u′v + uv′\nQuotient: (u/v)′ = (u′v − uv′)/v²\n\nd/dx(eˣ) = eˣ, d/dx(ln x) = 1/x\nd/dx(sin x) = cos x, d/dx(cos x) = −sin x\n\nBy parts: ∫u dv = uv − ∫v du` },
+  { id: 'adm-10', level: 'A2', chapter: 'a2-complex', title: 'Complex Numbers',
+    content: `i² = −1; z = x + iy.\nModulus |z| = √(x² + y²); argument arg z = θ with −π < θ ≤ π.\nPolar form: z = r(cos θ + i sin θ) = re^{iθ}.\n\n|z₁z₂| = |z₁||z₂|, arg(z₁z₂) = arg z₁ + arg z₂.\nComplex roots of real polynomials come in conjugate pairs.` },
+];
+
+/* ---------- Storage (per-visitor key) ---------- */
+const VISITOR_KEY = 'revise.visitorId';
+function getVisitorId() {
+  try {
+    let id = localStorage.getItem(VISITOR_KEY);
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+      localStorage.setItem(VISITOR_KEY, id);
+    }
+    return id;
+  } catch { return 'anonymous'; }
+}
+const NOTES_KEY = `revise.math.notes.${getVisitorId()}`;
+const LEVEL_KEY = 'revise.math.level';
+
+function loadMyNotes() {
+  try { const v = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+function saveMyNotes() {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(myNotes)); } catch {}
+}
+
+let myNotes = loadMyNotes();
+let level = (() => {
+  const fromHash = location.hash.replace('#', '').toUpperCase();
+  if (fromHash === 'AS' || fromHash === 'A2') return fromHash;
+  try { const s = localStorage.getItem(LEVEL_KEY); if (s === 'AS' || s === 'A2') return s; } catch {}
+  return 'AS';
+})();
+const openChapters = new Set();
+
+/* ---------- Helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chapterById = (id) => [...CHAPTERS.AS.map((c) => ({ ...c, level: 'AS' })), ...CHAPTERS.A2.map((c) => ({ ...c, level: 'A2' }))].find((c) => c.id === id);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.style.opacity = '0'), 2200);
+}
+
+function downloadNote(note, source) {
+  const ch = chapterById(note.chapter);
+  const header = [
+    note.title,
+    `Mathematics · ${ch ? ch.level + ' Level · ' + ch.title : ''}`,
+    source === 'admin' ? 'Official note — Revise.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
+    '─'.repeat(40),
+    '',
+  ].join('\n');
+  const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `math-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Download started');
+}
+
+/* ---------- Rendering ---------- */
+const icons = {
+  download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>`,
+  trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`,
+  lock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+};
+
+function noteItem(note, source) {
+  const isAdmin = source === 'admin';
+  return `
+  <li class="rounded-xl border border-line bg-ink">
+    <details class="group">
+      <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
+        <span class="min-w-0">
+          <span class="block truncate text-sm font-medium">${esc(note.title)}</span>
+          <span class="block text-xs text-muted">${isAdmin ? 'Official' : 'Added ' + esc(new Date(note.createdAt).toLocaleDateString())}</span>
+        </span>
+        <svg class="chev shrink-0 text-muted transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="border-t border-line px-4 py-4">
+        <p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>
+          ${isAdmin ? '' : `<button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>`}
+        </div>
+      </div>
+    </details>
+  </li>`;
+}
+
+function renderLevelTabs() {
+  document.querySelectorAll('.level-tab').forEach((btn) => {
+    const active = btn.dataset.level === level;
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
+    btn.className = `level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi text-ink' : 'border-line bg-panel text-fg hover:border-muted'}`;
+    const lv = btn.dataset.level;
+    const adminCount = ADMIN_NOTES.filter((n) => n.level === lv).length;
+    const myCount = myNotes.filter((n) => chapterById(n.chapter)?.level === lv).length;
+    const countEl = btn.querySelector('.level-count');
+    countEl.textContent = `${CHAPTERS[lv].length} chapters · ${adminCount + myCount} notes`;
+    countEl.className = `level-count mt-1 text-xs ${active ? 'text-ink/70' : 'text-muted'}`;
+    btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-ink/70' : 'text-muted'}`;
+  });
+}
+
+function renderChapters() {
+  const chapters = CHAPTERS[level];
+  $('chapterList').setAttribute('aria-labelledby', `tab-${level}`);
+  $('chapterList').innerHTML = chapters.map((ch, i) => {
+    const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
+    const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
+    const open = openChapters.has(ch.id);
+    return `
+    <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
+      <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
+        <span class="font-mono text-sm text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
+          <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
+        </span>
+        <svg class="chev shrink-0 text-muted transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+
+      <div class="grid gap-6 border-t border-line px-5 py-5 md:grid-cols-2">
+        <section aria-label="Official notes for ${esc(ch.title)}">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-semibold">Official Notes</h3>
+            <span class="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
+          </div>
+          ${admin.length
+            ? `<ul class="mt-3 flex flex-col gap-2">${admin.map((n) => noteItem(n, 'admin')).join('')}</ul>`
+            : `<p class="mt-3 rounded-xl border border-dashed border-line px-4 py-5 text-sm text-muted">Official notes for this chapter are coming soon.</p>`}
+        </section>
+
+        <section aria-label="My notes for ${esc(ch.title)}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-semibold">My Notes</h3>
+              <span class="rounded-full border border-hi/50 px-2 py-0.5 text-[11px] text-hi">Personal</span>
+            </div>
+            <button data-add-to="${ch.id}" class="text-xs text-muted hover:text-hi transition">+ Add Note</button>
+          </div>
+          ${mine.length
+            ? `<ul class="mt-3 flex flex-col gap-2">${mine.map((n) => noteItem(n, 'mine')).join('')}</ul>`
+            : `<button data-add-to="${ch.id}" class="mt-3 w-full rounded-xl border border-dashed border-line px-4 py-5 text-left text-sm text-muted hover:border-hi/60 hover:text-fg transition">No personal notes yet. <span class="text-hi">Add one</span></button>`}
+        </section>
+      </div>
+    </details>`;
+  }).join('');
+  updateToggleAll();
+}
+
+function updateToggleAll() {
+  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
+  $('toggleAll').textContent = all ? 'Collapse all' : 'Expand all';
+}
+
+function render() {
+  renderLevelTabs();
+  renderChapters();
+}
+
+/* ---------- Level switching ---------- */
+function setLevel(next) {
+  if (next === level) return;
+  level = next;
+  try { localStorage.setItem(LEVEL_KEY, level); } catch {}
+  history.replaceState(null, '', '#' + level.toLowerCase());
+  render();
+}
+document.querySelectorAll('.level-tab').forEach((btn) => {
+  btn.addEventListener('click', () => setLevel(btn.dataset.level));
+  btn.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+      ev.preventDefault();
+      setLevel(level === 'AS' ? 'A2' : 'AS');
+      $(`tab-${level}`).focus();
+    }
+  });
+});
+
+$('toggleAll').addEventListener('click', () => {
+  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
+  CHAPTERS[level].forEach((c) => (all ? openChapters.delete(c.id) : openChapters.add(c.id)));
+  renderChapters();
+});
+
+$('chapterList').addEventListener('toggle', (ev) => {
+  const el = ev.target;
+  if (!el.dataset || !el.dataset.chapter) return;
+  el.open ? openChapters.add(el.dataset.chapter) : openChapters.delete(el.dataset.chapter);
+  updateToggleAll();
+}, true);
+
+/* ---------- Note actions ---------- */
+let pendingDelete = null;
+$('chapterList').addEventListener('click', (ev) => {
+  const dl = ev.target.closest('[data-download]');
+  if (dl) {
+    const list = dl.dataset.source === 'admin' ? ADMIN_NOTES : myNotes;
+    const note = list.find((n) => n.id === dl.dataset.download);
+    if (note) downloadNote(note, dl.dataset.source);
+    return;
+  }
+  const del = ev.target.closest('[data-delete]');
+  if (del) {
+    const note = myNotes.find((n) => n.id === del.dataset.delete);
+    if (!note) return;
+    pendingDelete = note.id;
+    $('confirmText').textContent = `"${note.title}" will be permanently removed from this browser.`;
+    $('confirmDialog').showModal();
+    return;
+  }
+  const add = ev.target.closest('[data-add-to]');
+  if (add) openNoteDialog(add.dataset.addTo);
+});
+
+$('confirmCancel').addEventListener('click', () => $('confirmDialog').close());
+$('confirmOk').addEventListener('click', () => {
+  myNotes = myNotes.filter((n) => n.id !== pendingDelete);
+  saveMyNotes();
+  pendingDelete = null;
+  $('confirmDialog').close();
+  render();
+  toast('Note deleted');
+});
+
+/* ---------- Add note modal ---------- */
+const dialog = $('noteDialog');
+$('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
+  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
+).join('');
+
+function openNoteDialog(chapterId) {
+  $('noteForm').reset();
+  $('noteError').classList.add('hidden');
+  $('noteChapter').value = chapterId || CHAPTERS[level][0].id;
+  dialog.showModal();
+  $('noteTitle').focus();
+}
+$('openAddNote').addEventListener('click', () => openNoteDialog());
+dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+[dialog, $('confirmDialog')].forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
+
+$('noteForm').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const title = $('noteTitle').value.trim();
+  const chapter = $('noteChapter').value;
+  const content = $('noteContent').value.trim();
+  const ch = chapterById(chapter);
+  const problem = !title ? 'Please add a title.' : !ch ? 'Please choose a chapter.' : !content ? 'Please write some content.' : '';
+  if (problem) {
+    $('noteError').textContent = problem;
+    $('noteError').classList.remove('hidden');
+    return;
+  }
+  const id = 'my-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36));
+  myNotes.push({ id, title, chapter, content, createdAt: Date.now() });
+  saveMyNotes();
+  dialog.close();
+  openChapters.add(chapter);
+  if (ch.level !== level) {
+    level = ch.level;
+    try { localStorage.setItem(LEVEL_KEY, level); } catch {}
+    history.replaceState(null, '', '#' + level.toLowerCase());
+  }
+  render();
+  document.querySelector(`[data-chapter="${chapter}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast('Note saved');
+});
+
+/* ---------- Init ---------- */
+openChapters.add(CHAPTERS[level][0].id);
+render();
+</script>
+</body>
+</html>

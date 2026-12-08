@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F1218" />
 <title>Revise. — Student Revision Portal</title>
+<meta name="description" content="Exam countdowns, a daily study planner and subject notes — all in your browser." />
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>
   tailwind.config = {
     theme: {
@@ -28,31 +29,24 @@
 </script>
 <style>
   body { -webkit-font-smoothing: antialiased; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { scrollbar-width: none; }
-  dialog::backdrop { background: rgba(5, 7, 10, 0.72); backdrop-filter: blur(4px); }
   .hl { background: linear-gradient(transparent 58%, rgba(242,201,76,0.35) 58%); }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .rise { animation: rise .5s ease both; }
-  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
   .tick { font-variant-numeric: tabular-nums; }
+  .subject-card:hover .subject-mark, .subject-card:focus-visible .subject-mark { background-size: 100% 100%; }
+  .subject-mark { background: linear-gradient(rgba(242,201,76,0.3), rgba(242,201,76,0.3)) no-repeat 0 85% / 0% 40%; transition: background-size .35s ease; }
 </style>
 </head>
 <body class="bg-ink text-fg font-sans min-h-screen">
 
 <header class="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
   <div class="mx-auto max-w-6xl flex items-center justify-between gap-4 px-4 py-3 md:px-6">
-    <a href="#top" class="flex items-baseline gap-1 text-xl font-semibold tracking-tight">
-      Revise<span class="text-hi">.</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-6 text-sm text-muted" aria-label="Sections">
-      <a href="#planner" class="hover:text-fg transition-colors">Countdown &amp; Planner</a>
+    <a href="#top" class="text-xl font-semibold tracking-tight">Revise<span class="text-hi">.</span></a>
+    <nav class="flex items-center gap-5 text-sm text-muted" aria-label="Sections">
+      <a href="#planner" class="hover:text-fg transition-colors">Planner</a>
       <a href="#notes" class="hover:text-fg transition-colors">Notes</a>
     </nav>
-    <button id="openUpload" class="inline-flex items-center gap-2 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
-      Upload Notes
-    </button>
   </div>
 </header>
 
@@ -61,14 +55,14 @@
   <section class="py-10 md:py-14 rise">
     <p class="font-mono text-xs uppercase tracking-widest text-muted" id="todayLabel"></p>
     <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-balance leading-tight">
-      Every exam, every task, every note — <span class="hl">in one place.</span>
+      Count down, plan the day, <span class="hl">revise smarter.</span>
     </h1>
     <p class="mt-4 max-w-xl text-muted leading-relaxed text-pretty">
-      Track your A-Level countdowns, plan today&apos;s revision, and browse topic summaries shared by students. Everything is saved in your browser — no account needed.
+      Add your exams and today&apos;s study tasks below. Everything is saved in this browser — no account needed.
     </p>
   </section>
 
-  <!-- 1. Countdown & Planner -->
+  <!-- Countdown & Planner -->
   <section id="planner" class="scroll-mt-20 grid gap-6 lg:grid-cols-5" aria-labelledby="plannerHeading">
     <h2 id="plannerHeading" class="sr-only">Exam countdown and daily planner</h2>
 
@@ -78,14 +72,14 @@
           <h3 class="text-lg font-semibold">Exam countdown</h3>
           <p class="text-sm text-muted">Sorted by what&apos;s coming up first.</p>
         </div>
-        <button id="toggleExamForm" aria-expanded="false" aria-controls="examForm" class="rounded-lg border border-line px-3 py-1.5 text-sm text-fg hover:border-muted transition">+ Add exam</button>
+        <button id="toggleExamForm" aria-expanded="false" aria-controls="examForm" class="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-muted transition">+ Add exam</button>
       </div>
 
       <form id="examForm" class="hidden mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
         <label class="sr-only" for="examName">Exam name</label>
         <input id="examName" required maxlength="60" placeholder="e.g. Physics Paper 2" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
         <label class="sr-only" for="examDate">Exam date and time</label>
-        <input id="examDate" type="datetime-local" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm text-fg focus:border-hi focus:outline-none" />
+        <input id="examDate" type="datetime-local" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none" />
         <button class="rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Save</button>
       </form>
 
@@ -97,9 +91,9 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-lg font-semibold">Today&apos;s plan</h3>
-          <p class="text-sm text-muted" id="taskSummary">No tasks yet.</p>
+          <p class="text-sm text-muted" id="taskSummary"></p>
         </div>
-        <button id="clearDone" class="text-sm text-muted hover:text-fg underline-offset-4 hover:underline">Clear done</button>
+        <button id="clearDone" class="hidden text-sm text-muted hover:text-fg underline-offset-4 hover:underline">Clear done</button>
       </div>
 
       <div class="mt-4 h-1.5 w-full rounded-full bg-line overflow-hidden" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
@@ -116,125 +110,52 @@
     </div>
   </section>
 
-  <!-- 2. Notes Repository -->
+  <!-- Notes -->
   <section id="notes" class="scroll-mt-20 py-14 md:py-20" aria-labelledby="notesHeading">
-    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-muted">Repository</p>
-        <h2 id="notesHeading" class="mt-2 text-2xl md:text-3xl font-semibold tracking-tight">Study notes</h2>
-        <p class="mt-2 text-muted text-sm leading-relaxed">Topic summaries with downloadable PDF revision sheets.</p>
-      </div>
-      <div class="relative w-full md:w-72">
-        <label for="search" class="sr-only">Search topics</label>
-        <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Search topics…" class="w-full rounded-lg border border-line bg-panel py-2 pl-9 pr-3 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
-      </div>
-    </div>
+    <p class="font-mono text-xs uppercase tracking-widest text-muted">Notes</p>
+    <h2 id="notesHeading" class="mt-2 text-2xl md:text-3xl font-semibold tracking-tight">Pick a subject</h2>
+    <p class="mt-2 text-sm text-muted leading-relaxed">Each subject opens its own page of topic notes.</p>
 
-    <div id="subjectTabs" role="tablist" aria-label="Subjects" class="no-scrollbar mt-6 -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0"></div>
-
-    <div id="noteGrid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-    <p id="emptyNotes" class="hidden mt-10 text-center text-muted">No topics match your search.</p>
+    <ul id="subjectGrid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
   </section>
 </main>
 
 <footer class="border-t border-line">
   <div class="mx-auto max-w-6xl flex flex-col gap-2 px-4 py-6 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-6">
     <p>Revise<span class="text-hi">.</span> — runs entirely in your browser.</p>
-    <p>Your tasks, exams and uploads are stored locally on this device.</p>
+    <p>Exams and tasks are stored locally on this device.</p>
   </div>
 </footer>
-
-<!-- 3. Upload Modal -->
-<dialog id="uploadDialog" aria-labelledby="uploadTitle" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-panel p-0 text-fg">
-  <form id="uploadForm" class="flex flex-col gap-4 p-6" novalidate>
-    <div class="flex items-start justify-between gap-4">
-      <div>
-        <h2 id="uploadTitle" class="text-lg font-semibold">Upload your notes</h2>
-        <p class="text-sm text-muted leading-relaxed">Share a link to your notes (Google Drive, Dropbox, OneDrive…).</p>
-      </div>
-      <button type="button" id="closeUpload" class="rounded-md p-1 text-muted hover:text-fg" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="flex flex-col gap-1.5">
-      <label for="upName" class="text-sm font-medium">Your name</label>
-      <input id="upName" name="name" required maxlength="40" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none" />
-    </div>
-    <div class="flex flex-col gap-1.5">
-      <label for="upSubject" class="text-sm font-medium">Subject</label>
-      <select id="upSubject" name="subject" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
-    </div>
-    <div class="flex flex-col gap-1.5">
-      <label for="upTopic" class="text-sm font-medium">Topic</label>
-      <input id="upTopic" name="topic" required maxlength="80" placeholder="e.g. Simple Harmonic Motion" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
-    </div>
-    <div class="flex flex-col gap-1.5">
-      <label for="upLink" class="text-sm font-medium">File link</label>
-      <input id="upLink" name="link" type="url" required placeholder="https://…" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
-    </div>
-
-    <p id="uploadError" role="alert" class="hidden text-sm text-hi"></p>
-
-    <div class="flex gap-2 pt-1">
-      <button type="button" id="cancelUpload" class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
-      <button type="submit" class="flex-1 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Submit notes</button>
-    </div>
-  </form>
-</dialog>
 
 <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-line bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
 
 <script>
-const SUBJECTS = ['Physics', 'Math', 'Chemistry', 'Computer Science', 'Biology', 'Accounting', 'Economics'];
-
-const NOTES = [
-  { subject: 'Physics', topic: 'Kinematics & SUVAT', summary: 'Motion with constant acceleration, displacement-time and velocity-time graphs, projectile motion.', points: ['v = u + at, s = ut + ½at², v² = u² + 2as, s = ½(u+v)t', 'Gradient of v–t graph = acceleration; area = displacement', 'Projectiles: resolve horizontally (constant v) and vertically (a = g)'] },
-  { subject: 'Physics', topic: 'Electric Circuits', summary: 'Current, potential difference, resistance, Kirchhoff’s laws and potential dividers.', points: ['V = IR, P = IV = I²R = V²/R', 'Series: R = R1 + R2; Parallel: 1/R = 1/R1 + 1/R2', 'EMF: ε = I(R + r), r is internal resistance', 'Potential divider: Vout = Vin × R2/(R1 + R2)'] },
-  { subject: 'Physics', topic: 'Quantum Phenomena', summary: 'Photoelectric effect, photon energy, energy levels and wave–particle duality.', points: ['E = hf = hc/λ', 'hf = φ + Ek(max)', 'de Broglie wavelength: λ = h/mv', 'Line spectra show discrete energy levels'] },
-  { subject: 'Math', topic: 'Differentiation', summary: 'First principles, chain, product and quotient rules, stationary points and optimisation.', points: ['d/dx(xⁿ) = nxⁿ⁻¹', 'Chain: dy/dx = dy/du × du/dx', 'Product: (uv)′ = u′v + uv′; Quotient: (u/v)′ = (u′v − uv′)/v²', 'Stationary points: dy/dx = 0; use second derivative to classify'] },
-  { subject: 'Math', topic: 'Integration', summary: 'Indefinite and definite integrals, substitution, by parts and area under curves.', points: ['∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1)', 'By parts: ∫u dv = uv − ∫v du', 'Area between curves: ∫(top − bottom) dx', 'Remember + C for indefinite integrals'] },
-  { subject: 'Math', topic: 'Statistics: Normal Distribution', summary: 'Properties of the normal curve, standardising, and hypothesis testing for the mean.', points: ['X ~ N(μ, σ²); Z = (X − μ)/σ', '~68% within 1σ, ~95% within 2σ', 'Sample mean: X̄ ~ N(μ, σ²/n)'] },
-  { subject: 'Chemistry', topic: 'Atomic Structure', summary: 'Sub-atomic particles, electron configuration, ionisation energies and mass spectrometry.', points: ['Fill orbitals: 1s 2s 2p 3s 3p 4s 3d', 'Ionisation energy increases across a period', 'Big jumps in successive IE reveal shells'] },
-  { subject: 'Chemistry', topic: 'Energetics', summary: 'Enthalpy changes, Hess’s law, bond enthalpies and calorimetry.', points: ['q = mcΔT', 'ΔH = Σ(bonds broken) − Σ(bonds formed)', 'Hess: enthalpy change is route-independent'] },
-  { subject: 'Chemistry', topic: 'Organic: Alkenes', summary: 'Electrophilic addition, Markovnikov’s rule, polymerisation and test for unsaturation.', points: ['C=C is an area of high electron density', 'Bromine water decolourises with alkenes', 'Major product forms via more stable carbocation'] },
-  { subject: 'Computer Science', topic: 'Data Structures', summary: 'Arrays, stacks, queues, linked lists, trees, hash tables and graphs.', points: ['Stack: LIFO (push/pop); Queue: FIFO (enqueue/dequeue)', 'Hash table: average O(1) lookup; handle collisions', 'Binary search tree: in-order traversal gives sorted output'] },
-  { subject: 'Computer Science', topic: 'Algorithms & Big O', summary: 'Searching and sorting algorithms with time complexity comparisons.', points: ['Linear search O(n); Binary search O(log n)', 'Bubble/insertion sort O(n²); Merge sort O(n log n)', 'Dijkstra finds shortest path on weighted graphs'] },
-  { subject: 'Computer Science', topic: 'Networking', summary: 'TCP/IP stack, protocols, packet switching and network security.', points: ['Layers: Application, Transport, Internet, Link', 'TCP is reliable/ordered; UDP is fast/connectionless', 'Common protocols: HTTP(S), DNS, SMTP, FTP'] },
-  { subject: 'Biology', topic: 'Cell Biology', summary: 'Eukaryotic vs prokaryotic cells, organelles, microscopy and cell division.', points: ['Mitochondria: aerobic respiration; Ribosomes: protein synthesis', 'Mitosis → 2 identical diploid cells; Meiosis → 4 haploid cells', 'Magnification = image size / actual size'] },
-  { subject: 'Biology', topic: 'Enzymes', summary: 'Lock-and-key and induced fit models, factors affecting rate, inhibition.', points: ['Enzymes lower activation energy', 'High temperature/extreme pH → denaturation', 'Competitive inhibitors bind the active site'] },
-  { subject: 'Biology', topic: 'Genetics & Inheritance', summary: 'DNA structure, protein synthesis, mutations and monohybrid crosses.', points: ['Base pairing: A–T, C–G (A–U in RNA)', 'Transcription in nucleus, translation at ribosome', 'Punnett squares predict genotype ratios'] },
-  { subject: 'Accounting', topic: 'Double-Entry Bookkeeping', summary: 'Debits and credits, ledger accounts and the trial balance.', points: ['Every transaction has equal debit and credit', 'DEAD CLIC: Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital', 'Trial balance checks arithmetic accuracy'] },
-  { subject: 'Accounting', topic: 'Financial Statements', summary: 'Income statement, statement of financial position and adjustments.', points: ['Assets = Liabilities + Equity', 'Gross profit = Revenue − Cost of sales', 'Adjust for accruals, prepayments and depreciation'] },
-  { subject: 'Accounting', topic: 'Ratio Analysis', summary: 'Profitability, liquidity and efficiency ratios for evaluating performance.', points: ['Current ratio = Current assets / Current liabilities', 'Gross margin = Gross profit / Revenue × 100', 'Receivable days = Receivables / Credit sales × 365'] },
-  { subject: 'Economics', topic: 'Supply & Demand', summary: 'Market equilibrium, shifts vs movements, and price elasticity.', points: ['PED = %ΔQd / %ΔP', 'Shift factors: income, tastes, substitutes, complements', 'Excess demand pushes prices up toward equilibrium'] },
-  { subject: 'Economics', topic: 'Market Failure', summary: 'Externalities, public goods, information gaps and government intervention.', points: ['Negative externality: MSC > MPC → overproduction', 'Public goods: non-rival and non-excludable', 'Remedies: taxes, subsidies, regulation, tradable permits'] },
-  { subject: 'Economics', topic: 'Macroeconomic Objectives', summary: 'Growth, inflation, unemployment and balance of payments, with policy tools.', points: ['AD = C + I + G + (X − M)', 'Monetary policy: interest rates; Fiscal: tax & spending', 'Phillips curve: short-run inflation–unemployment trade-off'] },
+const SUBJECTS = [
+  { name: 'Physics', href: 'physics.html', code: 'PHY', blurb: 'Mechanics, electricity, waves, fields and quantum physics.' },
+  { name: 'Chemistry', href: 'chemistry.html', code: 'CHE', blurb: 'Atomic structure, bonding, energetics, kinetics and organic chemistry.' },
+  { name: 'Biology', href: 'biology.html', code: 'BIO', blurb: 'Cells, biological molecules, genetics, ecology and physiology.' },
+  { name: 'Mathematics', href: 'math.html', code: 'MAT', blurb: 'Pure maths, calculus, statistics and mechanics.' },
+  { name: 'Computer Science', href: 'computer-science.html', code: 'CSC', blurb: 'Algorithms, data structures, programming, networks and systems.' },
 ];
 
-const DEFAULT_EXAMS = [];
-
-const DEFAULT_TASKS = [];
-
 const store = {
-  get(key, fallback) {
-    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+  get(key) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch { return []; }
   },
   set(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
   },
 };
 
-let exams = store.get('revise.exams', DEFAULT_EXAMS);
-let tasks = store.get('revise.tasks', DEFAULT_TASKS);
-let uploads = store.get('revise.uploads', []);
-let activeSubject = 'All';
-let query = '';
+const EXAMS_KEY = 'revise.v2.exams';
+const TASKS_KEY = 'revise.v2.tasks';
+let exams = store.get(EXAMS_KEY);
+let tasks = store.get(TASKS_KEY);
 
 const $ = (id) => document.getElementById(id);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
 
 function toast(msg) {
   const t = $('toast');
@@ -249,62 +170,74 @@ $('todayLabel').textContent = new Date().toLocaleDateString(undefined, { weekday
 /* ---------- Countdown ---------- */
 function diff(dateStr) {
   const ms = new Date(dateStr) - Date.now();
-  if (ms <= 0) return null;
+  if (!(ms > 0)) return null;
   const s = Math.floor(ms / 1000);
   return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
 }
-const pad = (n) => String(n).padStart(2, '0');
-const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + new Date(d).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+const fmtDate = (d) => {
+  const date = new Date(d);
+  return date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+};
 
-function sortedExams() {
-  return [...exams].sort((a, b) => new Date(a.date) - new Date(b.date));
+function setExamForm(open) {
+  $('examForm').classList.toggle('hidden', !open);
+  $('toggleExamForm').setAttribute('aria-expanded', String(open));
+  if (open) $('examName').focus();
 }
 
-function renderExams() {
-  const list = sortedExams();
-  const upcoming = list.filter((e) => diff(e.date));
-  const next = upcoming[0];
+const removeIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
 
-  $('nextExam').innerHTML = next ? `
-    <div class="rounded-xl border border-hi/40 bg-ink p-5">
-      <div class="flex items-center justify-between gap-2">
-        <p class="font-mono text-xs uppercase tracking-widest text-hi">Next up</p>
+function renderExams() {
+  const list = [...exams].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const next = list.find((e) => diff(e.date));
+
+  if (!exams.length) {
+    $('nextExam').innerHTML = `
+      <div class="rounded-xl border border-dashed border-line p-8 text-center">
+        <p class="font-mono tick text-4xl font-semibold text-line">--:--:--</p>
+        <p class="mt-3 text-sm text-muted">No exams yet. Add your first exam to start a countdown.</p>
+        <button data-open-exam class="mt-4 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Add an exam</button>
+      </div>`;
+  } else if (next) {
+    $('nextExam').innerHTML = `
+      <div class="rounded-xl border border-hi/40 bg-ink p-5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-mono text-xs uppercase tracking-widest text-hi">Next up</p>
+          <button data-remove-exam="${esc(next.id)}" class="rounded p-1 text-muted hover:text-fg" aria-label="Remove ${esc(next.name)}">${removeIcon}</button>
+        </div>
+        <p class="mt-1 text-lg font-medium">${esc(next.name)}</p>
         <p class="text-xs text-muted">${esc(fmtDate(next.date))}</p>
-      </div>
-      <p class="mt-2 text-lg font-medium">${esc(next.name)}</p>
-      <div class="mt-4 grid grid-cols-4 gap-2 md:gap-3" data-countdown="${esc(next.id)}" aria-live="off"></div>
-    </div>` : `<div class="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">No upcoming exams. Add one to start a countdown.</div>`;
+        <div class="mt-4 grid grid-cols-4 gap-2 md:gap-3" data-countdown="${esc(next.id)}"></div>
+      </div>`;
+  } else {
+    $('nextExam').innerHTML = `<div class="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">All your exams are done. Well done!</div>`;
+  }
 
   $('examList').innerHTML = list.filter((e) => e !== next).map((e) => {
     const past = !diff(e.date);
     return `
-    <li class="group flex items-center justify-between gap-3 rounded-xl border border-line bg-ink px-4 py-3 ${past ? 'opacity-50' : ''}">
+    <li class="flex items-center justify-between gap-3 rounded-xl border border-line bg-ink px-4 py-3 ${past ? 'opacity-50' : ''}">
       <div class="min-w-0">
         <p class="truncate text-sm font-medium">${esc(e.name)}</p>
         <p class="text-xs text-muted">${esc(fmtDate(e.date))}</p>
       </div>
       <div class="flex items-center gap-2">
-        <span class="font-mono tick text-sm ${past ? 'text-muted' : 'text-fg'}" data-days="${esc(e.id)}"></span>
-        <button data-remove-exam="${esc(e.id)}" class="rounded p-1 text-muted hover:text-fg" aria-label="Remove ${esc(e.name)}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <span class="font-mono tick text-sm" data-days="${esc(e.id)}"></span>
+        <button data-remove-exam="${esc(e.id)}" class="rounded p-1 text-muted hover:text-fg" aria-label="Remove ${esc(e.name)}">${removeIcon}</button>
       </div>
     </li>`;
   }).join('');
-
-  if (next) {
-    $('nextExam').insertAdjacentHTML('beforeend', `<div class="mt-3 flex justify-end"><button data-remove-exam="${esc(next.id)}" class="text-xs text-muted hover:text-fg">Remove</button></div>`);
-  }
   tick();
 }
 
 function tick() {
+  let stale = false;
   document.querySelectorAll('[data-countdown]').forEach((el) => {
     const e = exams.find((x) => x.id === el.dataset.countdown);
     const t = e && diff(e.date);
-    if (!t) return renderExams();
+    if (!t) { stale = true; return; }
     el.innerHTML = [['Days', t.d], ['Hrs', pad(t.h)], ['Min', pad(t.m)], ['Sec', pad(t.s)]].map(([l, v]) => `
-      <div class="rounded-lg bg-panel border border-line px-2 py-3 text-center">
+      <div class="rounded-lg border border-line bg-panel px-2 py-3 text-center">
         <div class="font-mono tick text-2xl sm:text-4xl font-semibold ${l === 'Days' ? 'text-hi' : 'text-fg'}">${v}</div>
         <div class="mt-1 text-[11px] uppercase tracking-wider text-muted">${l}</div>
       </div>`).join('');
@@ -313,16 +246,13 @@ function tick() {
     const e = exams.find((x) => x.id === el.dataset.days);
     const t = e && diff(e.date);
     el.textContent = t ? `${t.d}d ${pad(t.h)}h` : 'Done';
+    el.classList.toggle('text-muted', !t);
   });
+  if (stale) renderExams();
 }
 setInterval(tick, 1000);
 
-$('toggleExamForm').addEventListener('click', (ev) => {
-  const form = $('examForm');
-  const open = form.classList.toggle('hidden') === false;
-  ev.currentTarget.setAttribute('aria-expanded', String(open));
-  if (open) $('examName').focus();
-});
+$('toggleExamForm').addEventListener('click', () => setExamForm($('examForm').classList.contains('hidden')));
 
 $('examForm').addEventListener('submit', (ev) => {
   ev.preventDefault();
@@ -331,201 +261,91 @@ $('examForm').addEventListener('submit', (ev) => {
   if (!name || !date) return;
   if (!diff(date)) return toast('Pick a date in the future');
   exams.push({ id: uid(), name, date });
-  store.set('revise.exams', exams);
+  store.set(EXAMS_KEY, exams);
   ev.target.reset();
-  ev.target.classList.add('hidden');
-  $('toggleExamForm').setAttribute('aria-expanded', 'false');
+  setExamForm(false);
   renderExams();
   toast('Exam added');
 });
 
 document.addEventListener('click', (ev) => {
+  if (ev.target.closest('[data-open-exam]')) return setExamForm(true);
   const btn = ev.target.closest('[data-remove-exam]');
   if (!btn) return;
   exams = exams.filter((e) => e.id !== btn.dataset.removeExam);
-  store.set('revise.exams', exams);
+  store.set(EXAMS_KEY, exams);
   renderExams();
 });
 
-/* ---------- Planner ---------- */
+/* ---------- Today's plan ---------- */
 function renderTasks() {
   const done = tasks.filter((t) => t.done).length;
   const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
   $('progressBar').style.width = pct + '%';
   $('progressWrap').setAttribute('aria-valuenow', String(pct));
-  $('taskSummary').textContent = tasks.length ? `${done} of ${tasks.length} done${done === tasks.length ? ' — nice work.' : ''}` : 'No tasks yet. Add your first one below.';
+  $('clearDone').classList.toggle('hidden', done === 0);
+  $('taskSummary').textContent = tasks.length
+    ? `${done} of ${tasks.length} done${done === tasks.length ? ' — nice work.' : ''}`
+    : 'No tasks yet. Add your first one below.';
 
   $('taskList').innerHTML = tasks.map((t) => `
     <li class="group flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-ink">
       <input type="checkbox" id="task-${esc(t.id)}" data-toggle="${esc(t.id)}" ${t.done ? 'checked' : ''} class="h-4 w-4 shrink-0 cursor-pointer accent-[#F2C94C]" />
       <label for="task-${esc(t.id)}" class="flex-1 cursor-pointer text-sm leading-relaxed ${t.done ? 'text-muted line-through' : 'text-fg'}">${esc(t.text)}</label>
-      <button data-delete="${esc(t.id)}" class="rounded p-1 text-muted opacity-100 md:opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-fg transition" aria-label="Delete task: ${esc(t.text)}">
+      <button data-delete="${esc(t.id)}" class="rounded p-1 text-muted md:opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-fg transition" aria-label="Delete task: ${esc(t.text)}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
       </button>
     </li>`).join('');
 }
 
-function addTask() {
-  const input = $('taskInput');
-  const text = input.value.trim();
-  if (!text) return;
-  tasks.push({ id: uid(), text, done: false });
-  store.set('revise.tasks', tasks);
-  input.value = '';
-  renderTasks();
-}
-
-$('taskForm').addEventListener('submit', (ev) => { ev.preventDefault(); addTask(); });
 $('taskInput').addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' && (ev.isComposing || ev.keyCode === 229)) ev.preventDefault();
 });
-
+$('taskForm').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const text = $('taskInput').value.trim();
+  if (!text) return;
+  tasks.push({ id: uid(), text, done: false });
+  store.set(TASKS_KEY, tasks);
+  $('taskInput').value = '';
+  renderTasks();
+});
 $('taskList').addEventListener('change', (ev) => {
   const id = ev.target.dataset.toggle;
   if (!id) return;
   tasks = tasks.map((t) => (t.id === id ? { ...t, done: ev.target.checked } : t));
-  store.set('revise.tasks', tasks);
+  store.set(TASKS_KEY, tasks);
   renderTasks();
 });
 $('taskList').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-delete]');
   if (!btn) return;
   tasks = tasks.filter((t) => t.id !== btn.dataset.delete);
-  store.set('revise.tasks', tasks);
+  store.set(TASKS_KEY, tasks);
   renderTasks();
 });
 $('clearDone').addEventListener('click', () => {
   tasks = tasks.filter((t) => !t.done);
-  store.set('revise.tasks', tasks);
+  store.set(TASKS_KEY, tasks);
   renderTasks();
 });
 
 /* ---------- Notes ---------- */
-function renderTabs() {
-  const tabs = ['All', ...SUBJECTS];
-  const counts = (s) => [...NOTES, ...uploads].filter((n) => s === 'All' || n.subject === s).length;
-  $('subjectTabs').innerHTML = tabs.map((s) => {
-    const active = s === activeSubject;
-    return `<button role="tab" aria-selected="${active}" data-subject="${esc(s)}" class="shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm transition ${active ? 'border-hi bg-hi text-ink font-medium' : 'border-line text-muted hover:text-fg hover:border-muted'}">${esc(s)} <span class="font-mono text-xs ${active ? 'text-ink/70' : 'text-muted'}">${counts(s)}</span></button>`;
-  }).join('');
-}
-
-function renderNotes() {
-  const all = [...uploads.map((u) => ({ ...u, community: true })), ...NOTES];
-  const q = query.toLowerCase();
-  const items = all.filter((n) =>
-    (activeSubject === 'All' || n.subject === activeSubject) &&
-    (!q || n.topic.toLowerCase().includes(q) || (n.summary || '').toLowerCase().includes(q) || n.subject.toLowerCase().includes(q))
-  );
-  $('emptyNotes').classList.toggle('hidden', items.length > 0);
-
-  $('noteGrid').innerHTML = items.map((n) => {
-    const idx = NOTES.indexOf(NOTES.find((x) => x.topic === n.topic && x.subject === n.subject && !n.community));
-    return `
-    <article class="flex flex-col rounded-2xl border border-line bg-panel p-5 transition hover:border-muted">
-      <div class="flex items-center justify-between gap-2">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-muted">${esc(n.subject)}</span>
-        ${n.community ? `<span class="rounded-full border border-hi/50 px-2 py-0.5 text-[11px] text-hi">Community</span>` : `<span class="text-[11px] text-muted">PDF</span>`}
+$('subjectGrid').innerHTML = SUBJECTS.map((s) => `
+  <li>
+    <a href="${s.href}" class="subject-card group flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition hover:border-hi focus:outline-none focus-visible:border-hi focus-visible:ring-2 focus-visible:ring-hi/40">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs tracking-widest text-muted group-hover:text-hi transition-colors">${s.code}</span>
+        <svg class="text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-hi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </div>
-      <h3 class="mt-3 text-base font-semibold leading-snug text-balance">${esc(n.topic)}</h3>
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">${n.community ? `Shared by ${esc(n.name)}.` : esc(n.summary)}</p>
-      ${!n.community ? `<ul class="mt-4 flex flex-col gap-1.5 border-t border-line pt-4">${n.points.slice(0, 2).map((p) => `<li class="font-mono text-xs leading-relaxed text-fg/80">${esc(p)}</li>`).join('')}</ul>` : ''}
-      <div class="mt-5">
-        ${n.community
-          ? `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer nofollow" class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-sm hover:border-hi hover:text-hi transition">Open notes <span class="sr-only">(opens in new tab)</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`
-          : `<button data-pdf="${idx}" class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-sm hover:border-hi hover:text-hi transition">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
-              Download PDF</button>`}
-      </div>
-    </article>`;
-  }).join('');
-}
-
-function downloadPdf(note) {
-  if (!window.jspdf) return toast('PDF library still loading — try again');
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-  const w = doc.internal.pageSize.getWidth();
-  let y = 64;
-  doc.setFillColor(242, 201, 76); doc.rect(0, 0, w, 8, 'F');
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110);
-  doc.text(`REVISE. · ${note.subject.toUpperCase()}`, 48, y); y += 30;
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor(20);
-  doc.text(note.topic, 48, y); y += 28;
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.setTextColor(60);
-  const sum = doc.splitTextToSize(note.summary, w - 96); doc.text(sum, 48, y); y += sum.length * 16 + 20;
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(20);
-  doc.text('Key points', 48, y); y += 20;
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.setTextColor(40);
-  note.points.forEach((p) => {
-    const lines = doc.splitTextToSize('•  ' + p, w - 96);
-    doc.text(lines, 48, y); y += lines.length * 16 + 6;
-  });
-  doc.save(`${note.subject}-${note.topic}`.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.pdf');
-  toast('PDF downloaded');
-}
-
-$('subjectTabs').addEventListener('click', (ev) => {
-  const btn = ev.target.closest('[data-subject]');
-  if (!btn) return;
-  activeSubject = btn.dataset.subject;
-  renderTabs(); renderNotes();
-});
-$('search').addEventListener('input', (ev) => { query = ev.target.value.trim(); renderNotes(); });
-$('noteGrid').addEventListener('click', (ev) => {
-  const btn = ev.target.closest('[data-pdf]');
-  if (btn) downloadPdf(NOTES[Number(btn.dataset.pdf)]);
-});
-
-/* ---------- Upload modal ---------- */
-const dialog = $('uploadDialog');
-$('upSubject').innerHTML = `<option value="" disabled selected>Choose a subject</option>` + SUBJECTS.map((s) => `<option>${esc(s)}</option>`).join('');
-
-function openUpload() {
-  $('uploadError').classList.add('hidden');
-  dialog.showModal();
-  $('upName').focus();
-}
-function closeUpload() { dialog.close(); }
-
-$('openUpload').addEventListener('click', openUpload);
-$('closeUpload').addEventListener('click', closeUpload);
-$('cancelUpload').addEventListener('click', closeUpload);
-dialog.addEventListener('click', (ev) => { if (ev.target === dialog) closeUpload(); });
-
-$('uploadForm').addEventListener('submit', (ev) => {
-  ev.preventDefault();
-  const name = $('upName').value.trim();
-  const subject = $('upSubject').value;
-  const topic = $('upTopic').value.trim();
-  const link = $('upLink').value.trim();
-  const err = $('uploadError');
-
-  let validUrl = false;
-  try { const u = new URL(link); validUrl = u.protocol === 'https:' || u.protocol === 'http:'; } catch {}
-
-  const problem = !name ? 'Please enter your name.'
-    : !SUBJECTS.includes(subject) ? 'Please choose a subject.'
-    : !topic ? 'Please enter a topic.'
-    : !validUrl ? 'Please enter a valid link starting with https://'
-    : '';
-  if (problem) { err.textContent = problem; err.classList.remove('hidden'); return; }
-
-  uploads.unshift({ id: uid(), name, subject, topic, link });
-  store.set('revise.uploads', uploads);
-  ev.target.reset();
-  closeUpload();
-  activeSubject = subject;
-  renderTabs(); renderNotes();
-  document.getElementById('notes').scrollIntoView({ behavior: 'smooth' });
-  toast('Thanks! Your notes are now listed.');
-});
+      <h3 class="mt-8 text-2xl font-semibold tracking-tight"><span class="subject-mark">${s.name}</span></h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">${s.blurb}</p>
+      <span class="mt-6 font-mono text-xs text-muted">${s.href}</span>
+    </a>
+  </li>`).join('');
 
 renderExams();
 renderTasks();
-renderTabs();
-renderNotes();
 </script>
 </body>
 </html>
