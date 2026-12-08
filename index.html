@@ -213,18 +213,9 @@ const NOTES = [
   { subject: 'Economics', topic: 'Macroeconomic Objectives', summary: 'Growth, inflation, unemployment and balance of payments, with policy tools.', points: ['AD = C + I + G + (X − M)', 'Monetary policy: interest rates; Fiscal: tax & spending', 'Phillips curve: short-run inflation–unemployment trade-off'] },
 ];
 
-const DEFAULT_EXAMS = [
-  { id: 'e1', name: 'Math — Pure Paper 1', date: '2027-06-03T09:00' },
-  { id: 'e2', name: 'Physics — Paper 1', date: '2027-05-25T13:30' },
-  { id: 'e3', name: 'Chemistry — Paper 1', date: '2027-06-09T09:00' },
-  { id: 'e4', name: 'Computer Science — Paper 1', date: '2027-06-14T09:00' },
-];
+const DEFAULT_EXAMS = [];
 
-const DEFAULT_TASKS = [
-  { id: 't1', text: 'Physics: 20 SUVAT practice questions', done: false },
-  { id: 't2', text: 'Chemistry: flashcards on energetics', done: true },
-  { id: 't3', text: 'Math: past paper — integration section', done: false },
-];
+const DEFAULT_TASKS = [];
 
 const store = {
   get(key, fallback) {
