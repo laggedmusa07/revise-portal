@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Revise Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #f8fafc; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; font-size: 15px; }
+    button { background: #3b82f6; border: none; font-weight: 600; cursor: pointer; }
+    button:hover { background: #2563eb; }
+    button.danger { background: #ef4444; width: auto; padding: 6px 12px; font-size: 13px; }
+    .hidden { display: none; }
+    .note-item { border-top: 1px solid #334155; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Revise Portal — Admin</h1>
+
+  <!-- Login Form -->
+  <div id="login-box" class="card">
+    <h2>Admin Login</h2>
+    <input type="email" id="email" placeholder="Admin Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Sign In</button>
+    <p id="login-msg" style="color:#f87171;"></p>
+  </div>
+
+  <!-- Admin Note Editor -->
+  <div id="editor-box" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Add New Note</h2>
+        <button onclick="logout()" style="width:auto; background:#475569;">Logout</button>
+      </div>
+      <label>Subject</label>
+      <select id="subject">
+        <option value="biology">Biology</option>
+        <option value="chemistry">Chemistry</option>
+        <option value="computer-science">Computer Science</option>
+        <option value="math">Math</option>
+        <option value="physics">Physics</option>
+      </select>
+
+      <label>Topic (must match your topic name/ID)</label>
+      <input type="text" id="topic" placeholder="e.g. Cell Structure, Kinematics, Algebra" />
+
+      <label>Note Title</label>
+      <input type="text" id="title" placeholder="e.g. Key Formulas & Exam Tips" />
+
+      <label>Note Content</label>
+      <textarea id="content" rows="8" placeholder="Write your revision notes here..."></textarea>
+
+      <button onclick="saveNote()">Publish Note</button>
+      <p id="save-msg" style="color:#4ade80;"></p>
+    </div>
+
+    <div class="card">
+      <h2>Published Notes</h2>
+      <div id="notes-list">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    async function checkSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        document.getElementById("login-box").classList.add("hidden");
+        document.getElementById("editor-box").classList.remove("hidden");
+        loadNotes();
+      }
+    }
+
+    async function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        document.getElementById("login-msg").textContent = error.message;
+      } else {
+        location.reload();
+      }
+    }
+
+    async function logout() {
+      await supabaseClient.auth.signOut();
+      location.reload();
+    }
+
+    async function saveNote() {
+      const subject = document.getElementById("subject").value;
+      const topic = document.getElementById("topic").value.trim();
+      const title = document.getElementById("title").value.trim();
+      const content = document.getElementById("content").value.trim();
+
+      if (!topic || !title || !content) return alert("Please fill in all fields.");
+
+      const { error } = await supabaseClient.from("admin_notes").insert([{ subject, topic, title, content }]);
+      if (error) {
+        alert("Error: " + error.message);
+      } else {
+        document.getElementById("save-msg").textContent = "Note published!";
+        document.getElementById("title").value = "";
+        document.getElementById("content").value = "";
+        loadNotes();
+      }
+    }
+
+    async function loadNotes() {
+      const { data, error } = await supabaseClient.from("admin_notes").select("*").order("created_at", { ascending: false });
+      const list = document.getElementById("notes-list");
+      if (error) return (list.textContent = error.message);
+      list.innerHTML = data.map(n => `
+        <div class="note-item">
+          <div><strong>[${n.subject.toUpperCase()}] ${n.topic}</strong> — ${n.title}</div>
+          <button class="danger" onclick="deleteNote('${n.id}')">Delete</button>
+        </div>
+      `).join("") || "No notes yet.";
+    }
+
+    async function deleteNote(id) {
+      if (!confirm("Delete this note?")) return;
+      await supabaseClient.from("admin_notes").delete().eq("id", id);
+      loadNotes();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
