@@ -52,7 +52,7 @@
 <main class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
 
   <section class="pt-10 md:pt-14 rise">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · CSC</p>
+    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · CS</p>
     <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <h1 class="text-4xl md:text-6xl font-semibold tracking-tight"><span class="hl">Computer Science</span></h1>
       <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
@@ -116,7 +116,7 @@
 
     <div class="flex flex-col gap-1.5">
       <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional — uses file name)</span></label>
-      <input id="noteTitle" maxlength="80" placeholder="e.g. Projectile tips" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
+      <input id="noteTitle" maxlength="80" placeholder="e.g. Binary search trace" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
     </div>
     <div class="flex flex-col gap-1.5">
       <label for="noteChapter" class="text-sm font-medium">Chapter</label>
@@ -132,7 +132,7 @@
       <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink px-4 py-8 text-center transition hover:border-hi">
         <svg class="text-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
         <span id="fileName" class="text-sm">Choose a file or drag it here</span>
-        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 2 MB</span>
+        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 25 MB</span>
       </label>
       <input id="noteFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.doc,.docx,.ppt,.pptx" class="sr-only" />
     </div>
@@ -162,27 +162,33 @@
 
 <script>
 /* =========================================================
-   EDIT HERE: chapters for each level.
+   EDIT HERE: chapters for each level (Cambridge 9618).
    `id` must be unique and is used to link ADMIN_NOTES.
    ========================================================= */
 const CHAPTERS = {
   AS: [
-    { id: 'as-data',        title: 'Information Representation' },
-    { id: 'as-comms',       title: 'Communication & Networks' },
-    { id: 'as-hardware',    title: 'Hardware & Logic Gates' },
+    { id: 'as-info-rep',    title: 'Information Representation' },
+    { id: 'as-comm',        title: 'Communication' },
+    { id: 'as-hardware',    title: 'Hardware' },
     { id: 'as-processor',   title: 'Processor Fundamentals' },
-    { id: 'as-software',    title: 'System Software' },
-    { id: 'as-security',    title: 'Security, Privacy & Ethics' },
-    { id: 'as-algorithms',  title: 'Algorithm Design & Programming' },
+    { id: 'as-sys-soft',    title: 'System Software' },
+    { id: 'as-security',    title: 'Security, Privacy and Data Integrity' },
+    { id: 'as-ethics',      title: 'Ethics and Ownership' },
+    { id: 'as-databases',   title: 'Databases' },
+    { id: 'as-algo-design', title: 'Algorithm Design and Problem-solving' },
+    { id: 'as-data-types',  title: 'Data Types and Structures' },
+    { id: 'as-programming', title: 'Programming' },
+    { id: 'as-soft-dev',    title: 'Software Development' },
   ],
   A2: [
-    { id: 'a2-datatypes',   title: 'Data Representation & User-defined Types' },
-    { id: 'a2-protocols',   title: 'Protocols & Switching' },
-    { id: 'a2-arch',        title: 'Processors & Boolean Algebra' },
-    { id: 'a2-os',          title: 'Operating Systems & Translation' },
-    { id: 'a2-encryption',  title: 'Encryption & Certificates' },
-    { id: 'a2-ai',          title: 'Artificial Intelligence' },
-    { id: 'a2-adt',         title: 'Data Structures & Recursion' },
+    { id: 'a2-data-rep',    title: 'Data Representation' },
+    { id: 'a2-comm-net',    title: 'Communication and Internet Technologies' },
+    { id: 'a2-hw-vm',       title: 'Hardware and Virtual Machines' },
+    { id: 'a2-sys-soft',    title: 'System Software' },
+    { id: 'a2-security',    title: 'Security' },
+    { id: 'a2-ai',          title: 'Artificial Intelligence (AI)' },
+    { id: 'a2-comp-think',  title: 'Computational Thinking and Problem-solving' },
+    { id: 'a2-further-prog',title: 'Further Programming' },
   ],
 };
 
@@ -190,30 +196,9 @@ const CHAPTERS = {
    EDIT HERE: official notes. Visible to everyone, read-only.
    level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
    ========================================================= */
-const ADMIN_NOTES = [
-  { id: 'adm-1', level: 'AS', chapter: 'as-data', title: 'Number Systems',
-    content: `Binary prefixes: 1 KiB = 1024 bytes; decimal: 1 kB = 1000 bytes.\n\nTwo's complement: invert bits and add 1 to negate.\nRange for n bits: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.\n\nBCD stores each denary digit in 4 bits.\nHex is shorthand for binary: each hex digit = 4 bits.` },
-  { id: 'adm-2', level: 'AS', chapter: 'as-data', title: 'Images & Sound',
-    content: `Bitmap file size = width × height × colour depth (bits).\nSound file size = sample rate × bit depth × duration × channels.\n\nLossy compression removes data permanently (JPEG, MP3).\nLossless compression keeps all data (PNG, RLE).` },
-  { id: 'adm-3', level: 'AS', chapter: 'as-comms', title: 'Networking Basics',
-    content: `LAN: small area, owned locally. WAN: wide area, uses third-party infrastructure.\n\nClient–server: central server provides resources.\nPeer-to-peer: each device acts as both client and server.\n\nIP address identifies a device on a network; MAC address identifies the network interface.\nDNS resolves domain names to IP addresses.` },
-  { id: 'adm-4', level: 'AS', chapter: 'as-hardware', title: 'Logic Gates',
-    content: `AND: 1 only if both inputs are 1.\nOR: 1 if at least one input is 1.\nNOT: inverts the input.\nNAND / NOR: inverted AND / OR.\nXOR: 1 if inputs differ.\n\nAlways complete truth tables systematically: 2ⁿ rows for n inputs.` },
-  { id: 'adm-5', level: 'AS', chapter: 'as-processor', title: 'Fetch–Execute Cycle',
-    content: `MAR ← PC\nPC ← PC + 1\nMDR ← [MAR]\nCIR ← MDR\nInstruction is decoded by the control unit, then executed.\n\nRegisters: PC, MAR, MDR, CIR, ACC, IX, status register.\nBuses: address (one-way), data (two-way), control.` },
-  { id: 'adm-6', level: 'AS', chapter: 'as-algorithms', title: 'Searching & Sorting',
-    content: `Linear search: O(n), works on unsorted data.\nBinary search: O(log n), requires sorted data.\n\nBubble sort: compare adjacent pairs and swap; O(n²).\nInsertion sort: build a sorted section one item at a time; O(n²), fast on nearly sorted data.` },
-  { id: 'adm-7', level: 'A2', chapter: 'a2-datatypes', title: 'Floating-Point Representation',
-    content: `Value = mantissa × 2^exponent (both in two's complement).\nNormalised positive mantissa starts 0.1; negative starts 1.0.\n\nMore mantissa bits → greater precision.\nMore exponent bits → greater range.` },
-  { id: 'adm-8', level: 'A2', chapter: 'a2-os', title: 'Process Scheduling',
-    content: `Process states: ready, running, blocked.\n\nScheduling algorithms:\n• First come first served\n• Round robin (time slices)\n• Shortest job first\n• Shortest remaining time\n\nPaging: fixed-size blocks. Segmentation: variable-size logical blocks.\nVirtual memory uses secondary storage as an extension of RAM.` },
-  { id: 'adm-9', level: 'A2', chapter: 'a2-encryption', title: 'Asymmetric Encryption',
-    content: `Each user has a public key (shared) and private key (kept secret).\n\nConfidentiality: encrypt with the recipient's public key.\nDigital signature: hash the message, then encrypt the digest with the sender's private key.\n\nDigital certificates, issued by a Certificate Authority, bind a public key to an identity.` },
-  { id: 'adm-10', level: 'A2', chapter: 'a2-adt', title: 'Stacks, Queues & Recursion',
-    content: `Stack: LIFO — push, pop, peek; uses a top pointer.\nQueue: FIFO — enqueue, dequeue; circular queues reuse space.\nLinked list: nodes with data and pointer; free list tracks empty nodes.\n\nRecursion needs a base case and a general case moving towards it.\nEach call is stored on the call stack; too many calls → stack overflow.` },
-];
+const ADMIN_NOTES = [];
 
-/* ---------- Storage (per-visitor key) ---------- */
+/* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
 function getVisitorId() {
   try {
@@ -225,8 +210,55 @@ function getVisitorId() {
     return id;
   } catch { return 'anonymous'; }
 }
-const NOTES_KEY = `revise.computer-science.notes.${getVisitorId()}`;
-const LEVEL_KEY = 'revise.computer-science.level';
+const NOTES_KEY = `revise.cs.notes.${getVisitorId()}`;
+const LEVEL_KEY = 'revise.cs.level';
+
+const DB_NAME = 'RevisePortalCsDB';
+const FILE_STORE = 'files';
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+function openFileDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(FILE_STORE)) db.createObjectStore(FILE_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveFileToDb(id, file) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).put(file, id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getFileFromDb(id) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readonly');
+    const req = tx.objectStore(FILE_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteFileFromDb(id) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
 
 function loadMyNotes() {
   try { const v = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
@@ -234,17 +266,8 @@ function loadMyNotes() {
 function saveMyNotes() {
   try { localStorage.setItem(NOTES_KEY, JSON.stringify(myNotes)); return true; } catch { return false; }
 }
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
-function dataUrlToBlob(dataUrl) {
-  const [meta, b64] = dataUrl.split(',');
-  const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: mime });
-}
 
 let myNotes = loadMyNotes();
 let level = (() => {
@@ -281,10 +304,15 @@ function triggerDownload(blob, filename) {
   toast('Download started');
 }
 
-function downloadNote(note, source) {
+async function downloadNote(note, source) {
   if (note.kind === 'file') {
-    try { return triggerDownload(dataUrlToBlob(note.dataUrl), note.fileName); }
-    catch { return toast('Could not read this file'); }
+    try {
+      const blob = await getFileFromDb(note.id);
+      if (!blob) return toast('File not found in browser storage');
+      return triggerDownload(blob, note.fileName);
+    } catch {
+      return toast('Could not read this file');
+    }
   }
   const ch = chapterById(note.chapter);
   const header = [
@@ -295,15 +323,7 @@ function downloadNote(note, source) {
     '',
   ].join('\n');
   const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `computer-science-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Download started');
+  triggerDownload(blob, `cs-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
 /* ---------- Rendering ---------- */
@@ -319,12 +339,12 @@ const icons = {
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
   const isFile = note.kind === 'file';
-  const isImage = isFile && /^data:image\/(png|jpe?g|gif|webp);base64,/.test(note.dataUrl || '');
+  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
   const meta = isAdmin ? 'Official'
     : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
   const body = !isFile
     ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
-    : `${isImage ? `<img src="${note.dataUrl}" alt="${esc(note.title)}" class="mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
        <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
   return `
   <li class="rounded-xl border border-line bg-ink">
@@ -350,6 +370,22 @@ function noteItem(note, source) {
   </li>`;
 }
 
+async function hydrateFilePreviews() {
+  const imgs = document.querySelectorAll('img[data-preview-id]');
+  for (const img of imgs) {
+    const id = img.dataset.previewId;
+    try {
+      const blob = await getFileFromDb(id);
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        img.src = url;
+        img.classList.remove('hidden');
+        img.onload = () => setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+    } catch {}
+  }
+}
+
 function renderLevelTabs() {
   document.querySelectorAll('.level-tab').forEach((btn) => {
     const active = btn.dataset.level === level;
@@ -373,10 +409,11 @@ function renderChapters() {
     const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
     const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
     const open = openChapters.has(ch.id);
+    const num = level === 'AS' ? i + 1 : i + 13;
     return `
     <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
       <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-        <span class="font-mono text-sm text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
+        <span class="font-mono text-sm text-hi">${level}.${String(num).padStart(2, '0')}</span>
         <span class="min-w-0 flex-1">
           <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
           <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
@@ -414,6 +451,7 @@ function renderChapters() {
     </details>`;
   }).join('');
   updateToggleAll();
+  hydrateFilePreviews();
 }
 
 function updateToggleAll() {
@@ -482,9 +520,13 @@ $('chapterList').addEventListener('click', (ev) => {
 });
 
 $('confirmCancel').addEventListener('click', () => $('confirmDialog').close());
-$('confirmOk').addEventListener('click', () => {
-  myNotes = myNotes.filter((n) => n.id !== pendingDelete);
+$('confirmOk').addEventListener('click', async () => {
+  const idToDelete = pendingDelete;
+  myNotes = myNotes.filter((n) => n.id !== idToDelete);
   saveMyNotes();
+  if (idToDelete) {
+    try { await deleteFileFromDb(idToDelete); } catch {}
+  }
   pendingDelete = null;
   $('confirmDialog').close();
   render();
@@ -494,7 +536,10 @@ $('confirmOk').addEventListener('click', () => {
 /* ---------- Add note modal ---------- */
 const dialog = $('noteDialog');
 $('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
-  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
+  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c, idx) => {
+    const num = lv === 'AS' ? idx + 1 : idx + 13;
+    return `<option value="${c.id}">${num}. ${esc(c.title)}</option>`;
+  }).join('')}</optgroup>`
 ).join('');
 
 let noteMode = 'type';
@@ -552,12 +597,6 @@ function openNoteDialog(chapterId, mode) {
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
 
-const readAsDataUrl = (file) => new Promise((resolve, reject) => {
-  const r = new FileReader();
-  r.onload = () => resolve(r.result);
-  r.onerror = () => reject(r.error);
-  r.readAsDataURL(file);
-});
 $('openAddNote').addEventListener('click', () => openNoteDialog());
 dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
 [dialog, $('confirmDialog')].forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
@@ -575,14 +614,20 @@ $('noteForm').addEventListener('submit', async (ev) => {
   if (!ch) return showError('Please choose a chapter.');
   if (noteMode === 'file') {
     if (!selectedFile) return showError('Please choose a file to upload.');
-    if (selectedFile.size > MAX_FILE_BYTES) return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is 2 MB.`);
-    let dataUrl;
-    try { dataUrl = await readAsDataUrl(selectedFile); } catch { return showError('Could not read that file. Please try another.'); }
+    if (selectedFile.size > MAX_FILE_BYTES) {
+      return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is ${fmtSize(MAX_FILE_BYTES)}.`);
+    }
+    try {
+      await saveFileToDb(id, selectedFile);
+    } catch {
+      return showError('Could not save that file in browser storage. Please try again.');
+    }
     note = {
       id, kind: 'file', chapter, createdAt: Date.now(),
       title: (title || selectedFile.name.replace(/\.[^.]+$/, '')).slice(0, 80),
-      fileName: selectedFile.name.slice(0, 120), mimeType: selectedFile.type || 'application/octet-stream',
-      size: selectedFile.size, dataUrl,
+      fileName: selectedFile.name.slice(0, 120),
+      mimeType: selectedFile.type || 'application/octet-stream',
+      size: selectedFile.size,
     };
   } else {
     if (!title) return showError('Please add a title.');
@@ -592,8 +637,12 @@ $('noteForm').addEventListener('submit', async (ev) => {
 
   myNotes.push(note);
   if (!saveMyNotes()) {
-    myNotes.pop();
-    return showError('Your browser storage is full. Delete some uploaded files and try again.');
+    if (note.kind === 'file') {
+      toast('Saved file, but note list could not update localStorage');
+    } else {
+      myNotes.pop();
+      return showError('Your browser storage is full. Delete some notes and try again.');
+    }
   }
   dialog.close();
   openChapters.add(chapter);
