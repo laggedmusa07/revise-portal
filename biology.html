@@ -190,28 +190,7 @@ const CHAPTERS = {
    EDIT HERE: official notes. Visible to everyone, read-only.
    level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
    ========================================================= */
-const ADMIN_NOTES = [
-  { id: 'adm-1', level: 'AS', chapter: 'as-cells', title: 'Organelles at a Glance',
-    content: `Nucleus: contains DNA; site of transcription.\nRough ER: ribosomes attached; protein synthesis and transport.\nSmooth ER: lipid and steroid synthesis.\nGolgi body: modifies and packages proteins into vesicles.\nMitochondria: aerobic respiration, ATP production.\nChloroplasts: photosynthesis (plants only).\n\nProkaryotes: no nucleus, 70S ribosomes, circular DNA, plasmids.` },
-  { id: 'adm-2', level: 'AS', chapter: 'as-cells', title: 'Microscopy',
-    content: `Magnification = image size / actual size.\n1 mm = 1000 µm; 1 µm = 1000 nm.\n\nResolution: the ability to distinguish two points as separate.\nLight microscope ≈ 200 nm; electron microscope ≈ 0.5 nm.` },
-  { id: 'adm-3', level: 'AS', chapter: 'as-molecules', title: 'Biochemical Tests',
-    content: `Reducing sugars: Benedict's, heat → brick-red precipitate.\nNon-reducing sugars: boil with HCl, neutralise, then Benedict's.\nStarch: iodine → blue-black.\nProtein: biuret → purple.\nLipids: ethanol emulsion test → cloudy white.` },
-  { id: 'adm-4', level: 'AS', chapter: 'as-enzymes', title: 'Enzyme Action',
-    content: `Enzymes are globular proteins that lower activation energy.\nInduced fit: the active site changes shape slightly as the substrate binds.\n\nRate is affected by temperature, pH, enzyme and substrate concentration.\nCompetitive inhibitors bind the active site; non-competitive bind elsewhere and change its shape.\n\nVmax and Km: a lower Km means higher affinity.` },
-  { id: 'adm-5', level: 'AS', chapter: 'as-membranes', title: 'Transport Across Membranes',
-    content: `Diffusion: passive, down a concentration gradient.\nFacilitated diffusion: passive, via channel/carrier proteins.\nOsmosis: water moves from high to low water potential across a partially permeable membrane.\nActive transport: against the gradient, uses ATP and carrier proteins.\nEndo/exocytosis: bulk transport using vesicles.` },
-  { id: 'adm-6', level: 'AS', chapter: 'as-nucleic', title: 'Protein Synthesis',
-    content: `Transcription (nucleus): RNA polymerase builds mRNA complementary to the template strand.\nTranslation (ribosome): tRNA anticodons pair with mRNA codons; amino acids join by peptide bonds.\n\nBase pairing: A–T and C–G in DNA; A–U in RNA.\nThe genetic code is a triplet code, degenerate and non-overlapping.` },
-  { id: 'adm-7', level: 'A2', chapter: 'a2-energy', title: 'Aerobic Respiration',
-    content: `Glycolysis (cytoplasm): glucose → 2 pyruvate, net 2 ATP, 2 reduced NAD.\nLink reaction (matrix): pyruvate → acetyl CoA + CO₂.\nKrebs cycle (matrix): produces reduced NAD/FAD, ATP and CO₂.\nOxidative phosphorylation (inner membrane): electron transport chain, chemiosmosis via ATP synthase; O₂ is the final electron acceptor.` },
-  { id: 'adm-8', level: 'A2', chapter: 'a2-photo', title: 'Photosynthesis Stages',
-    content: `Light-dependent (thylakoids): photolysis of water, ATP and reduced NADP produced, O₂ released.\nLight-independent / Calvin cycle (stroma): RuBP + CO₂ → 2 GP (by rubisco) → triose phosphate; RuBP regenerated.\n\nLimiting factors: light intensity, CO₂ concentration, temperature.` },
-  { id: 'adm-9', level: 'A2', chapter: 'a2-homeostasis', title: 'Negative Feedback',
-    content: `Receptor detects change → coordinator → effector reverses the change.\n\nBlood glucose: insulin (β cells) lowers it; glucagon (α cells) raises it.\nKidney: ADH increases water reabsorption in the collecting duct.` },
-  { id: 'adm-10', level: 'A2', chapter: 'a2-inheritance', title: 'Genetic Crosses',
-    content: `Monohybrid: heterozygous × heterozygous gives 3:1 phenotype ratio.\nDihybrid: gives 9:3:3:1 ratio for unlinked genes.\n\nChi-squared: χ² = Σ (O − E)² / E. Compare against the critical value at p = 0.05.` },
-];
+const ADMIN_NOTES = [];
 
 /* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
