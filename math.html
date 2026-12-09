@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0F1218" />
 <title>Mathematics Notes — Revise.</title>
-<meta name="description" content="AS and A2 Mathematics chapter notes: official revision notes plus your own personal notes, saved in your browser." />
+<meta name="description" content="Mathematics module notes across Pure 1, Pure 3, Mechanics, Stats 1, and Stats 2, saved in your browser." />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -60,22 +60,37 @@
       </button>
     </div>
     <p class="mt-4 max-w-xl text-muted leading-relaxed text-pretty">
-      Choose your level, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
+      Choose a module, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
     </p>
   </section>
 
-  <!-- Level selector -->
-  <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose level">
-    <div role="tablist" aria-label="Level" class="grid grid-cols-2 gap-3 md:max-w-xl">
-      <button role="tab" id="tab-AS" data-level="AS" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Year 1</span>
-        <span class="mt-1 text-xl md:text-2xl font-semibold">AS Level</span>
-        <span class="level-count mt-1 text-xs"></span>
+  <!-- 5 Module selector buttons -->
+  <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose module">
+    <div role="tablist" aria-label="Mathematics modules" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <button role="tab" id="tab-P1" data-module="P1" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Pure 1</span>
+        <span class="mt-1 text-lg md:text-xl font-semibold">Pure 1</span>
+        <span class="module-count mt-1 text-xs"></span>
       </button>
-      <button role="tab" id="tab-A2" data-level="A2" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Year 2</span>
-        <span class="mt-1 text-xl md:text-2xl font-semibold">A2 Level</span>
-        <span class="level-count mt-1 text-xs"></span>
+      <button role="tab" id="tab-P3" data-module="P3" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Pure 3</span>
+        <span class="mt-1 text-lg md:text-xl font-semibold">Pure 3</span>
+        <span class="module-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-M1" data-module="M1" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Mechanics</span>
+        <span class="mt-1 text-lg md:text-xl font-semibold">Mechanics</span>
+        <span class="module-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-S1" data-module="S1" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Stats 1</span>
+        <span class="mt-1 text-lg md:text-xl font-semibold">Stats 1</span>
+        <span class="module-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-S2" data-module="S2" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Stats 2</span>
+        <span class="mt-1 text-lg md:text-xl font-semibold">Stats 2</span>
+        <span class="module-count mt-1 text-xs"></span>
       </button>
     </div>
   </section>
@@ -162,63 +177,77 @@
 
 <script>
 /* =========================================================
-   EDIT HERE: chapters for each level (Cambridge 9709).
+   EDIT HERE: chapters for each module (Cambridge 9709).
+   Modules: P1 (Pure 1), P3 (Pure 3), M1 (Mechanics),
+            S1 (Stats 1), S2 (Stats 2).
    `id` must be unique and is used to link ADMIN_NOTES.
    ========================================================= */
-const CHAPTERS = {
-  AS: [
-    // Pure Mathematics 1 (Paper 1)
-    { id: 'p1-quadratics',       title: 'P1 · Quadratics' },
-    { id: 'p1-functions',        title: 'P1 · Functions' },
-    { id: 'p1-coord-geom',       title: 'P1 · Coordinate geometry' },
-    { id: 'p1-circular',         title: 'P1 · Circular measure' },
-    { id: 'p1-trigonometry',     title: 'P1 · Trigonometry' },
-    { id: 'p1-series',           title: 'P1 · Series' },
-    { id: 'p1-differentiation',  title: 'P1 · Differentiation' },
-    { id: 'p1-integration',      title: 'P1 · Integration' },
-    // Pure Mathematics 2 (Paper 2)
-    { id: 'p2-algebra',          title: 'P2 · Algebra' },
-    { id: 'p2-log-exp',          title: 'P2 · Logarithmic and exponential functions' },
-    { id: 'p2-trigonometry',     title: 'P2 · Trigonometry' },
-    { id: 'p2-differentiation',  title: 'P2 · Differentiation' },
-    { id: 'p2-integration',      title: 'P2 · Integration' },
-    { id: 'p2-numerical',        title: 'P2 · Numerical solution of equations' },
-    // Mechanics (Paper 4)
-    { id: 'm1-forces',           title: 'Mechanics · Forces and equilibrium' },
-    { id: 'm1-kinematics',       title: 'Mechanics · Kinematics of motion in a straight line' },
-    { id: 'm1-momentum',         title: 'Mechanics · Momentum' },
-    { id: 'm1-newtons-laws',     title: "Mechanics · Newton's laws of motion" },
-    { id: 'm1-energy-work-pow',  title: 'Mechanics · Energy, work and power' },
-    // Probability & Statistics 1 (Paper 5)
-    { id: 's1-rep-data',         title: 'Stats 1 · Representation of data' },
-    { id: 's1-perm-comb',        title: 'Stats 1 · Permutations and combinations' },
-    { id: 's1-probability',      title: 'Stats 1 · Probability' },
-    { id: 's1-discrete-rv',      title: 'Stats 1 · Discrete random variables' },
-    { id: 's1-normal-dist',      title: 'Stats 1 · The normal distribution' },
-  ],
-  A2: [
-    // Pure Mathematics 3 (Paper 3)
-    { id: 'p3-algebra',          title: 'P3 · Algebra' },
-    { id: 'p3-log-exp',          title: 'P3 · Logarithmic and exponential functions' },
-    { id: 'p3-trigonometry',     title: 'P3 · Trigonometry' },
-    { id: 'p3-differentiation',  title: 'P3 · Differentiation' },
-    { id: 'p3-integration',      title: 'P3 · Integration' },
-    { id: 'p3-numerical',        title: 'P3 · Numerical solution of equations' },
-    { id: 'p3-vectors',          title: 'P3 · Vectors' },
-    { id: 'p3-diff-eq',          title: 'P3 · Differential equations' },
-    { id: 'p3-complex-num',      title: 'P3 · Complex numbers' },
-    // Probability & Statistics 2 (Paper 6)
-    { id: 's2-poisson',          title: 'Stats 2 · The Poisson distribution' },
-    { id: 's2-linear-comb',      title: 'Stats 2 · Linear combinations of random variables' },
-    { id: 's2-continuous-rv',    title: 'Stats 2 · Continuous random variables' },
-    { id: 's2-sampling-est',     title: 'Stats 2 · Sampling and estimation' },
-    { id: 's2-hypothesis-tests', title: 'Stats 2 · Hypothesis tests' },
-  ],
+const MODULES = {
+  P1: {
+    label: 'Pure 1',
+    chapters: [
+      { id: 'p1-quadratics',      title: 'Quadratics' },
+      { id: 'p1-functions',       title: 'Functions' },
+      { id: 'p1-coord-geom',      title: 'Coordinate geometry' },
+      { id: 'p1-circular',        title: 'Circular measure' },
+      { id: 'p1-trigonometry',    title: 'Trigonometry' },
+      { id: 'p1-series',          title: 'Series' },
+      { id: 'p1-differentiation', title: 'Differentiation' },
+      { id: 'p1-integration',     title: 'Integration' },
+    ],
+  },
+  P3: {
+    label: 'Pure 3',
+    chapters: [
+      { id: 'p3-algebra',         title: 'Algebra' },
+      { id: 'p3-log-exp',         title: 'Logarithmic and exponential functions' },
+      { id: 'p3-trigonometry',    title: 'Trigonometry' },
+      { id: 'p3-differentiation', title: 'Differentiation' },
+      { id: 'p3-integration',     title: 'Integration' },
+      { id: 'p3-numerical',       title: 'Numerical solution of equations' },
+      { id: 'p3-vectors',         title: 'Vectors' },
+      { id: 'p3-diff-eq',         title: 'Differential equations' },
+      { id: 'p3-complex-num',     title: 'Complex numbers' },
+    ],
+  },
+  M1: {
+    label: 'Mechanics',
+    chapters: [
+      { id: 'm1-forces',          title: 'Forces and equilibrium' },
+      { id: 'm1-kinematics',      title: 'Kinematics of motion in a straight line' },
+      { id: 'm1-momentum',        title: 'Momentum' },
+      { id: 'm1-newtons-laws',    title: "Newton's laws of motion" },
+      { id: 'm1-energy-work-pow', title: 'Energy, work and power' },
+    ],
+  },
+  S1: {
+    label: 'Stats 1',
+    chapters: [
+      { id: 's1-rep-data',        title: 'Representation of data' },
+      { id: 's1-perm-comb',       title: 'Permutations and combinations' },
+      { id: 's1-probability',     title: 'Probability' },
+      { id: 's1-discrete-rv',     title: 'Discrete random variables' },
+      { id: 's1-normal-dist',     title: 'The normal distribution' },
+    ],
+  },
+  S2: {
+    label: 'Stats 2',
+    chapters: [
+      { id: 's2-poisson',         title: 'The Poisson distribution' },
+      { id: 's2-linear-comb',     title: 'Linear combinations of random variables' },
+      { id: 's2-continuous-rv',   title: 'Continuous random variables' },
+      { id: 's2-sampling-est',    title: 'Sampling and estimation' },
+      { id: 's2-hypothesis-tests',title: 'Hypothesis tests' },
+    ],
+  },
 };
+
+const MODULE_KEYS = ['P1', 'P3', 'M1', 'S1', 'S2'];
 
 /* =========================================================
    EDIT HERE: official notes. Visible to everyone, read-only.
-   level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
+   module: 'P1' | 'P3' | 'M1' | 'S1' | 'S2',
+   chapter: a chapter id from MODULES.
    ========================================================= */
 const ADMIN_NOTES = [];
 
@@ -235,7 +264,7 @@ function getVisitorId() {
   } catch { return 'anonymous'; }
 }
 const NOTES_KEY = `revise.maths.notes.${getVisitorId()}`;
-const LEVEL_KEY = 'revise.maths.level';
+const MODULE_KEY = 'revise.maths.module';
 
 const DB_NAME = 'RevisePortalMathsDB';
 const FILE_STORE = 'files';
@@ -294,18 +323,24 @@ const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
 
 let myNotes = loadMyNotes();
-let level = (() => {
+let activeModule = (() => {
   const fromHash = location.hash.replace('#', '').toUpperCase();
-  if (fromHash === 'AS' || fromHash === 'A2') return fromHash;
-  try { const s = localStorage.getItem(LEVEL_KEY); if (s === 'AS' || s === 'A2') return s; } catch {}
-  return 'AS';
+  if (MODULE_KEYS.includes(fromHash)) return fromHash;
+  try { const s = localStorage.getItem(MODULE_KEY); if (MODULE_KEYS.includes(s)) return s; } catch {}
+  return 'P1';
 })();
 const openChapters = new Set();
 
 /* ---------- Helpers ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const chapterById = (id) => [...CHAPTERS.AS.map((c) => ({ ...c, level: 'AS' })), ...CHAPTERS.A2.map((c) => ({ ...c, level: 'A2' }))].find((c) => c.id === id);
+const chapterById = (id) => {
+  for (const modKey of MODULE_KEYS) {
+    const found = MODULES[modKey].chapters.find((c) => c.id === id);
+    if (found) return { ...found, module: modKey, moduleLabel: MODULES[modKey].label };
+  }
+  return null;
+};
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function toast(msg) {
@@ -341,13 +376,13 @@ async function downloadNote(note, source) {
   const ch = chapterById(note.chapter);
   const header = [
     note.title,
-    `Mathematics · ${ch ? ch.level + ' Level · ' + ch.title : ''}`,
+    `Mathematics · ${ch ? ch.moduleLabel + ' · ' + ch.title : ''}`,
     source === 'admin' ? 'Official note — Revise.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
     '─'.repeat(40),
     '',
   ].join('\n');
   const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
-  triggerDownload(blob, `maths-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
+  triggerDownload(blob, `maths-${slug(ch ? ch.moduleLabel : 'mod')}-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
 /* ---------- Rendering ---------- */
@@ -410,25 +445,25 @@ async function hydrateFilePreviews() {
   }
 }
 
-function renderLevelTabs() {
-  document.querySelectorAll('.level-tab').forEach((btn) => {
-    const active = btn.dataset.level === level;
+function renderModuleTabs() {
+  document.querySelectorAll('.module-tab').forEach((btn) => {
+    const modKey = btn.dataset.module;
+    const active = modKey === activeModule;
     btn.setAttribute('aria-selected', String(active));
     btn.tabIndex = active ? 0 : -1;
-    btn.className = `level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi text-ink' : 'border-line bg-panel text-fg hover:border-muted'}`;
-    const lv = btn.dataset.level;
-    const adminCount = ADMIN_NOTES.filter((n) => n.level === lv).length;
-    const myCount = myNotes.filter((n) => chapterById(n.chapter)?.level === lv).length;
-    const countEl = btn.querySelector('.level-count');
-    countEl.textContent = `${CHAPTERS[lv].length} chapters · ${adminCount + myCount} notes`;
-    countEl.className = `level-count mt-1 text-xs ${active ? 'text-ink/70' : 'text-muted'}`;
+    btn.className = `module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi text-ink' : 'border-line bg-panel text-fg hover:border-muted'}`;
+    const adminCount = ADMIN_NOTES.filter((n) => n.module === modKey).length;
+    const myCount = myNotes.filter((n) => chapterById(n.chapter)?.module === modKey).length;
+    const countEl = btn.querySelector('.module-count');
+    countEl.textContent = `${MODULES[modKey].chapters.length} chapters · ${adminCount + myCount} notes`;
+    countEl.className = `module-count mt-1 text-xs ${active ? 'text-ink/70' : 'text-muted'}`;
     btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-ink/70' : 'text-muted'}`;
   });
 }
 
 function renderChapters() {
-  const chapters = CHAPTERS[level];
-  $('chapterList').setAttribute('aria-labelledby', `tab-${level}`);
+  const chapters = MODULES[activeModule].chapters;
+  $('chapterList').setAttribute('aria-labelledby', `tab-${activeModule}`);
   $('chapterList').innerHTML = chapters.map((ch, i) => {
     const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
     const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
@@ -436,7 +471,7 @@ function renderChapters() {
     return `
     <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
       <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-        <span class="font-mono text-sm text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
+        <span class="font-mono text-sm text-hi">${activeModule}.${String(i + 1).padStart(2, '0')}</span>
         <span class="min-w-0 flex-1">
           <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
           <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
@@ -478,37 +513,40 @@ function renderChapters() {
 }
 
 function updateToggleAll() {
-  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
+  const all = MODULES[activeModule].chapters.every((c) => openChapters.has(c.id));
   $('toggleAll').textContent = all ? 'Collapse all' : 'Expand all';
 }
 
 function render() {
-  renderLevelTabs();
+  renderModuleTabs();
   renderChapters();
 }
 
-/* ---------- Level switching ---------- */
-function setLevel(next) {
-  if (next === level) return;
-  level = next;
-  try { localStorage.setItem(LEVEL_KEY, level); } catch {}
-  history.replaceState(null, '', '#' + level.toLowerCase());
+/* ---------- Module switching ---------- */
+function setModule(next) {
+  if (!MODULE_KEYS.includes(next) || next === activeModule) return;
+  activeModule = next;
+  try { localStorage.setItem(MODULE_KEY, activeModule); } catch {}
+  history.replaceState(null, '', '#' + activeModule.toLowerCase());
   render();
 }
-document.querySelectorAll('.level-tab').forEach((btn) => {
-  btn.addEventListener('click', () => setLevel(btn.dataset.level));
+document.querySelectorAll('.module-tab').forEach((btn, idx) => {
+  btn.addEventListener('click', () => setModule(btn.dataset.module));
   btn.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      setLevel(level === 'AS' ? 'A2' : 'AS');
-      $(`tab-${level}`).focus();
+      const delta = ev.key === 'ArrowRight' ? 1 : -1;
+      const nextKey = MODULE_KEYS[(idx + delta + MODULE_KEYS.length) % MODULE_KEYS.length];
+      setModule(nextKey);
+      $(`tab-${nextKey}`).focus();
     }
   });
 });
 
 $('toggleAll').addEventListener('click', () => {
-  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
-  CHAPTERS[level].forEach((c) => (all ? openChapters.delete(c.id) : openChapters.add(c.id)));
+  const chapters = MODULES[activeModule].chapters;
+  const all = chapters.every((c) => openChapters.has(c.id));
+  chapters.forEach((c) => (all ? openChapters.delete(c.id) : openChapters.add(c.id)));
   renderChapters();
 });
 
@@ -558,8 +596,8 @@ $('confirmOk').addEventListener('click', async () => {
 
 /* ---------- Add note modal ---------- */
 const dialog = $('noteDialog');
-$('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
-  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
+$('noteChapter').innerHTML = MODULE_KEYS.map((modKey) =>
+  `<optgroup label="${esc(MODULES[modKey].label)}">${MODULES[modKey].chapters.map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
 ).join('');
 
 let noteMode = 'type';
@@ -612,7 +650,7 @@ function openNoteDialog(chapterId, mode) {
   $('noteForm').reset();
   setSelectedFile(null);
   setMode(mode);
-  $('noteChapter').value = chapterId || CHAPTERS[level][0].id;
+  $('noteChapter').value = chapterId || MODULES[activeModule].chapters[0].id;
   dialog.showModal();
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
@@ -666,10 +704,10 @@ $('noteForm').addEventListener('submit', async (ev) => {
   }
   dialog.close();
   openChapters.add(chapter);
-  if (ch.level !== level) {
-    level = ch.level;
-    try { localStorage.setItem(LEVEL_KEY, level); } catch {}
-    history.replaceState(null, '', '#' + level.toLowerCase());
+  if (ch.module !== activeModule) {
+    activeModule = ch.module;
+    try { localStorage.setItem(MODULE_KEY, activeModule); } catch {}
+    history.replaceState(null, '', '#' + activeModule.toLowerCase());
   }
   render();
   document.querySelector(`[data-chapter="${chapter}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -677,7 +715,7 @@ $('noteForm').addEventListener('submit', async (ev) => {
 });
 
 /* ---------- Init ---------- */
-openChapters.add(CHAPTERS[level][0].id);
+openChapters.add(MODULES[activeModule].chapters[0].id);
 render();
 </script>
 </body>
