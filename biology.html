@@ -210,14 +210,58 @@ function getVisitorId() {
 }
 const NOTES_KEY = `revise.biology.notes.${getVisitorId()}`;
 const LEVEL_KEY = 'revise.biology.level';
+function openNotesDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('RevisePortalFiles', 1);
 
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('files')) {
+        db.createObjectStore('files');
+      }
+    };
+
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveFileToDb(key, file) {
+  const db = await openNotesDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('files', 'readwrite');
+    tx.objectStore('files').put(file, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getFileFromDb(key) {
+  const db = await openNotesDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('files', 'readonly');
+    const req = tx.objectStore('files').get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteFileFromDb(key) {
+  const db = await openNotesDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('files', 'readwrite');
+    tx.objectStore('files').delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
 function loadMyNotes() {
   try { const v = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 function saveMyNotes() {
   try { localStorage.setItem(NOTES_KEY, JSON.stringify(myNotes)); return true; } catch { return false; }
 }
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
 function dataUrlToBlob(dataUrl) {
