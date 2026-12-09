@@ -52,7 +52,7 @@
 <main class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
 
   <section class="pt-10 md:pt-14 rise">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · CHE</p>
+    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · CHEM</p>
     <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <h1 class="text-4xl md:text-6xl font-semibold tracking-tight"><span class="hl">Chemistry</span></h1>
       <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
@@ -116,7 +116,7 @@
 
     <div class="flex flex-col gap-1.5">
       <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional — uses file name)</span></label>
-      <input id="noteTitle" maxlength="80" placeholder="e.g. Projectile tips" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
+      <input id="noteTitle" maxlength="80" placeholder="e.g. Born-Haber cycle steps" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
     </div>
     <div class="flex flex-col gap-1.5">
       <label for="noteChapter" class="text-sm font-medium">Chapter</label>
@@ -132,7 +132,7 @@
       <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink px-4 py-8 text-center transition hover:border-hi">
         <svg class="text-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
         <span id="fileName" class="text-sm">Choose a file or drag it here</span>
-        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 2 MB</span>
+        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 25 MB</span>
       </label>
       <input id="noteFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.doc,.docx,.ppt,.pptx" class="sr-only" />
     </div>
@@ -162,27 +162,50 @@
 
 <script>
 /* =========================================================
-   EDIT HERE: chapters for each level.
+   EDIT HERE: chapters for each level (Cambridge 9701, 2025–2027).
    `id` must be unique and is used to link ADMIN_NOTES.
    ========================================================= */
 const CHAPTERS = {
   AS: [
-    { id: 'as-atoms',       title: 'Atomic Structure' },
-    { id: 'as-moles',       title: 'Atoms, Molecules & Stoichiometry' },
-    { id: 'as-bonding',     title: 'Chemical Bonding' },
-    { id: 'as-energetics',  title: 'Chemical Energetics' },
-    { id: 'as-equilibria',  title: 'Equilibria' },
-    { id: 'as-kinetics',    title: 'Reaction Kinetics' },
-    { id: 'as-organic',     title: 'Introductory Organic Chemistry' },
+    { id: 'as-atomic',       title: 'Atomic Structure' },
+    { id: 'as-stoich',       title: 'Atoms, Molecules and Stoichiometry' },
+    { id: 'as-bonding',      title: 'Chemical Bonding' },
+    { id: 'as-states',       title: 'States of Matter' },
+    { id: 'as-energetics',   title: 'Chemical Energetics' },
+    { id: 'as-electrochem',  title: 'Electrochemistry' },
+    { id: 'as-equilibria',   title: 'Equilibria' },
+    { id: 'as-kinetics',     title: 'Reaction Kinetics' },
+    { id: 'as-periodicity',  title: 'The Periodic Table: Chemical Periodicity' },
+    { id: 'as-group2',       title: 'Group 2' },
+    { id: 'as-group17',      title: 'Group 17' },
+    { id: 'as-nitro-sulfur', title: 'Nitrogen and Sulfur' },
+    { id: 'as-organic-intro',title: 'An Introduction to AS Level Organic Chemistry' },
+    { id: 'as-hydrocarbons', title: 'Hydrocarbons' },
+    { id: 'as-halogen',      title: 'Halogen Compounds' },
+    { id: 'as-hydroxy',      title: 'Hydroxy Compounds' },
+    { id: 'as-carbonyl',     title: 'Carbonyl Compounds' },
+    { id: 'as-carboxylic',   title: 'Carboxylic Acids and Derivatives' },
+    { id: 'as-nitrogen',     title: 'Nitrogen Compounds' },
+    { id: 'as-polymer',      title: 'Polymerisation' },
+    { id: 'as-synthesis',    title: 'Organic Synthesis' },
+    { id: 'as-analytical',   title: 'Analytical Techniques' },
   ],
   A2: [
-    { id: 'a2-lattice',     title: 'Lattice Energy & Born–Haber' },
-    { id: 'a2-electro',     title: 'Electrochemistry' },
-    { id: 'a2-acids',       title: 'Acids, Bases & Buffers' },
-    { id: 'a2-entropy',     title: 'Entropy & Gibbs Free Energy' },
-    { id: 'a2-transition',  title: 'Transition Elements' },
-    { id: 'a2-aromatics',   title: 'Arenes & Aromatic Chemistry' },
-    { id: 'a2-analysis',    title: 'Analytical Techniques' },
+    { id: 'a2-energetics',   title: 'Chemical Energetics' },
+    { id: 'a2-electrochem',  title: 'Electrochemistry' },
+    { id: 'a2-equilibria',   title: 'Equilibria' },
+    { id: 'a2-kinetics',     title: 'Reaction Kinetics' },
+    { id: 'a2-group2',       title: 'Group 2' },
+    { id: 'a2-transition',   title: 'Chemistry of Transition Elements' },
+    { id: 'a2-organic-intro',title: 'An Introduction to A Level Organic Chemistry' },
+    { id: 'a2-hydrocarbons', title: 'Hydrocarbons' },
+    { id: 'a2-halogen',      title: 'Halogen Compounds' },
+    { id: 'a2-hydroxy',      title: 'Hydroxy Compounds' },
+    { id: 'a2-carboxylic',   title: 'Carboxylic Acids and Derivatives' },
+    { id: 'a2-nitrogen',     title: 'Nitrogen Compounds' },
+    { id: 'a2-polymer',      title: 'Polymerisation' },
+    { id: 'a2-synthesis',    title: 'Organic Synthesis' },
+    { id: 'a2-analytical',   title: 'Analytical Techniques' },
   ],
 };
 
@@ -190,30 +213,9 @@ const CHAPTERS = {
    EDIT HERE: official notes. Visible to everyone, read-only.
    level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
    ========================================================= */
-const ADMIN_NOTES = [
-  { id: 'adm-1', level: 'AS', chapter: 'as-atoms', title: 'Electron Configuration',
-    content: `Fill order: 1s 2s 2p 3s 3p 4s 3d 4p.\n\nExceptions: Cr = [Ar] 3d⁵ 4s¹, Cu = [Ar] 3d¹⁰ 4s¹.\n\nWhen forming ions, transition metals lose 4s electrons before 3d.` },
-  { id: 'adm-2', level: 'AS', chapter: 'as-atoms', title: 'Ionisation Energy Trends',
-    content: `First IE generally increases across a period (greater nuclear charge, same shielding).\nIt decreases down a group (more shells, more shielding).\n\nDips: Group 2 → 13 (electron enters higher-energy p subshell) and Group 15 → 16 (spin-pair repulsion).` },
-  { id: 'adm-3', level: 'AS', chapter: 'as-moles', title: 'Mole Calculations',
-    content: `n = m / M\nn = c × V (V in dm³)\nGas at r.t.p.: n = V / 24 dm³\npV = nRT (SI units: Pa, m³, K)\n\nPercentage yield = actual / theoretical × 100%\nAtom economy = Mr(desired product) / Σ Mr(all products) × 100%` },
-  { id: 'adm-4', level: 'AS', chapter: 'as-bonding', title: 'VSEPR Shapes',
-    content: `Electron pairs repel to be as far apart as possible; lone pairs repel more than bonding pairs.\n\n2 bp: linear, 180°\n3 bp: trigonal planar, 120°\n4 bp: tetrahedral, 109.5°\n3 bp + 1 lp: pyramidal, 107°\n2 bp + 2 lp: bent, 104.5°\n6 bp: octahedral, 90°` },
-  { id: 'adm-5', level: 'AS', chapter: 'as-energetics', title: "Hess's Law & Bond Enthalpies",
-    content: `Hess's law: the enthalpy change of a reaction is independent of the route taken.\n\nΔH = Σ(bonds broken) − Σ(bonds formed)\nq = mcΔT, then ΔH = −q / n\n\nAverage bond enthalpies give approximate values only.` },
-  { id: 'adm-6', level: 'AS', chapter: 'as-equilibria', title: "Le Chatelier's Principle",
-    content: `If a system at equilibrium is disturbed, the position shifts to oppose the change.\n\n• Increasing concentration of a reactant → shifts right\n• Increasing pressure → shifts to side with fewer gas moles\n• Increasing temperature → shifts in the endothermic direction\n• Catalysts do not change position, only the rate of reaching equilibrium\n\nOnly temperature changes Kc.` },
-  { id: 'adm-7', level: 'AS', chapter: 'as-kinetics', title: 'Collision Theory',
-    content: `Reactions need collisions with energy ≥ Ea and the correct orientation.\n\nHigher temperature: more particles exceed Ea (Boltzmann distribution shifts right).\nCatalyst: provides an alternative route with lower Ea.` },
-  { id: 'adm-8', level: 'A2', chapter: 'a2-electro', title: 'Electrode Potentials',
-    content: `Standard conditions: 298 K, 1 mol dm⁻³, 101 kPa; reference is the standard hydrogen electrode (0.00 V).\n\nE°cell = E°(reduction, more positive) − E°(oxidation, less positive)\nA reaction is feasible when E°cell > 0.\n\nNernst: E = E° + (0.059/z) log([oxidised]/[reduced])` },
-  { id: 'adm-9', level: 'A2', chapter: 'a2-acids', title: 'pH & Buffers',
-    content: `pH = −log[H⁺]; Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 298 K.\nWeak acid: Ka = [H⁺][A⁻]/[HA], so [H⁺] ≈ √(Ka × c).\n\nBuffer: weak acid + its conjugate base. pH = pKa + log([A⁻]/[HA]).` },
-  { id: 'adm-10', level: 'A2', chapter: 'a2-entropy', title: 'Gibbs Free Energy',
-    content: `ΔG = ΔH − TΔS (ΔS in J K⁻¹ mol⁻¹ → convert to kJ).\nA reaction is feasible when ΔG ≤ 0.\n\nEntropy increases with: solid → liquid → gas, more moles of gas, greater disorder.` },
-];
+const ADMIN_NOTES = [];
 
-/* ---------- Storage (per-visitor key) ---------- */
+/* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
 function getVisitorId() {
   try {
@@ -228,23 +230,61 @@ function getVisitorId() {
 const NOTES_KEY = `revise.chemistry.notes.${getVisitorId()}`;
 const LEVEL_KEY = 'revise.chemistry.level';
 
+const DB_NAME = 'RevisePortalChemistryDB';
+const FILE_STORE = 'files';
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+function openFileDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(FILE_STORE)) db.createObjectStore(FILE_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveFileToDb(id, file) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).put(file, id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getFileFromDb(id) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readonly');
+    const req = tx.objectStore(FILE_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteFileFromDb(id) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
 function loadMyNotes() {
   try { const v = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 function saveMyNotes() {
   try { localStorage.setItem(NOTES_KEY, JSON.stringify(myNotes)); return true; } catch { return false; }
 }
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
-function dataUrlToBlob(dataUrl) {
-  const [meta, b64] = dataUrl.split(',');
-  const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: mime });
-}
 
 let myNotes = loadMyNotes();
 let level = (() => {
@@ -281,10 +321,15 @@ function triggerDownload(blob, filename) {
   toast('Download started');
 }
 
-function downloadNote(note, source) {
+async function downloadNote(note, source) {
   if (note.kind === 'file') {
-    try { return triggerDownload(dataUrlToBlob(note.dataUrl), note.fileName); }
-    catch { return toast('Could not read this file'); }
+    try {
+      const blob = await getFileFromDb(note.id);
+      if (!blob) return toast('File not found in browser storage');
+      return triggerDownload(blob, note.fileName);
+    } catch {
+      return toast('Could not read this file');
+    }
   }
   const ch = chapterById(note.chapter);
   const header = [
@@ -295,15 +340,7 @@ function downloadNote(note, source) {
     '',
   ].join('\n');
   const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `chemistry-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Download started');
+  triggerDownload(blob, `chemistry-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
 /* ---------- Rendering ---------- */
@@ -319,12 +356,12 @@ const icons = {
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
   const isFile = note.kind === 'file';
-  const isImage = isFile && /^data:image\/(png|jpe?g|gif|webp);base64,/.test(note.dataUrl || '');
+  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
   const meta = isAdmin ? 'Official'
     : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
   const body = !isFile
     ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
-    : `${isImage ? `<img src="${note.dataUrl}" alt="${esc(note.title)}" class="mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
        <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
   return `
   <li class="rounded-xl border border-line bg-ink">
@@ -350,6 +387,22 @@ function noteItem(note, source) {
   </li>`;
 }
 
+async function hydrateFilePreviews() {
+  const imgs = document.querySelectorAll('img[data-preview-id]');
+  for (const img of imgs) {
+    const id = img.dataset.previewId;
+    try {
+      const blob = await getFileFromDb(id);
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        img.src = url;
+        img.classList.remove('hidden');
+        img.onload = () => setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+    } catch {}
+  }
+}
+
 function renderLevelTabs() {
   document.querySelectorAll('.level-tab').forEach((btn) => {
     const active = btn.dataset.level === level;
@@ -373,10 +426,11 @@ function renderChapters() {
     const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
     const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
     const open = openChapters.has(ch.id);
+    const num = level === 'AS' ? i + 1 : i + 23;
     return `
     <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
       <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-        <span class="font-mono text-sm text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
+        <span class="font-mono text-sm text-hi">${level}.${String(num).padStart(2, '0')}</span>
         <span class="min-w-0 flex-1">
           <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
           <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
@@ -414,6 +468,7 @@ function renderChapters() {
     </details>`;
   }).join('');
   updateToggleAll();
+  hydrateFilePreviews();
 }
 
 function updateToggleAll() {
@@ -482,9 +537,13 @@ $('chapterList').addEventListener('click', (ev) => {
 });
 
 $('confirmCancel').addEventListener('click', () => $('confirmDialog').close());
-$('confirmOk').addEventListener('click', () => {
-  myNotes = myNotes.filter((n) => n.id !== pendingDelete);
+$('confirmOk').addEventListener('click', async () => {
+  const idToDelete = pendingDelete;
+  myNotes = myNotes.filter((n) => n.id !== idToDelete);
   saveMyNotes();
+  if (idToDelete) {
+    try { await deleteFileFromDb(idToDelete); } catch {}
+  }
   pendingDelete = null;
   $('confirmDialog').close();
   render();
@@ -494,7 +553,10 @@ $('confirmOk').addEventListener('click', () => {
 /* ---------- Add note modal ---------- */
 const dialog = $('noteDialog');
 $('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
-  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
+  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c, idx) => {
+    const num = lv === 'AS' ? idx + 1 : idx + 23;
+    return `<option value="${c.id}">${num}. ${esc(c.title)}</option>`;
+  }).join('')}</optgroup>`
 ).join('');
 
 let noteMode = 'type';
@@ -552,12 +614,6 @@ function openNoteDialog(chapterId, mode) {
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
 
-const readAsDataUrl = (file) => new Promise((resolve, reject) => {
-  const r = new FileReader();
-  r.onload = () => resolve(r.result);
-  r.onerror = () => reject(r.error);
-  r.readAsDataURL(file);
-});
 $('openAddNote').addEventListener('click', () => openNoteDialog());
 dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
 [dialog, $('confirmDialog')].forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
@@ -575,14 +631,20 @@ $('noteForm').addEventListener('submit', async (ev) => {
   if (!ch) return showError('Please choose a chapter.');
   if (noteMode === 'file') {
     if (!selectedFile) return showError('Please choose a file to upload.');
-    if (selectedFile.size > MAX_FILE_BYTES) return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is 2 MB.`);
-    let dataUrl;
-    try { dataUrl = await readAsDataUrl(selectedFile); } catch { return showError('Could not read that file. Please try another.'); }
+    if (selectedFile.size > MAX_FILE_BYTES) {
+      return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is ${fmtSize(MAX_FILE_BYTES)}.`);
+    }
+    try {
+      await saveFileToDb(id, selectedFile);
+    } catch {
+      return showError('Could not save that file in browser storage. Please try again.');
+    }
     note = {
       id, kind: 'file', chapter, createdAt: Date.now(),
       title: (title || selectedFile.name.replace(/\.[^.]+$/, '')).slice(0, 80),
-      fileName: selectedFile.name.slice(0, 120), mimeType: selectedFile.type || 'application/octet-stream',
-      size: selectedFile.size, dataUrl,
+      fileName: selectedFile.name.slice(0, 120),
+      mimeType: selectedFile.type || 'application/octet-stream',
+      size: selectedFile.size,
     };
   } else {
     if (!title) return showError('Please add a title.');
@@ -592,8 +654,12 @@ $('noteForm').addEventListener('submit', async (ev) => {
 
   myNotes.push(note);
   if (!saveMyNotes()) {
-    myNotes.pop();
-    return showError('Your browser storage is full. Delete some uploaded files and try again.');
+    if (note.kind === 'file') {
+      toast('Saved file, but note list could not update localStorage');
+    } else {
+      myNotes.pop();
+      return showError('Your browser storage is full. Delete some notes and try again.');
+    }
   }
   dialog.close();
   openChapters.add(chapter);
