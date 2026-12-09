@@ -52,7 +52,7 @@
 <main class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
 
   <section class="pt-10 md:pt-14 rise">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · PHY</p>
+    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · PHYS</p>
     <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <h1 class="text-4xl md:text-6xl font-semibold tracking-tight"><span class="hl">Physics</span></h1>
       <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
@@ -116,7 +116,7 @@
 
     <div class="flex flex-col gap-1.5">
       <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional — uses file name)</span></label>
-      <input id="noteTitle" maxlength="80" placeholder="e.g. Projectile tips" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
+      <input id="noteTitle" maxlength="80" placeholder="e.g. Projectile motion equations" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
     </div>
     <div class="flex flex-col gap-1.5">
       <label for="noteChapter" class="text-sm font-medium">Chapter</label>
@@ -132,7 +132,7 @@
       <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink px-4 py-8 text-center transition hover:border-hi">
         <svg class="text-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
         <span id="fileName" class="text-sm">Choose a file or drag it here</span>
-        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 2 MB</span>
+        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 25 MB</span>
       </label>
       <input id="noteFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.doc,.docx,.ppt,.pptx" class="sr-only" />
     </div>
@@ -162,27 +162,38 @@
 
 <script>
 /* =========================================================
-   EDIT HERE: chapters for each level.
+   EDIT HERE: chapters for each level (Cambridge 9702).
    `id` must be unique and is used to link ADMIN_NOTES.
    ========================================================= */
 const CHAPTERS = {
   AS: [
-    { id: 'as-units',        title: 'Physical Quantities & Units' },
-    { id: 'as-kinematics',   title: 'Kinematics' },
-    { id: 'as-dynamics',     title: 'Dynamics' },
-    { id: 'as-forces',       title: 'Forces, Density & Pressure' },
-    { id: 'as-energy',       title: 'Work, Energy & Power' },
-    { id: 'as-waves',        title: 'Waves & Superposition' },
-    { id: 'as-electricity',  title: 'Electricity & D.C. Circuits' },
+    { id: 'as-quantities-units', title: 'Physical quantities and units' },
+    { id: 'as-kinematics',       title: 'Kinematics' },
+    { id: 'as-dynamics',         title: 'Dynamics' },
+    { id: 'as-forces-density',   title: 'Forces, density and pressure' },
+    { id: 'as-work-energy',      title: 'Work, energy and power' },
+    { id: 'as-deformation',      title: 'Deformation of solids' },
+    { id: 'as-waves',            title: 'Waves' },
+    { id: 'as-superposition',    title: 'Superposition' },
+    { id: 'as-electricity',      title: 'Electricity' },
+    { id: 'as-dc-circuits',      title: 'D.C. circuits' },
+    { id: 'as-particle-physics', title: 'Particle physics' },
   ],
   A2: [
-    { id: 'a2-circular',     title: 'Motion in a Circle' },
-    { id: 'a2-gravity',      title: 'Gravitational Fields' },
-    { id: 'a2-thermal',      title: 'Thermal Physics & Ideal Gases' },
-    { id: 'a2-oscillations', title: 'Oscillations' },
-    { id: 'a2-efields',      title: 'Electric Fields & Capacitance' },
-    { id: 'a2-magnetism',    title: 'Magnetic Fields & Induction' },
-    { id: 'a2-quantum',      title: 'Quantum & Nuclear Physics' },
+    { id: 'a2-circular-motion',   title: 'Motion in a circle' },
+    { id: 'a2-gravitational',     title: 'Gravitational fields' },
+    { id: 'a2-temperature',       title: 'Temperature' },
+    { id: 'a2-ideal-gases',       title: 'Ideal gases' },
+    { id: 'a2-thermodynamics',    title: 'Thermodynamics' },
+    { id: 'a2-oscillations',      title: 'Oscillations' },
+    { id: 'a2-electric-fields',   title: 'Electric fields' },
+    { id: 'a2-capacitance',       title: 'Capacitance' },
+    { id: 'a2-magnetic-fields',   title: 'Magnetic fields' },
+    { id: 'a2-alternating-curr',  title: 'Alternating currents' },
+    { id: 'a2-quantum-physics',   title: 'Quantum physics' },
+    { id: 'a2-nuclear-physics',   title: 'Nuclear physics' },
+    { id: 'a2-medical-physics',   title: 'Medical physics' },
+    { id: 'a2-astronomy-cosmo',   title: 'Astronomy and cosmology' },
   ],
 };
 
@@ -190,32 +201,9 @@ const CHAPTERS = {
    EDIT HERE: official notes. Visible to everyone, read-only.
    level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
    ========================================================= */
-const ADMIN_NOTES = [
-  { id: 'adm-1', level: 'AS', chapter: 'as-units', title: 'SI Base Units & Homogeneity',
-    content: `SI base units: kg, m, s, A, K, mol (and cd).\n\nDerived units are combinations, e.g. N = kg m s⁻², J = kg m² s⁻².\n\nA homogeneous equation has the same base units on both sides — use this to check formulae.\n\nScalars have magnitude only (mass, energy). Vectors have magnitude and direction (velocity, force).` },
-  { id: 'adm-2', level: 'AS', chapter: 'as-units', title: 'Errors & Uncertainties',
-    content: `Systematic error: constant offset (e.g. zero error) — affects accuracy.\nRandom error: scatter in readings — affects precision; reduce by repeating and averaging.\n\nCombining uncertainties:\n• Adding/subtracting → add absolute uncertainties\n• Multiplying/dividing → add percentage uncertainties\n• Powers → multiply percentage uncertainty by the power` },
-  { id: 'adm-3', level: 'AS', chapter: 'as-kinematics', title: 'SUVAT Equations',
-    content: `Valid only for constant acceleration:\n\nv = u + at\ns = ut + ½at²\nv² = u² + 2as\ns = ½(u + v)t\n\nGradient of an s–t graph = velocity.\nGradient of a v–t graph = acceleration; area under it = displacement.` },
-  { id: 'adm-4', level: 'AS', chapter: 'as-kinematics', title: 'Projectile Motion',
-    content: `Treat horizontal and vertical motion independently.\n\nHorizontal: constant velocity (no air resistance), s = ut.\nVertical: constant acceleration g = 9.81 m s⁻² downward.\n\nTime of flight is set by the vertical motion.` },
-  { id: 'adm-5', level: 'AS', chapter: 'as-dynamics', title: "Newton's Laws & Momentum",
-    content: `1st law: an object stays at rest or constant velocity unless a resultant force acts.\n2nd law: F = Δp/Δt (F = ma for constant mass).\n3rd law: forces come in equal and opposite pairs acting on different bodies.\n\nMomentum p = mv is conserved in a closed system.\nElastic collision: kinetic energy also conserved; relative speed of approach = relative speed of separation.` },
-  { id: 'adm-6', level: 'AS', chapter: 'as-energy', title: 'Energy & Power',
-    content: `W = Fs cos θ\nEk = ½mv², ΔEp = mgΔh\nP = W/t = Fv\nEfficiency = useful output / total input × 100%` },
-  { id: 'adm-7', level: 'AS', chapter: 'as-electricity', title: 'Circuit Essentials',
-    content: `I = ΔQ/Δt, V = W/Q, R = V/I\nR = ρL/A\nP = IV = I²R = V²/R\n\nKirchhoff 1: sum of currents into a junction = sum out (charge conservation).\nKirchhoff 2: sum of EMFs = sum of p.d.s around a loop (energy conservation).\n\nPotential divider: Vout = Vin × R2 / (R1 + R2)` },
-  { id: 'adm-8', level: 'A2', chapter: 'a2-circular', title: 'Circular Motion',
-    content: `ω = Δθ/Δt = 2π/T, v = rω\nCentripetal acceleration: a = v²/r = rω²\nCentripetal force: F = mv²/r = mrω²\n\nThe centripetal force is a resultant force directed towards the centre — not an extra force.` },
-  { id: 'adm-9', level: 'A2', chapter: 'a2-gravity', title: 'Gravitational Fields',
-    content: `Newton's law: F = GMm/r²\nField strength: g = GM/r²\nPotential: φ = −GM/r (zero at infinity)\n\nGeostationary orbit: period 24 h, above the equator, moving west to east.` },
-  { id: 'adm-10', level: 'A2', chapter: 'a2-oscillations', title: 'Simple Harmonic Motion',
-    content: `Defining equation: a = −ω²x\nx = x₀ sin ωt, v = ±ω√(x₀² − x²)\nvmax = ωx₀, amax = ω²x₀\n\nTotal energy E = ½mω²x₀² stays constant (no damping).\nResonance: maximum amplitude when driving frequency = natural frequency.` },
-  { id: 'adm-11', level: 'A2', chapter: 'a2-quantum', title: 'Photoelectric Effect',
-    content: `E = hf = hc/λ\nhf = φ + ½mv²max\n\nThreshold frequency f₀ = φ/h. Below it, no electrons are emitted regardless of intensity.\nIntensity affects the number of photoelectrons, not their maximum kinetic energy.\n\nde Broglie wavelength: λ = h/p` },
-];
+const ADMIN_NOTES = [];
 
-/* ---------- Storage (per-visitor key) ---------- */
+/* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
 function getVisitorId() {
   try {
@@ -230,23 +218,61 @@ function getVisitorId() {
 const NOTES_KEY = `revise.physics.notes.${getVisitorId()}`;
 const LEVEL_KEY = 'revise.physics.level';
 
+const DB_NAME = 'RevisePortalPhysicsDB';
+const FILE_STORE = 'files';
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+function openFileDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(FILE_STORE)) db.createObjectStore(FILE_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveFileToDb(id, file) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).put(file, id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getFileFromDb(id) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readonly');
+    const req = tx.objectStore(FILE_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteFileFromDb(id) {
+  const db = await openFileDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
 function loadMyNotes() {
   try { const v = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 function saveMyNotes() {
   try { localStorage.setItem(NOTES_KEY, JSON.stringify(myNotes)); return true; } catch { return false; }
 }
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
-function dataUrlToBlob(dataUrl) {
-  const [meta, b64] = dataUrl.split(',');
-  const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: mime });
-}
 
 let myNotes = loadMyNotes();
 let level = (() => {
@@ -283,10 +309,15 @@ function triggerDownload(blob, filename) {
   toast('Download started');
 }
 
-function downloadNote(note, source) {
+async function downloadNote(note, source) {
   if (note.kind === 'file') {
-    try { return triggerDownload(dataUrlToBlob(note.dataUrl), note.fileName); }
-    catch { return toast('Could not read this file'); }
+    try {
+      const blob = await getFileFromDb(note.id);
+      if (!blob) return toast('File not found in browser storage');
+      return triggerDownload(blob, note.fileName);
+    } catch {
+      return toast('Could not read this file');
+    }
   }
   const ch = chapterById(note.chapter);
   const header = [
@@ -297,15 +328,7 @@ function downloadNote(note, source) {
     '',
   ].join('\n');
   const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `physics-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Download started');
+  triggerDownload(blob, `physics-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
 /* ---------- Rendering ---------- */
@@ -321,12 +344,12 @@ const icons = {
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
   const isFile = note.kind === 'file';
-  const isImage = isFile && /^data:image\/(png|jpe?g|gif|webp);base64,/.test(note.dataUrl || '');
+  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
   const meta = isAdmin ? 'Official'
     : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
   const body = !isFile
     ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
-    : `${isImage ? `<img src="${note.dataUrl}" alt="${esc(note.title)}" class="mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
        <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
   return `
   <li class="rounded-xl border border-line bg-ink">
@@ -352,6 +375,22 @@ function noteItem(note, source) {
   </li>`;
 }
 
+async function hydrateFilePreviews() {
+  const imgs = document.querySelectorAll('img[data-preview-id]');
+  for (const img of imgs) {
+    const id = img.dataset.previewId;
+    try {
+      const blob = await getFileFromDb(id);
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        img.src = url;
+        img.classList.remove('hidden');
+        img.onload = () => setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+    } catch {}
+  }
+}
+
 function renderLevelTabs() {
   document.querySelectorAll('.level-tab').forEach((btn) => {
     const active = btn.dataset.level === level;
@@ -375,10 +414,11 @@ function renderChapters() {
     const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
     const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
     const open = openChapters.has(ch.id);
+    const num = level === 'AS' ? i + 1 : i + 12;
     return `
     <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
       <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-        <span class="font-mono text-sm text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
+        <span class="font-mono text-sm text-hi">${level}.${String(num).padStart(2, '0')}</span>
         <span class="min-w-0 flex-1">
           <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
           <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
@@ -416,6 +456,7 @@ function renderChapters() {
     </details>`;
   }).join('');
   updateToggleAll();
+  hydrateFilePreviews();
 }
 
 function updateToggleAll() {
@@ -484,9 +525,13 @@ $('chapterList').addEventListener('click', (ev) => {
 });
 
 $('confirmCancel').addEventListener('click', () => $('confirmDialog').close());
-$('confirmOk').addEventListener('click', () => {
-  myNotes = myNotes.filter((n) => n.id !== pendingDelete);
+$('confirmOk').addEventListener('click', async () => {
+  const idToDelete = pendingDelete;
+  myNotes = myNotes.filter((n) => n.id !== idToDelete);
   saveMyNotes();
+  if (idToDelete) {
+    try { await deleteFileFromDb(idToDelete); } catch {}
+  }
   pendingDelete = null;
   $('confirmDialog').close();
   render();
@@ -496,7 +541,10 @@ $('confirmOk').addEventListener('click', () => {
 /* ---------- Add note modal ---------- */
 const dialog = $('noteDialog');
 $('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
-  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
+  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c, idx) => {
+    const num = lv === 'AS' ? idx + 1 : idx + 12;
+    return `<option value="${c.id}">${num}. ${esc(c.title)}</option>`;
+  }).join('')}</optgroup>`
 ).join('');
 
 let noteMode = 'type';
@@ -554,12 +602,6 @@ function openNoteDialog(chapterId, mode) {
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
 
-const readAsDataUrl = (file) => new Promise((resolve, reject) => {
-  const r = new FileReader();
-  r.onload = () => resolve(r.result);
-  r.onerror = () => reject(r.error);
-  r.readAsDataURL(file);
-});
 $('openAddNote').addEventListener('click', () => openNoteDialog());
 dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
 [dialog, $('confirmDialog')].forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
@@ -577,14 +619,20 @@ $('noteForm').addEventListener('submit', async (ev) => {
   if (!ch) return showError('Please choose a chapter.');
   if (noteMode === 'file') {
     if (!selectedFile) return showError('Please choose a file to upload.');
-    if (selectedFile.size > MAX_FILE_BYTES) return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is 2 MB.`);
-    let dataUrl;
-    try { dataUrl = await readAsDataUrl(selectedFile); } catch { return showError('Could not read that file. Please try another.'); }
+    if (selectedFile.size > MAX_FILE_BYTES) {
+      return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is ${fmtSize(MAX_FILE_BYTES)}.`);
+    }
+    try {
+      await saveFileToDb(id, selectedFile);
+    } catch {
+      return showError('Could not save that file in browser storage. Please try again.');
+    }
     note = {
       id, kind: 'file', chapter, createdAt: Date.now(),
       title: (title || selectedFile.name.replace(/\.[^.]+$/, '')).slice(0, 80),
-      fileName: selectedFile.name.slice(0, 120), mimeType: selectedFile.type || 'application/octet-stream',
-      size: selectedFile.size, dataUrl,
+      fileName: selectedFile.name.slice(0, 120),
+      mimeType: selectedFile.type || 'application/octet-stream',
+      size: selectedFile.size,
     };
   } else {
     if (!title) return showError('Please add a title.');
@@ -594,8 +642,12 @@ $('noteForm').addEventListener('submit', async (ev) => {
 
   myNotes.push(note);
   if (!saveMyNotes()) {
-    myNotes.pop();
-    return showError('Your browser storage is full. Delete some uploaded files and try again.');
+    if (note.kind === 'file') {
+      toast('Saved file, but note list could not update localStorage');
+    } else {
+      myNotes.pop();
+      return showError('Your browser storage is full. Delete some notes and try again.');
+    }
   }
   dialog.close();
   openChapters.add(chapter);
