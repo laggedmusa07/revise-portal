@@ -167,27 +167,22 @@
    ========================================================= */
 const CHAPTERS = {
   AS: [
-    { id: 'as-cells',        title: 'Cell structure' },
-    { id: 'as-molecules',    title: 'Biological molecules' },
-    { id: 'as-enzymes',      title: 'Enzymes' },
-    { id: 'as-membranes',    title: 'Cell membranes and transport' },
-    { id: 'as-mitosis',      title: 'The mitotic cell cycle' },
-    { id: 'as-nucleic',      title: 'Nucleic acids and protein synthesis' },
-    { id: 'as-transport-p',  title: 'Transport in plants' },
-    { id: 'as-transport-m',  title: 'Transport in mammals' },
-    { id: 'as-gas-exchange', title: 'Gas exchange' },
-    { id: 'as-diseases',     title: 'Infectious diseases' },
-    { id: 'as-immunity',     title: 'Immunity' },
+    { id: 'as-cells',       title: 'Cell Structure' },
+    { id: 'as-molecules',   title: 'Biological Molecules' },
+    { id: 'as-enzymes',     title: 'Enzymes' },
+    { id: 'as-membranes',   title: 'Cell Membranes & Transport' },
+    { id: 'as-division',    title: 'The Mitotic Cell Cycle' },
+    { id: 'as-nucleic',     title: 'Nucleic Acids & Protein Synthesis' },
+    { id: 'as-transport',   title: 'Transport in Mammals & Plants' },
   ],
   A2: [
-    { id: 'a2-respiration',  title: 'Energy and respiration' },
-    { id: 'a2-photo',        title: 'Photosynthesis' },
-    { id: 'a2-homeostasis',  title: 'Homeostasis' },
-    { id: 'a2-control',      title: 'Control and coordination' },
-    { id: 'a2-inheritance',  title: 'Inheritance' },
-    { id: 'a2-selection',    title: 'Selection and evolution' },
-    { id: 'a2-biodiversity', title: 'Classification, biodiversity and conservation' },
-    { id: 'a2-genetech',     title: 'Genetic technology' },
+    { id: 'a2-energy',      title: 'Energy & Respiration' },
+    { id: 'a2-photo',       title: 'Photosynthesis' },
+    { id: 'a2-homeostasis', title: 'Homeostasis' },
+    { id: 'a2-control',     title: 'Control & Coordination' },
+    { id: 'a2-inheritance', title: 'Inherited Change' },
+    { id: 'a2-evolution',   title: 'Selection & Evolution' },
+    { id: 'a2-genetech',    title: 'Genetic Technology' },
   ],
 };
 
@@ -195,8 +190,30 @@ const CHAPTERS = {
    EDIT HERE: official notes. Visible to everyone, read-only.
    level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
    ========================================================= */
-const ADMIN_NOTES = [];
-/* ---------- Storage (per-visitor key) ---------- */
+const ADMIN_NOTES = [
+  { id: 'adm-1', level: 'AS', chapter: 'as-cells', title: 'Organelles at a Glance',
+    content: `Nucleus: contains DNA; site of transcription.\nRough ER: ribosomes attached; protein synthesis and transport.\nSmooth ER: lipid and steroid synthesis.\nGolgi body: modifies and packages proteins into vesicles.\nMitochondria: aerobic respiration, ATP production.\nChloroplasts: photosynthesis (plants only).\n\nProkaryotes: no nucleus, 70S ribosomes, circular DNA, plasmids.` },
+  { id: 'adm-2', level: 'AS', chapter: 'as-cells', title: 'Microscopy',
+    content: `Magnification = image size / actual size.\n1 mm = 1000 µm; 1 µm = 1000 nm.\n\nResolution: the ability to distinguish two points as separate.\nLight microscope ≈ 200 nm; electron microscope ≈ 0.5 nm.` },
+  { id: 'adm-3', level: 'AS', chapter: 'as-molecules', title: 'Biochemical Tests',
+    content: `Reducing sugars: Benedict's, heat → brick-red precipitate.\nNon-reducing sugars: boil with HCl, neutralise, then Benedict's.\nStarch: iodine → blue-black.\nProtein: biuret → purple.\nLipids: ethanol emulsion test → cloudy white.` },
+  { id: 'adm-4', level: 'AS', chapter: 'as-enzymes', title: 'Enzyme Action',
+    content: `Enzymes are globular proteins that lower activation energy.\nInduced fit: the active site changes shape slightly as the substrate binds.\n\nRate is affected by temperature, pH, enzyme and substrate concentration.\nCompetitive inhibitors bind the active site; non-competitive bind elsewhere and change its shape.\n\nVmax and Km: a lower Km means higher affinity.` },
+  { id: 'adm-5', level: 'AS', chapter: 'as-membranes', title: 'Transport Across Membranes',
+    content: `Diffusion: passive, down a concentration gradient.\nFacilitated diffusion: passive, via channel/carrier proteins.\nOsmosis: water moves from high to low water potential across a partially permeable membrane.\nActive transport: against the gradient, uses ATP and carrier proteins.\nEndo/exocytosis: bulk transport using vesicles.` },
+  { id: 'adm-6', level: 'AS', chapter: 'as-nucleic', title: 'Protein Synthesis',
+    content: `Transcription (nucleus): RNA polymerase builds mRNA complementary to the template strand.\nTranslation (ribosome): tRNA anticodons pair with mRNA codons; amino acids join by peptide bonds.\n\nBase pairing: A–T and C–G in DNA; A–U in RNA.\nThe genetic code is a triplet code, degenerate and non-overlapping.` },
+  { id: 'adm-7', level: 'A2', chapter: 'a2-energy', title: 'Aerobic Respiration',
+    content: `Glycolysis (cytoplasm): glucose → 2 pyruvate, net 2 ATP, 2 reduced NAD.\nLink reaction (matrix): pyruvate → acetyl CoA + CO₂.\nKrebs cycle (matrix): produces reduced NAD/FAD, ATP and CO₂.\nOxidative phosphorylation (inner membrane): electron transport chain, chemiosmosis via ATP synthase; O₂ is the final electron acceptor.` },
+  { id: 'adm-8', level: 'A2', chapter: 'a2-photo', title: 'Photosynthesis Stages',
+    content: `Light-dependent (thylakoids): photolysis of water, ATP and reduced NADP produced, O₂ released.\nLight-independent / Calvin cycle (stroma): RuBP + CO₂ → 2 GP (by rubisco) → triose phosphate; RuBP regenerated.\n\nLimiting factors: light intensity, CO₂ concentration, temperature.` },
+  { id: 'adm-9', level: 'A2', chapter: 'a2-homeostasis', title: 'Negative Feedback',
+    content: `Receptor detects change → coordinator → effector reverses the change.\n\nBlood glucose: insulin (β cells) lowers it; glucagon (α cells) raises it.\nKidney: ADH increases water reabsorption in the collecting duct.` },
+  { id: 'adm-10', level: 'A2', chapter: 'a2-inheritance', title: 'Genetic Crosses',
+    content: `Monohybrid: heterozygous × heterozygous gives 3:1 phenotype ratio.\nDihybrid: gives 9:3:3:1 ratio for unlinked genes.\n\nChi-squared: χ² = Σ (O − E)² / E. Compare against the critical value at p = 0.05.` },
+];
+
+/* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
 function getVisitorId() {
   try {
@@ -210,68 +227,62 @@ function getVisitorId() {
 }
 const NOTES_KEY = `revise.biology.notes.${getVisitorId()}`;
 const LEVEL_KEY = 'revise.biology.level';
-function openNotesDb() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open('RevisePortalFiles', 1);
 
+const DB_NAME = 'RevisePortalBiologyDB';
+const FILE_STORE = 'files';
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+function openFileDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => {
       const db = req.result;
-      if (!db.objectStoreNames.contains('files')) {
-        db.createObjectStore('files');
-      }
+      if (!db.objectStoreNames.contains(FILE_STORE)) db.createObjectStore(FILE_STORE);
     };
-
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
 }
 
-async function saveFileToDb(key, file) {
-  const db = await openNotesDb();
+async function saveFileToDb(id, file) {
+  const db = await openFileDb();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction('files', 'readwrite');
-    tx.objectStore('files').put(file, key);
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).put(file, id);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
 }
 
-async function getFileFromDb(key) {
-  const db = await openNotesDb();
+async function getFileFromDb(id) {
+  const db = await openFileDb();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction('files', 'readonly');
-    const req = tx.objectStore('files').get(key);
-    req.onsuccess = () => resolve(req.result);
+    const tx = db.transaction(FILE_STORE, 'readonly');
+    const req = tx.objectStore(FILE_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
     req.onerror = () => reject(req.error);
   });
 }
 
-async function deleteFileFromDb(key) {
-  const db = await openNotesDb();
+async function deleteFileFromDb(id) {
+  const db = await openFileDb();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction('files', 'readwrite');
-    tx.objectStore('files').delete(key);
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).delete(id);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
 }
+
 function loadMyNotes() {
   try { const v = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 function saveMyNotes() {
   try { localStorage.setItem(NOTES_KEY, JSON.stringify(myNotes)); return true; } catch { return false; }
 }
-const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
-function dataUrlToBlob(dataUrl) {
-  const [meta, b64] = dataUrl.split(',');
-  const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: mime });
-}
 
 let myNotes = loadMyNotes();
 let level = (() => {
@@ -308,10 +319,15 @@ function triggerDownload(blob, filename) {
   toast('Download started');
 }
 
-function downloadNote(note, source) {
+async function downloadNote(note, source) {
   if (note.kind === 'file') {
-    try { return triggerDownload(dataUrlToBlob(note.dataUrl), note.fileName); }
-    catch { return toast('Could not read this file'); }
+    try {
+      const blob = await getFileFromDb(note.id);
+      if (!blob) return toast('File not found in browser storage');
+      return triggerDownload(blob, note.fileName);
+    } catch {
+      return toast('Could not read this file');
+    }
   }
   const ch = chapterById(note.chapter);
   const header = [
@@ -322,15 +338,7 @@ function downloadNote(note, source) {
     '',
   ].join('\n');
   const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `biology-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Download started');
+  triggerDownload(blob, `biology-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
 /* ---------- Rendering ---------- */
@@ -346,12 +354,12 @@ const icons = {
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
   const isFile = note.kind === 'file';
-  const isImage = isFile && /^data:image\/(png|jpe?g|gif|webp);base64,/.test(note.dataUrl || '');
+  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
   const meta = isAdmin ? 'Official'
     : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
   const body = !isFile
     ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
-    : `${isImage ? `<img src="${note.dataUrl}" alt="${esc(note.title)}" class="mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
        <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
   return `
   <li class="rounded-xl border border-line bg-ink">
@@ -375,6 +383,22 @@ function noteItem(note, source) {
       </div>
     </details>
   </li>`;
+}
+
+async function hydrateFilePreviews() {
+  const imgs = document.querySelectorAll('img[data-preview-id]');
+  for (const img of imgs) {
+    const id = img.dataset.previewId;
+    try {
+      const blob = await getFileFromDb(id);
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        img.src = url;
+        img.classList.remove('hidden');
+        img.onload = () => setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+    } catch {}
+  }
 }
 
 function renderLevelTabs() {
@@ -441,6 +465,7 @@ function renderChapters() {
     </details>`;
   }).join('');
   updateToggleAll();
+  hydrateFilePreviews();
 }
 
 function updateToggleAll() {
@@ -509,9 +534,13 @@ $('chapterList').addEventListener('click', (ev) => {
 });
 
 $('confirmCancel').addEventListener('click', () => $('confirmDialog').close());
-$('confirmOk').addEventListener('click', () => {
-  myNotes = myNotes.filter((n) => n.id !== pendingDelete);
+$('confirmOk').addEventListener('click', async () => {
+  const idToDelete = pendingDelete;
+  myNotes = myNotes.filter((n) => n.id !== idToDelete);
   saveMyNotes();
+  if (idToDelete) {
+    try { await deleteFileFromDb(idToDelete); } catch {}
+  }
   pendingDelete = null;
   $('confirmDialog').close();
   render();
@@ -579,12 +608,6 @@ function openNoteDialog(chapterId, mode) {
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
 
-const readAsDataUrl = (file) => new Promise((resolve, reject) => {
-  const r = new FileReader();
-  r.onload = () => resolve(r.result);
-  r.onerror = () => reject(r.error);
-  r.readAsDataURL(file);
-});
 $('openAddNote').addEventListener('click', () => openNoteDialog());
 dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
 [dialog, $('confirmDialog')].forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
@@ -602,14 +625,20 @@ $('noteForm').addEventListener('submit', async (ev) => {
   if (!ch) return showError('Please choose a chapter.');
   if (noteMode === 'file') {
     if (!selectedFile) return showError('Please choose a file to upload.');
-    if (selectedFile.size > MAX_FILE_BYTES) return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is 2 MB.`);
-    let dataUrl;
-    try { dataUrl = await readAsDataUrl(selectedFile); } catch { return showError('Could not read that file. Please try another.'); }
+    if (selectedFile.size > MAX_FILE_BYTES) {
+      return showError(`That file is ${fmtSize(selectedFile.size)}. The limit is ${fmtSize(MAX_FILE_BYTES)}.`);
+    }
+    try {
+      await saveFileToDb(id, selectedFile);
+    } catch {
+      return showError('Could not save that file in browser storage. Please try again.');
+    }
     note = {
       id, kind: 'file', chapter, createdAt: Date.now(),
       title: (title || selectedFile.name.replace(/\.[^.]+$/, '')).slice(0, 80),
-      fileName: selectedFile.name.slice(0, 120), mimeType: selectedFile.type || 'application/octet-stream',
-      size: selectedFile.size, dataUrl,
+      fileName: selectedFile.name.slice(0, 120),
+      mimeType: selectedFile.type || 'application/octet-stream',
+      size: selectedFile.size,
     };
   } else {
     if (!title) return showError('Please add a title.');
@@ -620,7 +649,10 @@ $('noteForm').addEventListener('submit', async (ev) => {
   myNotes.push(note);
   if (!saveMyNotes()) {
     myNotes.pop();
-    return showError('Your browser storage is full. Delete some uploaded files and try again.');
+    if (note.kind === 'file') {
+      try { await deleteFileFromDb(id); } catch {}
+    }
+    return showError('Your browser storage is full. Delete some notes and try again.');
   }
   dialog.close();
   openChapters.add(chapter);
