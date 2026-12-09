@@ -167,27 +167,22 @@
    ========================================================= */
 const CHAPTERS = {
   AS: [
-    { id: 'as-cells',        title: 'Cell structure' },
-    { id: 'as-molecules',    title: 'Biological molecules' },
-    { id: 'as-enzymes',      title: 'Enzymes' },
-    { id: 'as-membranes',    title: 'Cell membranes and transport' },
-    { id: 'as-mitosis',      title: 'The mitotic cell cycle' },
-    { id: 'as-nucleic',      title: 'Nucleic acids and protein synthesis' },
-    { id: 'as-transport-p',  title: 'Transport in plants' },
-    { id: 'as-transport-m',  title: 'Transport in mammals' },
-    { id: 'as-gas-exchange', title: 'Gas exchange' },
-    { id: 'as-diseases',     title: 'Infectious diseases' },
-    { id: 'as-immunity',     title: 'Immunity' },
+    { id: 'as-cells',       title: 'Cell Structure' },
+    { id: 'as-molecules',   title: 'Biological Molecules' },
+    { id: 'as-enzymes',     title: 'Enzymes' },
+    { id: 'as-membranes',   title: 'Cell Membranes & Transport' },
+    { id: 'as-division',    title: 'The Mitotic Cell Cycle' },
+    { id: 'as-nucleic',     title: 'Nucleic Acids & Protein Synthesis' },
+    { id: 'as-transport',   title: 'Transport in Mammals & Plants' },
   ],
   A2: [
-    { id: 'a2-respiration',  title: 'Energy and respiration' },
-    { id: 'a2-photo',        title: 'Photosynthesis' },
-    { id: 'a2-homeostasis',  title: 'Homeostasis' },
-    { id: 'a2-control',      title: 'Control and coordination' },
-    { id: 'a2-inheritance',  title: 'Inheritance' },
-    { id: 'a2-selection',    title: 'Selection and evolution' },
-    { id: 'a2-biodiversity', title: 'Classification, biodiversity and conservation' },
-    { id: 'a2-genetech',     title: 'Genetic technology' },
+    { id: 'a2-energy',      title: 'Energy & Respiration' },
+    { id: 'a2-photo',       title: 'Photosynthesis' },
+    { id: 'a2-homeostasis', title: 'Homeostasis' },
+    { id: 'a2-control',     title: 'Control & Coordination' },
+    { id: 'a2-inheritance', title: 'Inherited Change' },
+    { id: 'a2-evolution',   title: 'Selection & Evolution' },
+    { id: 'a2-genetech',    title: 'Genetic Technology' },
   ],
 };
 
@@ -208,7 +203,7 @@ const ADMIN_NOTES = [
     content: `Diffusion: passive, down a concentration gradient.\nFacilitated diffusion: passive, via channel/carrier proteins.\nOsmosis: water moves from high to low water potential across a partially permeable membrane.\nActive transport: against the gradient, uses ATP and carrier proteins.\nEndo/exocytosis: bulk transport using vesicles.` },
   { id: 'adm-6', level: 'AS', chapter: 'as-nucleic', title: 'Protein Synthesis',
     content: `Transcription (nucleus): RNA polymerase builds mRNA complementary to the template strand.\nTranslation (ribosome): tRNA anticodons pair with mRNA codons; amino acids join by peptide bonds.\n\nBase pairing: A–T and C–G in DNA; A–U in RNA.\nThe genetic code is a triplet code, degenerate and non-overlapping.` },
-  { id: 'adm-7', level: 'A2', chapter: 'a2-respiration', title: 'Aerobic Respiration',
+  { id: 'adm-7', level: 'A2', chapter: 'a2-energy', title: 'Aerobic Respiration',
     content: `Glycolysis (cytoplasm): glucose → 2 pyruvate, net 2 ATP, 2 reduced NAD.\nLink reaction (matrix): pyruvate → acetyl CoA + CO₂.\nKrebs cycle (matrix): produces reduced NAD/FAD, ATP and CO₂.\nOxidative phosphorylation (inner membrane): electron transport chain, chemiosmosis via ATP synthase; O₂ is the final electron acceptor.` },
   { id: 'adm-8', level: 'A2', chapter: 'a2-photo', title: 'Photosynthesis Stages',
     content: `Light-dependent (thylakoids): photolysis of water, ATP and reduced NADP produced, O₂ released.\nLight-independent / Calvin cycle (stroma): RuBP + CO₂ → 2 GP (by rubisco) → triose phosphate; RuBP regenerated.\n\nLimiting factors: light intensity, CO₂ concentration, temperature.` },
@@ -217,7 +212,6 @@ const ADMIN_NOTES = [
   { id: 'adm-10', level: 'A2', chapter: 'a2-inheritance', title: 'Genetic Crosses',
     content: `Monohybrid: heterozygous × heterozygous gives 3:1 phenotype ratio.\nDihybrid: gives 9:3:3:1 ratio for unlinked genes.\n\nChi-squared: χ² = Σ (O − E)² / E. Compare against the critical value at p = 0.05.` },
 ];
-```[cite: 5, 7]
 
 /* ---------- Storage (per-visitor key) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
