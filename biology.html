@@ -648,6 +648,7 @@ $('noteForm').addEventListener('submit', async (ev) => {
 
   myNotes.push(note);
   if (!saveMyNotes()) {
+    toast('Saved file, but note list could not update localStorage');
     myNotes.pop();
     if (note.kind === 'file') {
       try { await deleteFileFromDb(id); } catch {}
