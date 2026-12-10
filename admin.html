@@ -3,204 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin - Revise Portal</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
+  <title>Revise Portal — Admin</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #f8fafc; }
-    .card { background: #1e293b; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
-    input, select, textarea, button { width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; font-size: 15px; }
-    button { background: #3b82f6; border: none; font-weight: 600; cursor: pointer; }
-    button:hover { background: #2563eb; }
-    button.danger { background: #ef4444; width: auto; padding: 6px 12px; font-size: 13px; margin: 0; }
-    .hidden { display: none; }
-    .note-item { border-top: 1px solid #334155; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .links { margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; }
-    a { color: #60a5fa; }
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #0d121d;
+      --line: #243047;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 650;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #1b2436;
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #243047;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #c9d4e5;
+      margin-bottom: 6px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="file"] {
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    input[type="file"]::file-selector-button {
+      margin-right: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #1b2436;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      min-height: 1.2em;
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.err {
+      color: var(--danger);
+    }
+
+    .status.info {
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <h1>Revise Portal — Admin</h1>
+  <main class="wrap">
+    <div class="top-bar">
+      <h1>Revise Portal — Admin</h1>
+      <span id="authStatus" class="auth-pill">Checking session…</span>
+    </div>
 
-  <!-- Login Form -->
-  <div id="login-box" class="card">
-    <h2>Admin Login</h2>
-    <input type="email" id="email" placeholder="Admin Email" />
-    <input type="password" id="password" placeholder="Password" />
-    <button onclick="login()">Sign In</button>
-    <p id="login-msg" style="color:#f87171;"></p>
-  </div>
-
-  <!-- Admin Note Editor -->
-  <div id="editor-box" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+    <section class="card">
+      <div class="card-header">
         <h2>Add New Note / File / Link</h2>
-        <button onclick="logout()" style="width:auto; background:#475569; margin:0;">Logout</button>
+        <button id="logoutBtn" type="button" class="btn">Logout</button>
       </div>
 
-      <label>Subject</label>
-      <select id="subject">
-        <option value="biology">Biology</option>
-        <option value="chemistry">Chemistry</option>
-        <option value="computer-science">Computer Science</option>
-        <option value="math">Math</option>
-        <option value="physics">Physics</option>
-      </select>
+      <form id="noteForm" novalidate>
+        <div class="field">
+          <label for="subjectSelect">Subject</label>
+          <select id="subjectSelect" name="subject">
+            <option value="Biology">Biology</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Physics">Physics</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Computer Science">Computer Science</option>
+          </select>
+        </div>
 
-      <label>Topic (must match your topic name/ID)</label>
-      <input type="text" id="topic" placeholder="e.g. Cell Structure, Kinematics, Algebra" />
+        <div class="field">
+          <label for="topicInput">Topic (must match your topic name/ID)</label>
+          <input
+            id="topicInput"
+            name="topic"
+            type="text"
+            placeholder="e.g. Cell Structure, Kinematics, Algebra"
+            required
+          />
+        </div>
 
-      <label>Note Title</label>
-      <input type="text" id="title" placeholder="e.g. Key Formulas & Exam Tips" />
+        <div class="field">
+          <label for="titleInput">Note Title</label>
+          <input
+            id="titleInput"
+            name="title"
+            type="text"
+            placeholder="e.g. Key Formulas & Exam Tips"
+            required
+          />
+        </div>
 
-      <label>Upload File from Computer (optional)</label>
-      <input type="file" id="file-input" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.txt,.md" />
+        <div class="field">
+          <label for="fileInput">Upload File from Computer (optional)</label>
+          <input id="fileInput" name="file" type="file" />
+        </div>
 
-      <label>Or Paste Resource / File Link (optional)</label>
-      <input type="url" id="resource-link" placeholder="https://drive.google.com/... or https://example.com/notes.pdf" />
+        <div class="field">
+          <label for="linkInput">Or Paste Resource / File Link (optional)</label>
+          <input
+            id="linkInput"
+            name="link"
+            type="text"
+            placeholder="https://drive.google.com/... or https://example.com/notes.pdf"
+          />
+        </div>
 
-      <label>Note Content (optional if adding a file or link)</label>
-      <textarea id="content" rows="6" placeholder="Write your revision notes here..."></textarea>
+        <div class="field">
+          <label for="contentInput">Note Content (optional if adding a file or link)</label>
+          <textarea
+            id="contentInput"
+            name="content"
+            placeholder="Write your revision notes here..."
+          ></textarea>
+        </div>
 
-      <button id="publish-btn" onclick="saveNote()">Publish Note</button>
-      <p id="save-msg" style="color:#4ade80;"></p>
-    </div>
+        <button id="publishBtn" type="submit" class="btn btn-primary">Publish Note</button>
+        <div id="statusMsg" class="status info" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
 
-    <div class="card">
-      <h2>Published Notes</h2>
-      <div id="notes-list">Loading...</div>
-    </div>
-  </div>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  <script>
-    async function checkSession() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session) {
-        document.getElementById("login-box").classList.add("hidden");
-        document.getElementById("editor-box").classList.remove("hidden");
-        loadNotes();
-      }
+    const SUPABASE_URL = 'https://kpcqnqxkxcunacpkilkx.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ZZsUfjYUvWM_Ou_cPJj5YA_TP_ddF-r';
+    const TABLE_NAME = 'admin_notes';
+    const BUCKET_NAME = 'notes-pdfs';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById('noteForm');
+    const authStatus = document.getElementById('authStatus');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const publishBtn = document.getElementById('publishBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    const subjectSelect = document.getElementById('subjectSelect');
+    const topicInput = document.getElementById('topicInput');
+    const titleInput = document.getElementById('titleInput');
+    const fileInput = document.getElementById('fileInput');
+    const linkInput = document.getElementById('linkInput');
+    const contentInput = document.getElementById('contentInput');
+
+    function setStatus(message, type = 'info') {
+      statusMsg.textContent = message;
+      statusMsg.className = `status ${type}`;
     }
 
-    async function login() {
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        document.getElementById("login-msg").textContent = error.message;
+    async function refreshAuthBadge() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user?.email) {
+        authStatus.textContent = `Signed in: ${session.user.email}`;
+        logoutBtn.disabled = false;
       } else {
-        location.reload();
+        authStatus.textContent = 'Not signed in';
+        logoutBtn.disabled = true;
       }
+      return session;
     }
 
-    async function logout() {
-      await supabaseClient.auth.signOut();
-      location.reload();
+    async function ensureSession() {
+      const existing = await refreshAuthBadge();
+      if (existing) return existing;
+
+      const email = window.prompt('Admin email:');
+      const password = window.prompt('Admin password:');
+      if (!email || !password) {
+        setStatus('Sign-in cancelled.', 'err');
+        return null;
+      }
+
+      setStatus('Signing in…', 'info');
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) {
+        setStatus(`Login failed: ${error.message}`, 'err');
+        return null;
+      }
+
+      await refreshAuthBadge();
+      return data.session;
     }
 
-    async function saveNote() {
-      const btn = document.getElementById("publish-btn");
-      const subject = document.getElementById("subject").value;
-      const topic = document.getElementById("topic").value.trim();
-      const title = document.getElementById("title").value.trim();
-      const content = document.getElementById("content").value.trim();
-      const fileInput = document.getElementById("file-input");
-      const fileUrlInput = document.getElementById("resource-link").value.trim();
-      const file = fileInput.files[0];
+    logoutBtn.addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      await refreshAuthBadge();
+      setStatus('Logged out.', 'info');
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const subject = subjectSelect.value.trim();
+      const topic = topicInput.value.trim();
+      const title = titleInput.value.trim();
+      const linkVal = linkInput.value.trim();
+      const content = contentInput.value.trim();
+      const file = fileInput.files?.[0] || null;
 
       if (!topic || !title) {
-        return alert("Please enter both a Topic and Note Title.");
-      }
-      if (fileUrlInput && !/^https?:\/\//i.test(fileUrlInput)) {
-        return alert("Link must start with https:// or http://");
-      }
-      if (!content && !file && !fileUrlInput) {
-        return alert("Please write notes, upload a file from your computer, or paste a link.");
+        setStatus('Please enter both Topic and Note Title.', 'err');
+        return;
       }
 
-      btn.disabled = true;
-      btn.textContent = "Saving...";
+      if (!file && !linkVal && !content) {
+        setStatus('Add at least a file, a resource link, or some note content.', 'err');
+        return;
+      }
 
-      let pdf_url = null;
+      const session = await ensureSession();
+      if (!session) return;
 
-      if (file) {
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const filePath = `${subject}/${Date.now()}-${safeName}`;
+      publishBtn.disabled = true;
 
-        const { error: uploadError } = await supabaseClient.storage
-          .from("notes-pdfs")
-          .upload(filePath, file, { contentType: file.type || "application/octet-stream" });
+      try {
+        let fileUrl = linkVal;
+        let pdfUrl = linkVal.toLowerCase().includes('.pdf') ? linkVal : '';
 
-        if (uploadError) {
-          btn.disabled = false;
-          btn.textContent = "Publish Note";
-          return alert("File upload error: " + uploadError.message);
+        if (file) {
+          setStatus(`Uploading "${file.name}" to ${BUCKET_NAME}…`, 'info');
+          const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const subjectFolder = subject.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          const storagePath = `${subjectFolder}/${Date.now()}-${safeFileName}`;
+
+          const { error: uploadError } = await supabase.storage
+            .from(BUCKET_NAME)
+            .upload(storagePath, file, { upsert: false });
+
+          if (uploadError) {
+            throw new Error(`File upload failed: ${uploadError.message}`);
+          }
+
+          const { data: publicData } = supabase.storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(storagePath);
+
+          fileUrl = publicData.publicUrl;
+          if (file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf') {
+            pdfUrl = publicData.publicUrl;
+          }
         }
 
-        const { data: urlData } = supabaseClient.storage
-          .from("notes-pdfs")
-          .getPublicUrl(filePath);
+        setStatus('Saving note to database…', 'info');
+        const { error: insertError } = await supabase
+          .from(TABLE_NAME)
+          .insert({
+            subject,
+            topic,
+            title,
+            content,
+            pdf_url: pdfUrl,
+            file_url: fileUrl,
+          });
 
-        pdf_url = urlData.publicUrl;
+        if (insertError) {
+          throw new Error(`Database insert failed: ${insertError.message}`);
+        }
+
+        form.reset();
+        setStatus('Note published successfully!', 'ok');
+      } catch (err) {
+        setStatus(err.message || 'Something went wrong while publishing.', 'err');
+      } finally {
+        publishBtn.disabled = false;
       }
+    });
 
-      const { error } = await supabaseClient
-        .from("admin_notes")
-        .insert([{
-          subject,
-          topic,
-          title,
-          content: content || null,
-          pdf_url,
-          file_url: fileUrlInput || null
-        }]);
+    supabase.auth.onAuthStateChange(() => {
+      refreshAuthBadge();
+    });
 
-      btn.disabled = false;
-      btn.textContent = "Publish Note";
-
-      if (error) {
-        alert("Error saving note: " + error.message);
-      } else {
-        document.getElementById("save-msg").textContent = "Note published!";
-        document.getElementById("title").value = "";
-        document.getElementById("content").value = "";
-        document.getElementById("resource-link").value = "";
-        fileInput.value = "";
-        loadNotes();
-      }
-    }
-
-    async function loadNotes() {
-      const { data, error } = await supabaseClient
-        .from("admin_notes")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      const list = document.getElementById("notes-list");
-      if (error) return (list.textContent = error.message);
-
-      list.innerHTML = data.map(n => `
-        <div class="note-item">
-          <div>
-            <strong>[${n.subject.toUpperCase()}] ${n.topic}</strong> — ${n.title}
-            <div class="links">
-              ${n.pdf_url ? `<a href="${n.pdf_url}" target="_blank" rel="noopener">Uploaded File</a>` : ""}
-              ${n.file_url ? `<a href="${n.file_url}" target="_blank" rel="noopener">External Link</a>` : ""}
-            </div>
-          </div>
-          <button class="danger" onclick="deleteNote('${n.id}')">Delete</button>
-        </div>
-      `).join("") || "No notes yet.";
-    }
-
-    async function deleteNote(id) {
-      if (!confirm("Delete this note?")) return;
-      await supabaseClient.from("admin_notes").delete().eq("id", id);
-      loadNotes();
-    }
-
-    checkSession();
+    refreshAuthBadge();
   </script>
 </body>
 </html>
