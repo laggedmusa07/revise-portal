@@ -650,133 +650,28 @@ $('noteForm').addEventListener('submit', async (ev) => {
 openChapters.add(CHAPTERS[level][0].id);
 render();
 </script>
-<!-- Doubt Solver Chat Widget -->
-<button id="aiToggle" type="button" class="fixed bottom-5 right-5 z-40 rounded-full bg-hi px-4 py-3 text-sm font-medium text-ink shadow-lg hover:brightness-110 transition">
-  Ask Gemini
+<!-- Open Gemini Side Window Button -->
+<button id="openGeminiBtn" type="button" class="fixed bottom-5 right-5 z-40 rounded-full bg-hi px-4 py-3 text-sm font-medium text-ink shadow-lg hover:brightness-110 transition">
+  Open Gemini &nearr;
 </button>
-
-<aside id="aiDrawer" aria-label="AI Doubt Solver" class="hidden fixed bottom-20 right-5 z-40 w-[calc(100%-2.5rem)] max-w-sm rounded-2xl border border-line bg-panel text-fg shadow-2xl overflow-hidden">
-  <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
-    <div>
-      <p class="text-sm font-semibold">Doubt Solver</p>
-      <p id="aiSubLabel" class="text-xs text-muted">Biology · Gemini</p>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button id="aiPopout" type="button" class="rounded-md border border-line px-2 py-1 text-xs text-fg hover:border-hi hover:text-hi transition">
-        Open Gemini &nearr;
-      </button>
-      <button id="aiClose" type="button" class="rounded-md px-2 py-1 text-xs text-muted hover:text-fg">Close</button>
-    </div>
-  </div>
-
-  <div class="border-b border-line bg-ink px-3 py-2">
-    <input id="aiKeyInput" type="password" placeholder="Optional: Paste Gemini API key for in-page chat" class="w-full rounded-lg border border-line bg-panel px-2.5 py-1.5 text-xs text-fg placeholder:text-muted focus:border-hi focus:outline-none" />
-  </div>
-
-  <div id="aiMessages" class="flex h-72 flex-col gap-2.5 overflow-y-auto p-4 text-sm">
-    <p class="rounded-xl border border-line bg-ink px-3 py-2 text-xs leading-relaxed text-muted">
-      Paste an API key above to chat right here, or click <strong class="text-fg">Open Gemini &nearr;</strong> to use your logged-in Google account in a side window.
-    </p>
-  </div>
-
-  <form id="aiForm" class="flex gap-2 border-t border-line p-3">
-    <input id="aiPrompt" type="text" required placeholder="Type your doubt…" class="flex-1 rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
-    <button type="submit" class="rounded-lg bg-hi px-3.5 py-2 text-sm font-medium text-ink hover:brightness-110">Send</button>
-  </form>
-</aside>
 
 <script>
 (() => {
   const AI_SUBJECT = 'Biology'; // Change per page: 'Chemistry', 'Computer Science', 'Physics', 'Mathematics'
-  const AI_MODEL = 'gemini-2.5-flash';
-  const KEY_STORAGE = 'revise.gemini.apiKey';
+  const btn = document.getElementById('openGeminiBtn');
 
-  const toggleBtn = document.getElementById('aiToggle');
-  const drawer = document.getElementById('aiDrawer');
-  const closeBtn = document.getElementById('aiClose');
-  const popoutBtn = document.getElementById('aiPopout');
-  const keyInput = document.getElementById('aiKeyInput');
-  const msgsEl = document.getElementById('aiMessages');
-  const form = document.getElementById('aiForm');
-  const promptInput = document.getElementById('aiPrompt');
-  const subLabel = document.getElementById('aiSubLabel');
-
-  subLabel.textContent = `${AI_SUBJECT} · Gemini`;
-  try { keyInput.value = localStorage.getItem(KEY_STORAGE) || ''; } catch {}
-
-  keyInput.addEventListener('input', () => {
-    try { localStorage.setItem(KEY_STORAGE, keyInput.value.trim()); } catch {}
-  });
-
-  popoutBtn.addEventListener('click', () => {
-    const w = 440, h = 720;
+  btn.addEventListener('click', () => {
+    const w = 440;
+    const h = 720;
     const left = Math.max(0, window.screenX + window.outerWidth - w - 20);
     const top = Math.max(0, window.screenY + 60);
-    window.open('https://gemini.google.com/app', 'geminiSideWindow', `width=${w},height=${h},left=${left},top=${top}`);
-  });
-
-  toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('hidden');
-    if (!drawer.classList.contains('hidden')) promptInput.focus();
-  });
-  closeBtn.addEventListener('click', () => drawer.classList.add('hidden'));
-
-  function addBubble(text, isUser) {
-    const div = document.createElement('div');
-    div.className = isUser
-      ? 'ml-auto max-w-[85%] rounded-xl bg-hi px-3 py-2 text-xs font-medium text-ink whitespace-pre-wrap'
-      : 'mr-auto max-w-[90%] rounded-xl border border-line bg-ink px-3 py-2 text-xs leading-relaxed text-fg whitespace-pre-wrap';
-    div.textContent = text;
-    msgsEl.appendChild(div);
-    msgsEl.scrollTop = msgsEl.scrollHeight;
-    return div;
-  }
-
-  form.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const apiKey = keyInput.value.trim();
-    const question = promptInput.value.trim();
-    if (!question) return;
-    if (!apiKey) {
-      addBubble('Paste your Gemini API key above to chat here, or click "Open Gemini ↗" to use your Google account.', false);
-      keyInput.focus();
-      return;
-    }
-
-    addBubble(question, true);
-    promptInput.value = '';
-    const loading = addBubble('Thinking…', false);
-
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_MODEL)}:generateContent`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey,
-          },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: `You are a helpful study tutor for ${AI_SUBJECT}. Explain concepts and student doubts clearly, concisely, and step by step.` }],
-            },
-            contents: [{ role: 'user', parts: [{ text: question }] }],
-          }),
-        }
-      );
-
-      const data = await res.json();
-      if (!res.ok) {
-        loading.textContent = data?.error?.message || 'Request failed. Check your API key.';
-        return;
-      }
-
-      const reply =
-        data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim() ||
-        'No response received.';
-      loading.textContent = reply;
-    } catch {
-      loading.textContent = 'Network error while reaching Gemini.';
+    const win = window.open(
+      'https://gemini.google.com/app',
+      'geminiSideWindow',
+      `width=${w},height=${h},left=${left},top=${top}`
+    );
+    if (!win) {
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
     }
   });
 })();
