@@ -650,26 +650,30 @@ $('noteForm').addEventListener('submit', async (ev) => {
 openChapters.add(CHAPTERS[level][0].id);
 render();
 </script>
-<!-- Open Gemini Side Window Button -->
-<button id="openGeminiBtn" type="button" class="fixed bottom-5 right-5 z-40 rounded-full bg-hi px-4 py-3 text-sm font-medium text-ink shadow-lg hover:brightness-110 transition">
-  Open Gemini &nearr;
-</button>
+<!-- Docked Side-Window Gemini Launcher -->
+<div class="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+  <button id="openGeminiDocked" type="button" class="rounded-full bg-hi px-4 py-3 text-sm font-medium text-ink shadow-lg hover:brightness-110 transition">
+    Open Gemini &nearr;
+  </button>
+</div>
 
 <script>
 (() => {
   const AI_SUBJECT = 'Biology'; // Change per page: 'Chemistry', 'Computer Science', 'Physics', 'Mathematics'
-  const btn = document.getElementById('openGeminiBtn');
+  const btn = document.getElementById('openGeminiDocked');
 
   btn.addEventListener('click', () => {
-    const w = 440;
-    const h = 720;
-    const left = Math.max(0, window.screenX + window.outerWidth - w - 20);
-    const top = Math.max(0, window.screenY + 60);
+    const panelWidth = Math.min(440, Math.floor(window.screen.availWidth * 0.35));
+    const left = window.screen.availLeft + window.screen.availWidth - panelWidth;
+    const top = window.screen.availTop;
+    const height = window.screen.availHeight;
+
     const win = window.open(
       'https://gemini.google.com/app',
-      'geminiSideWindow',
-      `width=${w},height=${h},left=${left},top=${top}`
+      'geminiDockedPane',
+      `width=${panelWidth},height=${height},left=${left},top=${top},noopener=no`
     );
+
     if (!win) {
       window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
     }
