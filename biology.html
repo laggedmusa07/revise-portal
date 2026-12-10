@@ -187,8 +187,8 @@ const CHAPTERS = {
 };
 
 /* =========================================================
-   Official notes: populated from Supabase `admin_notes`
-   (you can also add fallback static items here if desired).
+   Official notes: populated from ./official-notes.json
+   (view-only on page; no download button for official notes).
    ========================================================= */
 const STATIC_ADMIN_NOTES = [];
 let ADMIN_NOTES = [...STATIC_ADMIN_NOTES];
@@ -353,13 +353,7 @@ function triggerDownload(blob, filename) {
   toast('Download started');
 }
 
-async function downloadNote(note, source) {
-  if (note.fileUrl || note.pdfUrl) {
-    const href = note.fileUrl || note.pdfUrl;
-    window.open(href, '_blank', 'noopener,noreferrer');
-    toast('Opening resource');
-    return;
-  }
+async function downloadPersonalNote(note) {
   if (note.kind === 'file') {
     try {
       const blob = await getFileFromDb(note.id);
@@ -373,7 +367,7 @@ async function downloadNote(note, source) {
   const header = [
     note.title,
     `Biology · ${ch ? ch.level + ' Level · ' + ch.title : ''}`,
-    source === 'admin' ? 'Official note — Revise.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
+    `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
     '─'.repeat(40),
     '',
   ].join('\n');
@@ -393,31 +387,44 @@ const icons = {
 
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
-  const isFile = note.kind === 'file';
-  const hasRemoteFile = Boolean(note.fileUrl || note.pdfUrl);
-  const isImage = isFile && !hasRemoteFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
-  const meta = isAdmin
-    ? (hasRemoteFile ? 'Official · Resource / File' : 'Official')
-    : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
 
-  let body = '';
-  if (!isFile) {
-    body = `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content || '')}</p>`;
-  } else if (hasRemoteFile) {
-    const href = note.fileUrl || note.pdfUrl;
-    body = `${note.content ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90 mb-3">${esc(note.content)}</p>` : ''}
-      <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-hi underline underline-offset-4">${icons.file}<span>Open attached file / link</span></a>`;
-  } else {
-    body = `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
-      <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
+  if (isAdmin) {
+    const textBody = note.content
+      ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
+      : `<p class="text-sm text-muted">View-only official note.</p>`;
+    return `
+    <li class="rounded-xl border border-line bg-ink">
+      <details class="group">
+        <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
+          <span class="flex min-w-0 items-center gap-3">
+            <span class="min-w-0">
+              <span class="block truncate text-sm font-medium">${esc(note.title)}</span>
+              <span class="block text-xs text-muted">Official · View only</span>
+            </span>
+          </span>
+          <svg class="chev shrink-0 text-muted transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="border-t border-line px-4 py-4">
+          ${textBody}
+        </div>
+      </details>
+    </li>`;
   }
+
+  const isFile = note.kind === 'file';
+  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
+  const meta = (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
+  const body = !isFile
+    ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
+    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+       <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
 
   return `
   <li class="rounded-xl border border-line bg-ink">
     <details class="group">
       <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
         <span class="flex min-w-0 items-center gap-3">
-          ${isAdmin ? '' : `<span class="shrink-0 text-muted">${isFile ? icons.file : icons.pen}</span>`}
+          <span class="shrink-0 text-muted">${isFile ? icons.file : icons.pen}</span>
           <span class="min-w-0">
             <span class="block truncate text-sm font-medium">${esc(note.title)}</span>
             <span class="block text-xs text-muted">${meta}</span>
@@ -428,8 +435,8 @@ function noteItem(note, source) {
       <div class="border-t border-line px-4 py-4">
         ${body}
         <div class="mt-4 flex flex-wrap gap-2">
-          <button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} ${hasRemoteFile ? 'Open' : 'Download'}</button>
-          ${isAdmin ? '' : `<button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>`}
+          <button data-download="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>
+          <button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>
         </div>
       </div>
     </details>
@@ -534,16 +541,13 @@ window.setOfficialAdminNotes = function setOfficialAdminNotes(rows) {
     .map((row, idx) => {
       const matchedChapter = resolveChapterFromTopic(row.topic, row.level);
       if (!matchedChapter) return null;
-      const resourceUrl = row.file_url || row.pdf_url || '';
       return {
-        id: row.id || `sb-${idx}-${Date.now()}`,
-        kind: resourceUrl ? 'file' : 'text',
+        id: row.id || `json-${idx}-${Date.now()}`,
+        kind: 'text',
         level: matchedChapter.level,
         chapter: matchedChapter.id,
         title: row.title || 'Untitled Note',
         content: row.content || '',
-        fileUrl: resourceUrl,
-        pdfUrl: row.pdf_url || '',
         createdAt: row.created_at ? Date.parse(row.created_at) : Date.now(),
       };
     })
@@ -590,9 +594,8 @@ let pendingDelete = null;
 $('chapterList').addEventListener('click', (ev) => {
   const dl = ev.target.closest('[data-download]');
   if (dl) {
-    const list = dl.dataset.source === 'admin' ? ADMIN_NOTES : myNotes;
-    const note = list.find((n) => n.id === dl.dataset.download);
-    if (note) downloadNote(note, dl.dataset.source);
+    const note = myNotes.find((n) => n.id === dl.dataset.download);
+    if (note) downloadPersonalNote(note);
     return;
   }
   const del = ev.target.closest('[data-delete]');
@@ -747,37 +750,23 @@ openChapters.add(CHAPTERS[level][0].id);
 render();
 </script>
 
-<!-- Supabase Official Notes Loader -->
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-  const SUPABASE_URL = 'https://kpcqnqxkxcunacpkilkx.supabase.co/rest/v1/';
-  const SUPABASE_ANON_KEY = 'U2&-2!qWvQ@EC5_';
-  const SUBJECT_FILTER = 'biology';
-
-  async function loadOfficialNotesFromSupabase() {
-    if (!SUPABASE_URL.startsWith('http') || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
-      return;
-    }
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data, error } = await supabase
-      .from('admin_notes')
-      .select('*')
-      .ilike('subject', SUBJECT_FILTER)
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Failed to load official notes:', error.message);
-      return;
-    }
-
+<!-- Official Notes JSON Loader -->
+<script>
+(async function loadOfficialNotesFromJson() {
+  try {
+    const res = await fetch('./official-notes.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const bioRows = (Array.isArray(rows) ? rows : []).filter(
+      (r) => !r.subject || String(r.subject).toLowerCase() === 'biology'
+    );
     if (typeof window.setOfficialAdminNotes === 'function') {
-      window.setOfficialAdminNotes(data || []);
+      window.setOfficialAdminNotes(bioRows);
     }
+  } catch (err) {
+    console.error('Could not load official-notes.json:', err);
   }
-
-  loadOfficialNotesFromSupabase();
+})();
 </script>
 
 <!-- Docked Side-Window Gemini Launcher -->
