@@ -1,80 +1,118 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-ink">
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0F1218" />
-<title>Chemistry Notes — Revise.</title>
-<meta name="description" content="AS and A2 Chemistry chapter notes: official revision notes plus your own personal notes, saved in your browser." />
+<meta name="theme-color" content="#0a0c10" />
+<title>Chemistry Notes — ReviPedia.</title>
+<meta name="description" content="AS and A2 Chemistry chapter notes on ReviPedia.: official revision notes plus your own personal notes, saved in your browser." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311141c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     theme: {
       extend: {
         colors: {
-          ink: '#0F1218',
-          panel: '#171B23',
-          line: '#272D38',
-          fg: '#E8EAED',
-          muted: '#9AA3B2',
-          hi: '#F2C94C',
+          ink: '#0a0c10',
+          elevated: '#11141c',
+          panel: '#141822',
+          line: 'rgba(255, 255, 255, 0.08)',
+          lineStrong: 'rgba(255, 255, 255, 0.16)',
+          fg: '#f4f6fb',
+          muted: '#949eb3',
+          dim: '#646e82',
+          hi: '#38bdf8',
+          gold: '#f59e0b',
         },
         fontFamily: {
-          sans: ['Geist', 'system-ui', 'sans-serif'],
-          mono: ['Geist Mono', 'ui-monospace', 'monospace'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
         },
       },
     },
   };
 </script>
 <style>
-  body { -webkit-font-smoothing: antialiased; }
-  .hl { background: linear-gradient(transparent 58%, rgba(242,201,76,0.35) 58%); }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise .45s ease both; }
-  dialog::backdrop { background: rgba(5, 7, 10, 0.72); backdrop-filter: blur(4px); }
+  :root {
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --accent-border: rgba(56, 189, 248, 0.36);
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    background-color: #0a0c10;
+    background-image:
+      radial-gradient(circle at 14% 0%, var(--accent-soft), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.07), transparent 36%);
+  }
+  .hl {
+    background: linear-gradient(transparent 60%, var(--accent-soft) 60%);
+    box-shadow: inset 0 -2px 0 var(--accent-border);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .rise { animation: rise .4s ease both; }
+  dialog::backdrop {
+    background: rgba(5, 7, 10, 0.76);
+    backdrop-filter: blur(6px);
+  }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
   details[open] > summary .chev { transform: rotate(180deg); }
 </style>
 </head>
-<body class="bg-ink text-fg font-sans min-h-screen">
+<body class="bg-ink text-fg font-sans min-h-screen selection:bg-hi/20 selection:text-hi">
 
-<header class="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
+<header class="sticky top-0 z-30 border-b border-line bg-ink/85 backdrop-blur-md">
   <div class="mx-auto max-w-6xl flex items-center justify-between gap-4 px-4 py-3 md:px-6">
-    <a href="index.html" class="inline-flex items-center gap-2 rounded-lg px-2 py-1 -ml-2 text-sm text-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 transition">
+    <a href="index.html" class="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 -ml-2 text-sm text-muted hover:text-fg hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 transition">
       <span aria-hidden="true">&larr;</span> Back to Home
     </a>
-    <p class="text-sm font-semibold tracking-tight">Revise<span class="text-hi">.</span> <span class="text-muted font-normal">/</span> Chemistry</p>
+    <p class="font-display text-sm font-bold tracking-tight flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-gold"></span>
+      <span>ReviPedia<span class="text-gold">.</span></span>
+      <span class="text-dim font-normal">/</span>
+      <span class="text-hi">Chemistry</span>
+    </p>
   </div>
 </header>
 
-<main class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
+<main class="mx-auto max-w-6xl px-4 pb-28 md:px-6">
 
   <section class="pt-10 md:pt-14 rise">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · CHE</p>
-    <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <h1 class="text-4xl md:text-6xl font-semibold tracking-tight"><span class="hl">Chemistry</span></h1>
-      <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
+    <div class="inline-flex items-center gap-2 rounded-full border border-hi/30 bg-hi/10 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-hi">
+      <span>Subject &middot; CHE</span>
+      <span class="text-dim">&bull;</span>
+      <span>Cambridge 9701</span>
+    </div>
+    <div class="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight"><span class="hl">Chemistry</span></h1>
+      <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-hi px-4 py-2.5 text-sm font-semibold text-ink shadow-sm hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
         + Add Note
       </button>
     </div>
-    <p class="mt-4 max-w-xl text-muted leading-relaxed text-pretty">
+    <p class="mt-4 max-w-2xl text-muted leading-relaxed text-pretty">
       Choose your level, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
     </p>
   </section>
 
   <!-- Level selector -->
   <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose level">
-    <div role="tablist" aria-label="Level" class="grid grid-cols-2 gap-3 md:max-w-xl">
+    <div role="tablist" aria-label="Level" class="grid grid-cols-2 gap-3.5 md:max-w-xl">
       <button role="tab" id="tab-AS" data-level="AS" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
         <span class="font-mono text-xs uppercase tracking-widest">Year 1</span>
-        <span class="mt-1 text-xl md:text-2xl font-semibold">AS Level</span>
+        <span class="mt-1 font-display text-xl md:text-2xl font-bold">AS Level</span>
         <span class="level-count mt-1 text-xs"></span>
       </button>
       <button role="tab" id="tab-A2" data-level="A2" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
         <span class="font-mono text-xs uppercase tracking-widest">Year 2</span>
-        <span class="mt-1 text-xl md:text-2xl font-semibold">A2 Level</span>
+        <span class="mt-1 font-display text-xl md:text-2xl font-bold">A2 Level</span>
         <span class="level-count mt-1 text-xs"></span>
       </button>
     </div>
@@ -83,82 +121,163 @@
   <!-- Chapters -->
   <section class="mt-10" aria-labelledby="chaptersHeading">
     <div class="flex items-center justify-between gap-3">
-      <h2 id="chaptersHeading" class="text-lg font-semibold">Chapters</h2>
-      <button id="toggleAll" class="text-sm text-muted hover:text-fg underline-offset-4 hover:underline">Expand all</button>
+      <h2 id="chaptersHeading" class="font-display text-lg font-bold">Chapters</h2>
+      <button id="toggleAll" class="rounded-lg px-2.5 py-1 text-sm text-muted hover:text-fg hover:bg-white/5 transition">Expand all</button>
     </div>
     <div id="chapterList" role="tabpanel" class="mt-4 flex flex-col gap-3"></div>
   </section>
 </main>
 
+<!-- Floating Gemini Button & Pop-up Window -->
+<div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+  <section
+    id="geminiPopup"
+    aria-label="Gemini Chemistry Assistant"
+    class="hidden w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-2xl border border-lineStrong bg-panel shadow-2xl rise"
+  >
+    <div class="flex items-center justify-between gap-2 border-b border-line bg-elevated px-4 py-3">
+      <div class="flex items-center gap-2">
+        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-hi/15 text-hi font-mono text-xs font-semibold">&#10022;</span>
+        <div>
+          <p class="font-display text-sm font-bold leading-none">Gemini</p>
+          <p class="mt-0.5 text-[11px] text-muted">Chemistry study helper</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <a
+          href="https://gemini.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open full Gemini web app"
+          class="rounded-lg px-2 py-1 text-xs text-muted hover:bg-white/5 hover:text-fg transition"
+        >
+          Full app &#8599;
+        </a>
+        <button
+          id="closeGeminiPopup"
+          type="button"
+          aria-label="Close Gemini window"
+          class="rounded-lg p-1 text-muted hover:bg-white/5 hover:text-fg transition"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="border-b border-line bg-ink/60 px-3.5 py-2">
+      <label for="geminiKeyInput" class="sr-only">Gemini API Key (optional)</label>
+      <input
+        id="geminiKeyInput"
+        type="password"
+        placeholder="Optional: paste Gemini API key for live replies..."
+        class="w-full rounded-lg border border-line bg-elevated px-2.5 py-1.5 text-xs text-fg placeholder:text-dim focus:border-hi focus:outline-none"
+      />
+    </div>
+
+    <div id="geminiMessages" class="flex max-h-64 min-h-40 flex-col gap-2.5 overflow-y-auto px-4 py-3 text-xs leading-relaxed">
+      <div class="rounded-xl border border-line bg-elevated px-3 py-2 text-muted">
+        Ask me to explain a Chemistry concept, balance an equation, or quiz you on AS/A2 topics.
+      </div>
+    </div>
+
+    <form id="geminiForm" class="flex items-center gap-2 border-t border-line bg-elevated p-3">
+      <input
+        id="geminiPrompt"
+        type="text"
+        required
+        placeholder="Ask about Chemistry..."
+        class="flex-1 rounded-xl border border-line bg-ink px-3 py-2 text-xs text-fg placeholder:text-dim focus:border-hi focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="rounded-xl bg-hi px-3 py-2 text-xs font-semibold text-ink hover:brightness-110 transition"
+      >
+        Send
+      </button>
+    </form>
+  </section>
+
+  <button
+    id="openGeminiBtn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="geminiPopup"
+    class="inline-flex items-center gap-2 rounded-full border border-hi/40 bg-panel px-4 py-2.5 font-display text-sm font-bold text-fg shadow-lg hover:border-hi hover:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-hi transition"
+  >
+    <span class="text-hi">&#10022;</span>
+    <span>Open gemini</span>
+  </button>
+</div>
+
 <!-- Add Note modal -->
-<dialog id="noteDialog" aria-labelledby="noteDialogTitle" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-line bg-panel p-0 text-fg">
+<dialog id="noteDialog" aria-labelledby="noteDialogTitle" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-lineStrong bg-panel p-0 text-fg">
   <form id="noteForm" class="flex flex-col gap-4 p-6" novalidate>
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h2 id="noteDialogTitle" class="text-lg font-semibold">Add a personal note</h2>
-        <p class="text-sm text-muted leading-relaxed">Only you can see this — it&apos;s saved in this browser.</p>
+        <h2 id="noteDialogTitle" class="font-display text-lg font-bold">Add a personal note</h2>
+        <p class="text-sm text-muted leading-relaxed">Only you can see this &mdash; it&apos;s saved in this browser.</p>
       </div>
       <button type="button" data-close class="rounded-md p-1 text-muted hover:text-fg" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <div role="tablist" aria-label="How do you want to add this note?" class="grid grid-cols-2 gap-1 rounded-lg border border-line bg-ink p-1">
-      <button type="button" role="tab" id="modeType" data-mode="type" aria-controls="typePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm transition">
+    <div role="tablist" aria-label="How do you want to add this note?" class="grid grid-cols-2 gap-1 rounded-xl border border-line bg-ink p-1">
+      <button type="button" role="tab" id="modeType" data-mode="type" aria-controls="typePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         Type a note
       </button>
-      <button type="button" role="tab" id="modeFile" data-mode="file" aria-controls="filePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm transition">
+      <button type="button" role="tab" id="modeFile" data-mode="file" aria-controls="filePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
         Upload a file
       </button>
     </div>
 
     <div class="flex flex-col gap-1.5">
-      <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional — uses file name)</span></label>
-      <input id="noteTitle" maxlength="80" placeholder="e.g. Projectile tips" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
+      <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional &mdash; uses file name)</span></label>
+      <input id="noteTitle" maxlength="80" placeholder="e.g. Ionisation energy exceptions" class="rounded-xl border border-line bg-ink px-3 py-2 text-sm placeholder:text-dim focus:border-hi focus:outline-none" />
     </div>
     <div class="flex flex-col gap-1.5">
       <label for="noteChapter" class="text-sm font-medium">Chapter</label>
-      <select id="noteChapter" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
+      <select id="noteChapter" required class="rounded-xl border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
     </div>
     <div id="typePanel" role="tabpanel" aria-labelledby="modeType" class="flex flex-col gap-1.5">
       <label for="noteContent" class="text-sm font-medium">Content</label>
-      <textarea id="noteContent" rows="7" maxlength="10000" placeholder="Write your note…" class="resize-y rounded-lg border border-line bg-ink px-3 py-2 text-sm leading-relaxed placeholder:text-muted focus:border-hi focus:outline-none"></textarea>
+      <textarea id="noteContent" rows="7" maxlength="10000" placeholder="Write your note&hellip;" class="resize-y rounded-xl border border-line bg-ink px-3 py-2 text-sm leading-relaxed placeholder:text-dim focus:border-hi focus:outline-none"></textarea>
     </div>
 
     <div id="filePanel" role="tabpanel" aria-labelledby="modeFile" class="hidden flex flex-col gap-1.5">
       <span class="text-sm font-medium">File</span>
-      <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink px-4 py-8 text-center transition hover:border-hi">
+      <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-lineStrong bg-ink px-4 py-8 text-center transition hover:border-hi">
         <svg class="text-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
         <span id="fileName" class="text-sm">Choose a file or drag it here</span>
-        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 25 MB</span>
+        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text &middot; max 25 MB</span>
       </label>
       <input id="noteFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.doc,.docx,.ppt,.pptx" class="sr-only" />
     </div>
 
-    <p id="noteError" role="alert" class="hidden text-sm text-hi"></p>
+    <p id="noteError" role="alert" class="hidden text-sm text-gold"></p>
 
     <div class="flex gap-2 pt-1">
-      <button type="button" data-close class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
-      <button type="submit" class="flex-1 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Save note</button>
+      <button type="button" data-close class="flex-1 rounded-xl border border-lineStrong px-4 py-2 text-sm hover:border-muted transition">Cancel</button>
+      <button type="submit" class="flex-1 rounded-xl bg-hi px-4 py-2 text-sm font-semibold text-ink hover:brightness-110 transition">Save note</button>
     </div>
   </form>
 </dialog>
 
 <!-- Delete confirm -->
-<dialog id="confirmDialog" aria-labelledby="confirmTitle" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-line bg-panel p-0 text-fg">
+<dialog id="confirmDialog" aria-labelledby="confirmTitle" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-lineStrong bg-panel p-0 text-fg">
   <div class="flex flex-col gap-4 p-6">
-    <h2 id="confirmTitle" class="text-lg font-semibold">Delete this note?</h2>
+    <h2 id="confirmTitle" class="font-display text-lg font-bold">Delete this note?</h2>
     <p class="text-sm text-muted leading-relaxed" id="confirmText"></p>
     <div class="flex gap-2">
-      <button type="button" id="confirmCancel" class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
-      <button type="button" id="confirmOk" class="flex-1 rounded-lg bg-fg px-4 py-2 text-sm font-medium text-ink hover:bg-hi">Delete</button>
+      <button type="button" id="confirmCancel" class="flex-1 rounded-xl border border-lineStrong px-4 py-2 text-sm hover:border-muted transition">Cancel</button>
+      <button type="button" id="confirmOk" class="flex-1 rounded-xl bg-fg px-4 py-2 text-sm font-semibold text-ink hover:bg-hi transition">Delete</button>
     </div>
   </div>
 </dialog>
 
-<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-line bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-20 right-5 z-50 rounded-xl border border-lineStrong bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
 
 <script>
 /* =========================================================
@@ -209,15 +328,10 @@ const CHAPTERS = {
   ],
 };
 
-/* =========================================================
-   Official notes are loaded from ./official-notes.json
-   via `window.setOfficialAdminNotes(rows)`.
-   ========================================================= */
 const STATIC_ADMIN_NOTES = [];
 let ADMIN_NOTES = [...STATIC_ADMIN_NOTES];
 
-/* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
-const VISITOR_KEY = 'revise.visitorId';
+const VISITOR_KEY = 'revipedia.visitorId';
 function getVisitorId() {
   try {
     let id = localStorage.getItem(VISITOR_KEY);
@@ -228,10 +342,10 @@ function getVisitorId() {
     return id;
   } catch { return 'anonymous'; }
 }
-const NOTES_KEY = `revise.chemistry.notes.${getVisitorId()}`;
-const LEVEL_KEY = 'revise.chemistry.level';
+const NOTES_KEY = `revipedia.chemistry.notes.${getVisitorId()}`;
+const LEVEL_KEY = 'revipedia.chemistry.level';
 
-const DB_NAME = 'RevisePortalChemistryDB';
+const DB_NAME = 'ReviPediaChemistryDB';
 const FILE_STORE = 'files';
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
@@ -296,7 +410,6 @@ let level = (() => {
 })();
 const openChapters = new Set();
 
-/* ---------- Helpers ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const allChapters = () => [
@@ -404,7 +517,7 @@ async function downloadNote(note, source) {
   const header = [
     note.title,
     `Chemistry · ${ch ? ch.level + ' Level · ' + ch.title : ''}`,
-    source === 'admin' ? 'Official note — Revise.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
+    source === 'admin' ? 'Official note — ReviPedia.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
     '─'.repeat(40),
     '',
   ].join('\n');
@@ -412,7 +525,6 @@ async function downloadNote(note, source) {
   triggerDownload(blob, `chemistry-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
-/* ---------- Rendering ---------- */
 const icons = {
   download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>`,
   trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`,
@@ -501,14 +613,14 @@ function renderLevelTabs() {
     const active = btn.dataset.level === level;
     btn.setAttribute('aria-selected', String(active));
     btn.tabIndex = active ? 0 : -1;
-    btn.className = `level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi text-ink' : 'border-line bg-panel text-fg hover:border-muted'}`;
+    btn.className = `level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi/15 text-fg shadow-[0_0_0_1px_rgba(56,189,248,0.25)]' : 'border-line bg-panel text-fg hover:border-lineStrong hover:bg-elevated'}`;
     const lv = btn.dataset.level;
     const adminCount = ADMIN_NOTES.filter((n) => n.level === lv).length;
     const myCount = myNotes.filter((n) => chapterById(n.chapter)?.level === lv).length;
     const countEl = btn.querySelector('.level-count');
     countEl.textContent = `${CHAPTERS[lv].length} chapters · ${adminCount + myCount} notes`;
-    countEl.className = `level-count mt-1 text-xs ${active ? 'text-ink/70' : 'text-muted'}`;
-    btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-ink/70' : 'text-muted'}`;
+    countEl.className = `level-count mt-1 text-xs ${active ? 'text-hi/90' : 'text-muted'}`;
+    btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-hi' : 'text-dim'}`;
   });
 }
 
@@ -521,9 +633,9 @@ function renderChapters() {
     const open = openChapters.has(ch.id);
     const num = level === 'AS' ? i + 1 : i + 23;
     return `
-    <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
-      <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-        <span class="font-mono text-sm text-hi">${level}.${String(num).padStart(2, '0')}</span>
+    <details class="rise rounded-2xl border border-line bg-panel transition open:border-hi/40" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.025}s">
+      <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 hover:bg-white/[0.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
+        <span class="font-mono text-sm font-semibold text-hi">${level}.${String(num).padStart(2, '0')}</span>
         <span class="min-w-0 flex-1">
           <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
           <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
@@ -535,7 +647,7 @@ function renderChapters() {
         <section aria-label="Official notes for ${esc(ch.title)}">
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-semibold">Official Notes</h3>
-            <span class="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
           </div>
           ${admin.length
             ? `<ul class="mt-3 flex flex-col gap-2">${admin.map((n) => noteItem(n, 'admin')).join('')}</ul>`
@@ -546,12 +658,12 @@ function renderChapters() {
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <h3 class="text-sm font-semibold">My Notes</h3>
-              <span class="rounded-full border border-hi/50 px-2 py-0.5 text-[11px] text-hi">Personal</span>
+              <span class="rounded-full border border-hi/40 bg-hi/10 px-2 py-0.5 text-[11px] text-hi">Personal</span>
             </div>
           </div>
           <div class="mt-3 grid grid-cols-2 gap-2">
-            <button data-add-to="${ch.id}" data-mode="type" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.pen} Type a note</button>
-            <button data-add-to="${ch.id}" data-mode="file" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.upload} Upload a file</button>
+            <button data-add-to="${ch.id}" data-mode="type" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.pen} Type a note</button>
+            <button data-add-to="${ch.id}" data-mode="file" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.upload} Upload a file</button>
           </div>
           ${mine.length
             ? `<ul class="mt-3 flex flex-col gap-2">${mine.map((n) => noteItem(n, 'mine')).join('')}</ul>`
@@ -599,7 +711,6 @@ window.setOfficialAdminNotes = function setOfficialAdminNotes(rows) {
   render();
 };
 
-/* ---------- Level switching ---------- */
 function setLevel(next) {
   if (next === level) return;
   level = next;
@@ -631,7 +742,6 @@ $('chapterList').addEventListener('toggle', (ev) => {
   updateToggleAll();
 }, true);
 
-/* ---------- Note actions ---------- */
 let pendingDelete = null;
 $('chapterList').addEventListener('click', (ev) => {
   const dl = ev.target.closest('[data-download]');
@@ -669,7 +779,6 @@ $('confirmOk').addEventListener('click', async () => {
   toast('Note deleted');
 });
 
-/* ---------- Add note modal ---------- */
 const dialog = $('noteDialog');
 $('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
   `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c, idx) => {
@@ -689,7 +798,7 @@ function setMode(mode) {
     t.tabIndex = active ? 0 : -1;
     t.classList.toggle('bg-hi', active);
     t.classList.toggle('text-ink', active);
-    t.classList.toggle('font-medium', active);
+    t.classList.toggle('font-semibold', active);
     t.classList.toggle('text-muted', !active);
   });
   $('typePanel').classList.toggle('hidden', noteMode !== 'type');
@@ -790,6 +899,76 @@ $('noteForm').addEventListener('submit', async (ev) => {
   render();
   document.querySelector(`[data-chapter="${chapter}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   toast('Note saved');
+});
+
+/* ---------- Floating Gemini Pop-up ---------- */
+const openGeminiBtn = $('openGeminiBtn');
+const geminiPopup = $('geminiPopup');
+const closeGeminiPopup = $('closeGeminiPopup');
+const geminiForm = $('geminiForm');
+const geminiPrompt = $('geminiPrompt');
+const geminiMessages = $('geminiMessages');
+const geminiKeyInput = $('geminiKeyInput');
+
+function setGeminiOpen(isOpen) {
+  geminiPopup.classList.toggle('hidden', !isOpen);
+  openGeminiBtn.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) geminiPrompt.focus();
+}
+
+openGeminiBtn.addEventListener('click', () => {
+  setGeminiOpen(geminiPopup.classList.contains('hidden'));
+});
+closeGeminiPopup.addEventListener('click', () => setGeminiOpen(false));
+
+function appendGeminiBubble(text, sender = 'bot') {
+  const div = document.createElement('div');
+  div.className = sender === 'user'
+    ? 'self-end max-w-[85%] rounded-xl bg-hi px-3 py-2 text-ink font-medium'
+    : 'self-start max-w-[90%] rounded-xl border border-line bg-elevated px-3 py-2 text-fg whitespace-pre-wrap';
+  div.textContent = text;
+  geminiMessages.appendChild(div);
+  geminiMessages.scrollTop = geminiMessages.scrollHeight;
+  return div;
+}
+
+geminiForm.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const prompt = geminiPrompt.value.trim();
+  if (!prompt) return;
+
+  appendGeminiBubble(prompt, 'user');
+  geminiPrompt.value = '';
+
+  const apiKey = geminiKeyInput.value.trim();
+  if (!apiKey) {
+    appendGeminiBubble(
+      `Tip: Paste a Gemini API key above for live answers in this mini-window, or click "Full app ↗" to open Gemini directly for: "${prompt}".`,
+      'bot'
+    );
+    return;
+  }
+
+  const loadingBubble = appendGeminiBubble('Thinking...', 'bot');
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{ text: `You are a helpful Cambridge AS & A2 Chemistry tutor on ReviPedia. Keep explanations clear and concise.\n\nQuestion: ${prompt}` }],
+          }],
+        }),
+      }
+    );
+    const data = await res.json();
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    loadingBubble.textContent = reply || (data?.error?.message ? `Error: ${data.error.message}` : 'No response received.');
+  } catch (err) {
+    loadingBubble.textContent = 'Network error reaching Gemini.';
+  }
 });
 
 /* ---------- Init ---------- */
