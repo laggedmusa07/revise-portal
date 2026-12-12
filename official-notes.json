@@ -94,5 +94,29 @@
     "topic": "AS.10 Group 2",
     "title": "Group 2 Notes",
     "file_url": "chem-notes/Topic10_Group_2.pdf"
+  },
+  {
+    "id": "chem-as-11-group-17-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.11 Group 17",
+    "title": "Group 17 Notes",
+    "file_url": "chem-notes/Topic11_Group_17.pdf"
+  },
+  {
+    "id": "chem-as-12-nitrogen-and-sulfur-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.12 Nitrogen and Sulfur",
+    "title": "Nitrogen and Sulfur Notes",
+    "file_url": "chem-notes/Topic12_Nitrogen_and_Sulfur.pdf"
+  },
+  {
+    "id": "chem-as-13-an-introduction-to-as-level-organic-chemistry-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.13 An Introduction to AS Level Organic Chemistry",
+    "title": "An Introduction to AS Level Organic Chemistry Notes",
+    "file_url": "chem-notes/Topic13_Intro_Organic_Chemistry.pdf"
   }
 ]
