@@ -118,5 +118,77 @@
     "topic": "AS.13 An Introduction to AS Level Organic Chemistry",
     "title": "An Introduction to AS Level Organic Chemistry Notes",
     "file_url": "chem-notes/Topic13_Intro_Organic_Chemistry.pdf"
+  },
+  {
+    "id": "chem-as-14-hydrocarbons-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.14 Hydrocarbons",
+    "title": "Hydrocarbons Notes",
+    "file_url": "chem-notes/Topic14_Hydrocarbons.pdf"
+  },
+  {
+    "id": "chem-as-15-halogen-compounds-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.15 Halogen Compounds",
+    "title": "Halogen Compounds Notes",
+    "file_url": "chem-notes/Topic15_Halogen_Compounds.pdf"
+  },
+  {
+    "id": "chem-as-16-hydroxy-compounds-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.16 Hydroxy Compounds",
+    "title": "Hydroxy Compounds Notes",
+    "file_url": "chem-notes/Topic16_Hydroxy_Compounds.pdf"
+  },
+  {
+    "id": "chem-as-17-carbonyl-compounds-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.17 Carbonyl Compounds",
+    "title": "Carbonyl Compounds Notes",
+    "file_url": "chem-notes/Topic17_Carbonyl_Compounds.pdf"
+  },
+  {
+    "id": "chem-as-18-carboxylic-acids-and-derivatives-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.18 Carboxylic Acids and Derivatives",
+    "title": "Carboxylic Acids and Derivatives Notes",
+    "file_url": "chem-notes/Topic18_Carboxylic_Acids_Derivatives.pdf"
+  },
+  {
+    "id": "chem-as-19-nitrogen-compounds-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.19 Nitrogen Compounds",
+    "title": "Nitrogen Compounds Notes",
+    "file_url": "chem-notes/Topic19_Nitrogen_Compounds.pdf"
+  },
+  {
+    "id": "chem-as-20-polymerisation-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.20 Polymerisation",
+    "title": "Polymerisation Notes",
+    "file_url": "chem-notes/Topic20_Polymerisation.pdf"
+  },
+  {
+    "id": "chem-as-21-organic-synthesis-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.21 Organic Synthesis",
+    "title": "Organic Synthesis Notes",
+    "file_url": "chem-notes/Topic21_Organic_Synthesis.pdf"
+  },
+  {
+    "id": "chem-as-22-analytical-techniques-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.22 Analytical Techniques",
+    "title": "Analytical Techniques Notes",
+    "file_url": "chem-notes/Topic22_Analytical_Techniques.pdf"
   }
 ]
