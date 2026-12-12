@@ -210,10 +210,11 @@ const CHAPTERS = {
 };
 
 /* =========================================================
-   EDIT HERE: official notes. Visible to everyone, read-only.
-   level: 'AS' | 'A2', chapter: a chapter id from CHAPTERS.
+   Official notes are loaded from ./official-notes.json
+   via `window.setOfficialAdminNotes(rows)`.
    ========================================================= */
-const ADMIN_NOTES = [];
+const STATIC_ADMIN_NOTES = [];
+let ADMIN_NOTES = [...STATIC_ADMIN_NOTES];
 
 /* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
 const VISITOR_KEY = 'revise.visitorId';
@@ -298,8 +299,62 @@ const openChapters = new Set();
 /* ---------- Helpers ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const chapterById = (id) => [...CHAPTERS.AS.map((c) => ({ ...c, level: 'AS' })), ...CHAPTERS.A2.map((c) => ({ ...c, level: 'A2' }))].find((c) => c.id === id);
+const allChapters = () => [
+  ...CHAPTERS.AS.map((c, idx) => ({ ...c, level: 'AS', code: `AS.${String(idx + 1).padStart(2, '0')}` })),
+  ...CHAPTERS.A2.map((c, idx) => ({ ...c, level: 'A2', code: `A2.${String(idx + 23).padStart(2, '0')}` })),
+];
+const chapterById = (id) => allChapters().find((c) => c.id === id);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function normalizeTopicKey(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/\b(as|a2|level|year\s*1|year\s*2)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function resolveChapterFromTopic(rawTopic, rawLevel) {
+  const chapters = allChapters();
+  const raw = String(rawTopic || '').trim();
+  if (!raw) return null;
+
+  const direct = chapters.find((c) => c.id.toLowerCase() === raw.toLowerCase());
+  if (direct) return direct;
+
+  const normalizedInput = normalizeTopicKey(raw);
+  const preferredLevel = ['AS', 'A2'].includes(String(rawLevel || '').toUpperCase())
+    ? String(rawLevel).toUpperCase()
+    : /\ba2\b/i.test(raw)
+      ? 'A2'
+      : /\bas\b/i.test(raw)
+        ? 'AS'
+        : null;
+
+  const candidates = preferredLevel
+    ? chapters.filter((c) => c.level === preferredLevel)
+    : chapters;
+
+  for (const ch of candidates) {
+    const titleNorm = normalizeTopicKey(ch.title);
+    const idNorm = normalizeTopicKey(ch.id);
+    const codeNorm = normalizeTopicKey(ch.code);
+    if (
+      normalizedInput === titleNorm ||
+      normalizedInput === idNorm ||
+      normalizedInput === `${codeNorm} ${titleNorm}`.trim() ||
+      normalizedInput.includes(titleNorm) ||
+      titleNorm.includes(normalizedInput)
+    ) {
+      return ch;
+    }
+  }
+
+  return chapters.find((c) => {
+    const titleNorm = normalizeTopicKey(c.title);
+    return normalizedInput && (normalizedInput.includes(titleNorm) || titleNorm.includes(normalizedInput));
+  }) || null;
+}
 
 function toast(msg) {
   const t = $('toast');
@@ -322,6 +377,20 @@ function triggerDownload(blob, filename) {
 }
 
 async function downloadNote(note, source) {
+  const fileUrl = note.fileUrl || note.pdfUrl || '';
+  if (source === 'admin' && fileUrl) {
+    const a = document.createElement('a');
+    a.href = fileUrl;
+    a.download = fileUrl.split('/').pop() || `${slug(note.title) || 'note'}.pdf`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('Download started');
+    return;
+  }
+
   if (note.kind === 'file') {
     try {
       const blob = await getFileFromDb(note.id);
@@ -339,7 +408,7 @@ async function downloadNote(note, source) {
     '─'.repeat(40),
     '',
   ].join('\n');
-  const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
+  const blob = new Blob([header + (note.content || '') + '\n'], { type: 'text/plain;charset=utf-8' });
   triggerDownload(blob, `chemistry-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
@@ -353,16 +422,37 @@ const icons = {
   lock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
 };
 
+function buildNoteViewerUrl(note) {
+  const fileUrl = note.fileUrl || note.pdfUrl || '';
+  const params = new URLSearchParams({
+    file: fileUrl,
+    title: note.title || 'Official Note',
+  });
+  return `note-viewer.html?${params.toString()}`;
+}
+
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
-  const isFile = note.kind === 'file';
-  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
-  const meta = isAdmin ? 'Official'
+  const adminFileUrl = note.fileUrl || note.pdfUrl || '';
+  const isFile = isAdmin ? Boolean(adminFileUrl) : note.kind === 'file';
+  const isImage = !isAdmin && isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
+
+  const meta = isAdmin
+    ? (isFile ? `Official · ${esc(fileExt(adminFileUrl))}` : 'Official')
     : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
-  const body = !isFile
-    ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
-    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
-       <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
+
+  let body = '';
+  if (!isFile) {
+    body = `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content || '')}</p>`;
+  } else if (isAdmin) {
+    const fileLabel = adminFileUrl.split('/').pop() || 'Attached file';
+    body = `${note.content ? `<p class="mb-3 whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>` : ''}
+      <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(fileLabel)}</span></p>`;
+  } else {
+    body = `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+      <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
+  }
+
   return `
   <li class="rounded-xl border border-line bg-ink">
     <details class="group">
@@ -379,7 +469,10 @@ function noteItem(note, source) {
       <div class="border-t border-line px-4 py-4">
         ${body}
         <div class="mt-4 flex flex-wrap gap-2">
-          <button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>
+          ${isAdmin && adminFileUrl
+            ? `<a href="${esc(buildNoteViewerUrl(note))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.file} View note</a>`
+            : `<button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>`
+          }
           ${isAdmin ? '' : `<button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>`}
         </div>
       </div>
@@ -481,6 +574,31 @@ function render() {
   renderChapters();
 }
 
+window.setOfficialAdminNotes = function setOfficialAdminNotes(rows) {
+  const mapped = (Array.isArray(rows) ? rows : [])
+    .map((row, idx) => {
+      const matchedChapter = resolveChapterFromTopic(row.topic, row.level);
+      if (!matchedChapter) return null;
+      const fileUrl = row.file_url || '';
+      const pdfUrl = row.pdf_url || '';
+      return {
+        id: row.id || `json-${idx}-${Date.now()}`,
+        kind: fileUrl || pdfUrl ? 'file' : 'text',
+        level: matchedChapter.level,
+        chapter: matchedChapter.id,
+        title: row.title || 'Untitled Note',
+        content: row.content || '',
+        fileUrl,
+        pdfUrl,
+        createdAt: row.created_at ? Date.parse(row.created_at) : Date.now(),
+      };
+    })
+    .filter(Boolean);
+
+  ADMIN_NOTES = [...STATIC_ADMIN_NOTES, ...mapped];
+  render();
+};
+
 /* ---------- Level switching ---------- */
 function setLevel(next) {
   if (next === level) return;
@@ -518,9 +636,10 @@ let pendingDelete = null;
 $('chapterList').addEventListener('click', (ev) => {
   const dl = ev.target.closest('[data-download]');
   if (dl) {
-    const list = dl.dataset.source === 'admin' ? ADMIN_NOTES : myNotes;
+    const source = dl.dataset.source;
+    const list = source === 'admin' ? ADMIN_NOTES : myNotes;
     const note = list.find((n) => n.id === dl.dataset.download);
-    if (note) downloadNote(note, dl.dataset.source);
+    if (note) downloadNote(note, source);
     return;
   }
   const del = ev.target.closest('[data-delete]');
@@ -654,12 +773,12 @@ $('noteForm').addEventListener('submit', async (ev) => {
 
   myNotes.push(note);
   if (!saveMyNotes()) {
+    toast('Saved file, but note list could not update localStorage');
+    myNotes.pop();
     if (note.kind === 'file') {
-      toast('Saved file, but note list could not update localStorage');
-    } else {
-      myNotes.pop();
-      return showError('Your browser storage is full. Delete some notes and try again.');
+      try { await deleteFileFromDb(id); } catch {}
     }
+    return showError('Your browser storage is full. Delete some notes and try again.');
   }
   dialog.close();
   openChapters.add(chapter);
@@ -676,6 +795,25 @@ $('noteForm').addEventListener('submit', async (ev) => {
 /* ---------- Init ---------- */
 openChapters.add(CHAPTERS[level][0].id);
 render();
+</script>
+
+<!-- Official Notes JSON Loader -->
+<script>
+(async function loadOfficialNotesFromJson() {
+  try {
+    const res = await fetch('./official-notes.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const chemRows = (Array.isArray(rows) ? rows : []).filter(
+      (r) => String(r.subject || '').toLowerCase() === 'chemistry'
+    );
+    if (typeof window.setOfficialAdminNotes === 'function') {
+      window.setOfficialAdminNotes(chemRows);
+    }
+  } catch (err) {
+    console.error('Could not load official-notes.json:', err);
+  }
+})();
 </script>
 </body>
 </html>
