@@ -436,7 +436,7 @@ function buildNoteViewerUrl(note) {
         ${body}
         <div class="mt-4 flex flex-wrap gap-2">
           ${isAdmin && adminFileUrl
-            ? `<a href="${esc(buildNoteViewerUrl(note))}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.file} View note</a>`
+            ? `<a href="${esc(buildNoteViewerUrl(note))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.file} View note</a>`
             : `<button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>`
           }
           ${isAdmin ? '' : `<button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>`}
