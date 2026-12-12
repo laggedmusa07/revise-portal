@@ -1,1 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note Viewer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="biology.html">← Back to Biology</a>
+    <strong id="note-title">Viewing Note</strong>
+  </header>
+  <iframe id="note-frame" src=""></iframe>
 
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const file = params.get("file");
+    const title = params.get("title");
+
+    if (title) {
+      document.getElementById("note-title").textContent = title;
+      document.title = title;
+    }
+
+    if (file && !file.startsWith("http") && !file.startsWith("//") && !file.startsWith("/")) {
+      document.getElementById("note-frame").src = `${file}#toolbar=0`;
+    }
+  </script>
+</body>
+</html>
