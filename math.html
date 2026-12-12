@@ -1,96 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-ink">
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0F1218" />
-<title>Mathematics Notes — Revise.</title>
-<meta name="description" content="Mathematics module notes across Pure 1, Pure 3, Mechanics, Stats 1, and Stats 2, saved in your browser." />
+<meta name="theme-color" content="#0a0c10" />
+<title>Mathematics Notes — ReviPedia.</title>
+<meta name="description" content="AS and A2 Mathematics chapter notes on ReviPedia.: official revision notes plus your own personal notes, saved in your browser." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311141c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     theme: {
       extend: {
         colors: {
-          ink: '#0F1218',
-          panel: '#171B23',
-          line: '#272D38',
-          fg: '#E8EAED',
-          muted: '#9AA3B2',
-          hi: '#F2C94C',
+          ink: '#0a0c10',
+          elevated: '#11141c',
+          panel: '#141822',
+          line: 'rgba(255, 255, 255, 0.08)',
+          lineStrong: 'rgba(255, 255, 255, 0.16)',
+          fg: '#f4f6fb',
+          muted: '#949eb3',
+          dim: '#646e82',
+          hi: '#fb7185',
+          gold: '#f59e0b',
         },
         fontFamily: {
-          sans: ['Geist', 'system-ui', 'sans-serif'],
-          mono: ['Geist Mono', 'ui-monospace', 'monospace'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
         },
       },
     },
   };
 </script>
 <style>
-  body { -webkit-font-smoothing: antialiased; }
-  .hl { background: linear-gradient(transparent 58%, rgba(242,201,76,0.35) 58%); }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise .45s ease both; }
-  dialog::backdrop { background: rgba(5, 7, 10, 0.72); backdrop-filter: blur(4px); }
+  :root {
+    --accent: #fb7185;
+    --accent-soft: rgba(251, 113, 133, 0.14);
+    --accent-border: rgba(251, 113, 133, 0.36);
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    background-color: #0a0c10;
+    background-image:
+      radial-gradient(circle at 14% 0%, var(--accent-soft), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.07), transparent 36%);
+  }
+  .hl {
+    background: linear-gradient(transparent 60%, var(--accent-soft) 60%);
+    box-shadow: inset 0 -2px 0 var(--accent-border);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .rise { animation: rise .4s ease both; }
+  dialog::backdrop {
+    background: rgba(5, 7, 10, 0.76);
+    backdrop-filter: blur(6px);
+  }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
   details[open] > summary .chev { transform: rotate(180deg); }
 </style>
 </head>
-<body class="bg-ink text-fg font-sans min-h-screen">
+<body class="bg-ink text-fg font-sans min-h-screen selection:bg-hi/20 selection:text-hi">
 
-<header class="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
+<header class="sticky top-0 z-30 border-b border-line bg-ink/85 backdrop-blur-md">
   <div class="mx-auto max-w-6xl flex items-center justify-between gap-4 px-4 py-3 md:px-6">
-    <a href="index.html" class="inline-flex items-center gap-2 rounded-lg px-2 py-1 -ml-2 text-sm text-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 transition">
+    <a href="index.html" class="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 -ml-2 text-sm text-muted hover:text-fg hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 transition">
       <span aria-hidden="true">&larr;</span> Back to Home
     </a>
-    <p class="text-sm font-semibold tracking-tight">Revise<span class="text-hi">.</span> <span class="text-muted font-normal">/</span> Mathematics</p>
+    <p class="font-display text-sm font-bold tracking-tight flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-gold"></span>
+      <span>ReviPedia<span class="text-gold">.</span></span>
+      <span class="text-dim font-normal">/</span>
+      <span class="text-hi">Mathematics</span>
+    </p>
   </div>
 </header>
 
-<main class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
+<main class="mx-auto max-w-6xl px-4 pb-28 md:px-6">
 
   <section class="pt-10 md:pt-14 rise">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted">Subject · MATH</p>
-    <div class="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <h1 class="text-4xl md:text-6xl font-semibold tracking-tight"><span class="hl">Mathematics</span></h1>
-      <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
+    <div class="inline-flex items-center gap-2 rounded-full border border-hi/30 bg-hi/10 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-hi">
+      <span>Subject &middot; MAT</span>
+      <span class="text-dim">&bull;</span>
+      <span>Cambridge 9709</span>
+    </div>
+    <div class="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight"><span class="hl">Mathematics</span></h1>
+      <button id="openAddNote" class="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-hi px-4 py-2.5 text-sm font-semibold text-ink shadow-sm hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition md:self-auto">
         + Add Note
       </button>
     </div>
-    <p class="mt-4 max-w-xl text-muted leading-relaxed text-pretty">
-      Choose a module, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
+    <p class="mt-4 max-w-2xl text-muted leading-relaxed text-pretty">
+      Choose your level, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
     </p>
   </section>
 
-  <!-- 5 Module selector buttons -->
-  <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose module">
-    <div role="tablist" aria-label="Mathematics modules" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-      <button role="tab" id="tab-P1" data-module="P1" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Pure 1</span>
-        <span class="mt-1 text-lg md:text-xl font-semibold">Pure 1</span>
-        <span class="module-count mt-1 text-xs"></span>
+  <!-- Level selector -->
+  <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose level">
+    <div role="tablist" aria-label="Level" class="grid grid-cols-2 gap-3.5 md:max-w-xl">
+      <button role="tab" id="tab-AS" data-level="AS" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Year 1</span>
+        <span class="mt-1 font-display text-xl md:text-2xl font-bold">AS Level</span>
+        <span class="level-count mt-1 text-xs"></span>
       </button>
-      <button role="tab" id="tab-P3" data-module="P3" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Pure 3</span>
-        <span class="mt-1 text-lg md:text-xl font-semibold">Pure 3</span>
-        <span class="module-count mt-1 text-xs"></span>
-      </button>
-      <button role="tab" id="tab-M1" data-module="M1" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Mechanics</span>
-        <span class="mt-1 text-lg md:text-xl font-semibold">Mechanics</span>
-        <span class="module-count mt-1 text-xs"></span>
-      </button>
-      <button role="tab" id="tab-S1" data-module="S1" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Stats 1</span>
-        <span class="mt-1 text-lg md:text-xl font-semibold">Stats 1</span>
-        <span class="module-count mt-1 text-xs"></span>
-      </button>
-      <button role="tab" id="tab-S2" data-module="S2" aria-controls="chapterList" class="module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
-        <span class="font-mono text-xs uppercase tracking-widest">Stats 2</span>
-        <span class="mt-1 text-lg md:text-xl font-semibold">Stats 2</span>
-        <span class="module-count mt-1 text-xs"></span>
+      <button role="tab" id="tab-A2" data-level="A2" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Year 2</span>
+        <span class="mt-1 font-display text-xl md:text-2xl font-bold">A2 Level</span>
+        <span class="level-count mt-1 text-xs"></span>
       </button>
     </div>
   </section>
@@ -98,161 +121,127 @@
   <!-- Chapters -->
   <section class="mt-10" aria-labelledby="chaptersHeading">
     <div class="flex items-center justify-between gap-3">
-      <h2 id="chaptersHeading" class="text-lg font-semibold">Chapters</h2>
-      <button id="toggleAll" class="text-sm text-muted hover:text-fg underline-offset-4 hover:underline">Expand all</button>
+      <h2 id="chaptersHeading" class="font-display text-lg font-bold">Chapters</h2>
+      <button id="toggleAll" class="rounded-lg px-2.5 py-1 text-sm text-muted hover:text-fg hover:bg-white/5 transition">Expand all</button>
     </div>
     <div id="chapterList" role="tabpanel" class="mt-4 flex flex-col gap-3"></div>
   </section>
 </main>
 
 <!-- Add Note modal -->
-<dialog id="noteDialog" aria-labelledby="noteDialogTitle" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-line bg-panel p-0 text-fg">
+<dialog id="noteDialog" aria-labelledby="noteDialogTitle" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-lineStrong bg-panel p-0 text-fg">
   <form id="noteForm" class="flex flex-col gap-4 p-6" novalidate>
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h2 id="noteDialogTitle" class="text-lg font-semibold">Add a personal note</h2>
-        <p class="text-sm text-muted leading-relaxed">Only you can see this — it&apos;s saved in this browser.</p>
+        <h2 id="noteDialogTitle" class="font-display text-lg font-bold">Add a personal note</h2>
+        <p class="text-sm text-muted leading-relaxed">Only you can see this &mdash; it&apos;s saved in this browser.</p>
       </div>
       <button type="button" data-close class="rounded-md p-1 text-muted hover:text-fg" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <div role="tablist" aria-label="How do you want to add this note?" class="grid grid-cols-2 gap-1 rounded-lg border border-line bg-ink p-1">
-      <button type="button" role="tab" id="modeType" data-mode="type" aria-controls="typePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm transition">
+    <div role="tablist" aria-label="How do you want to add this note?" class="grid grid-cols-2 gap-1 rounded-xl border border-line bg-ink p-1">
+      <button type="button" role="tab" id="modeType" data-mode="type" aria-controls="typePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         Type a note
       </button>
-      <button type="button" role="tab" id="modeFile" data-mode="file" aria-controls="filePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm transition">
+      <button type="button" role="tab" id="modeFile" data-mode="file" aria-controls="filePanel" class="mode-tab inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm transition">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
         Upload a file
       </button>
     </div>
 
     <div class="flex flex-col gap-1.5">
-      <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional — uses file name)</span></label>
-      <input id="noteTitle" maxlength="80" placeholder="e.g. Chain rule &amp; integration by parts" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
+      <label for="noteTitle" class="text-sm font-medium">Title <span id="titleHint" class="hidden font-normal text-muted">(optional &mdash; uses file name)</span></label>
+      <input id="noteTitle" maxlength="80" placeholder="e.g. Chain rule &amp; integration tricks" class="rounded-xl border border-line bg-ink px-3 py-2 text-sm placeholder:text-dim focus:border-hi focus:outline-none" />
     </div>
     <div class="flex flex-col gap-1.5">
       <label for="noteChapter" class="text-sm font-medium">Chapter</label>
-      <select id="noteChapter" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
+      <select id="noteChapter" required class="rounded-xl border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
     </div>
     <div id="typePanel" role="tabpanel" aria-labelledby="modeType" class="flex flex-col gap-1.5">
       <label for="noteContent" class="text-sm font-medium">Content</label>
-      <textarea id="noteContent" rows="7" maxlength="10000" placeholder="Write your note…" class="resize-y rounded-lg border border-line bg-ink px-3 py-2 text-sm leading-relaxed placeholder:text-muted focus:border-hi focus:outline-none"></textarea>
+      <textarea id="noteContent" rows="7" maxlength="10000" placeholder="Write your note&hellip;" class="resize-y rounded-xl border border-line bg-ink px-3 py-2 text-sm leading-relaxed placeholder:text-dim focus:border-hi focus:outline-none"></textarea>
     </div>
 
     <div id="filePanel" role="tabpanel" aria-labelledby="modeFile" class="hidden flex flex-col gap-1.5">
       <span class="text-sm font-medium">File</span>
-      <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink px-4 py-8 text-center transition hover:border-hi">
+      <label for="noteFile" id="dropZone" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-lineStrong bg-ink px-4 py-8 text-center transition hover:border-hi">
         <svg class="text-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
         <span id="fileName" class="text-sm">Choose a file or drag it here</span>
-        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text · max 25 MB</span>
+        <span class="text-xs text-muted">PDF, images, Word, PowerPoint or text &middot; max 25 MB</span>
       </label>
       <input id="noteFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.doc,.docx,.ppt,.pptx" class="sr-only" />
     </div>
 
-    <p id="noteError" role="alert" class="hidden text-sm text-hi"></p>
+    <p id="noteError" role="alert" class="hidden text-sm text-gold"></p>
 
     <div class="flex gap-2 pt-1">
-      <button type="button" data-close class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
-      <button type="submit" class="flex-1 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Save note</button>
+      <button type="button" data-close class="flex-1 rounded-xl border border-lineStrong px-4 py-2 text-sm hover:border-muted transition">Cancel</button>
+      <button type="submit" class="flex-1 rounded-xl bg-hi px-4 py-2 text-sm font-semibold text-ink hover:brightness-110 transition">Save note</button>
     </div>
   </form>
 </dialog>
 
 <!-- Delete confirm -->
-<dialog id="confirmDialog" aria-labelledby="confirmTitle" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-line bg-panel p-0 text-fg">
+<dialog id="confirmDialog" aria-labelledby="confirmTitle" class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-lineStrong bg-panel p-0 text-fg">
   <div class="flex flex-col gap-4 p-6">
-    <h2 id="confirmTitle" class="text-lg font-semibold">Delete this note?</h2>
+    <h2 id="confirmTitle" class="font-display text-lg font-bold">Delete this note?</h2>
     <p class="text-sm text-muted leading-relaxed" id="confirmText"></p>
     <div class="flex gap-2">
-      <button type="button" id="confirmCancel" class="flex-1 rounded-lg border border-line px-4 py-2 text-sm hover:border-muted">Cancel</button>
-      <button type="button" id="confirmOk" class="flex-1 rounded-lg bg-fg px-4 py-2 text-sm font-medium text-ink hover:bg-hi">Delete</button>
+      <button type="button" id="confirmCancel" class="flex-1 rounded-xl border border-lineStrong px-4 py-2 text-sm hover:border-muted transition">Cancel</button>
+      <button type="button" id="confirmOk" class="flex-1 rounded-xl bg-fg px-4 py-2 text-sm font-semibold text-ink hover:bg-hi transition">Delete</button>
     </div>
   </div>
 </dialog>
 
-<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-line bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-20 right-5 z-50 rounded-xl border border-lineStrong bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
 
 <script>
-/* =========================================================
-   EDIT HERE: chapters for each module (Cambridge 9709).
-   Modules: P1 (Pure 1), P3 (Pure 3), M1 (Mechanics),
-            S1 (Stats 1), S2 (Stats 2).
-   `id` must be unique and is used to link ADMIN_NOTES.
-   ========================================================= */
-const MODULES = {
-  P1: {
-    label: 'Pure 1',
-    chapters: [
-      { id: 'p1-quadratics',      title: 'Quadratics' },
-      { id: 'p1-functions',       title: 'Functions' },
-      { id: 'p1-coord-geom',      title: 'Coordinate geometry' },
-      { id: 'p1-circular',        title: 'Circular measure' },
-      { id: 'p1-trigonometry',    title: 'Trigonometry' },
-      { id: 'p1-series',          title: 'Series' },
-      { id: 'p1-differentiation', title: 'Differentiation' },
-      { id: 'p1-integration',     title: 'Integration' },
-    ],
-  },
-  P3: {
-    label: 'Pure 3',
-    chapters: [
-      { id: 'p3-algebra',         title: 'Algebra' },
-      { id: 'p3-log-exp',         title: 'Logarithmic and exponential functions' },
-      { id: 'p3-trigonometry',    title: 'Trigonometry' },
-      { id: 'p3-differentiation', title: 'Differentiation' },
-      { id: 'p3-integration',     title: 'Integration' },
-      { id: 'p3-numerical',       title: 'Numerical solution of equations' },
-      { id: 'p3-vectors',         title: 'Vectors' },
-      { id: 'p3-diff-eq',         title: 'Differential equations' },
-      { id: 'p3-complex-num',     title: 'Complex numbers' },
-    ],
-  },
-  M1: {
-    label: 'Mechanics',
-    chapters: [
-      { id: 'm1-forces',          title: 'Forces and equilibrium' },
-      { id: 'm1-kinematics',      title: 'Kinematics of motion in a straight line' },
-      { id: 'm1-momentum',        title: 'Momentum' },
-      { id: 'm1-newtons-laws',    title: "Newton's laws of motion" },
-      { id: 'm1-energy-work-pow', title: 'Energy, work and power' },
-    ],
-  },
-  S1: {
-    label: 'Stats 1',
-    chapters: [
-      { id: 's1-rep-data',        title: 'Representation of data' },
-      { id: 's1-perm-comb',       title: 'Permutations and combinations' },
-      { id: 's1-probability',     title: 'Probability' },
-      { id: 's1-discrete-rv',     title: 'Discrete random variables' },
-      { id: 's1-normal-dist',     title: 'The normal distribution' },
-    ],
-  },
-  S2: {
-    label: 'Stats 2',
-    chapters: [
-      { id: 's2-poisson',         title: 'The Poisson distribution' },
-      { id: 's2-linear-comb',     title: 'Linear combinations of random variables' },
-      { id: 's2-continuous-rv',   title: 'Continuous random variables' },
-      { id: 's2-sampling-est',    title: 'Sampling and estimation' },
-      { id: 's2-hypothesis-tests',title: 'Hypothesis tests' },
-    ],
-  },
+const CHAPTERS = {
+  AS: [
+    { id: 'p1-quadratics',      title: 'P1 · Quadratics' },
+    { id: 'p1-functions',       title: 'P1 · Functions' },
+    { id: 'p1-coord-geom',      title: 'P1 · Coordinate Geometry' },
+    { id: 'p1-circular',        title: 'P1 · Circular Measure' },
+    { id: 'p1-trig',            title: 'P1 · Trigonometry' },
+    { id: 'p1-series',          title: 'P1 · Series' },
+    { id: 'p1-differentiation', title: 'P1 · Differentiation' },
+    { id: 'p1-integration',     title: 'P1 · Integration' },
+    { id: 'm1-forces',          title: 'M1 · Forces and Equilibrium' },
+    { id: 'm1-kinematics',      title: 'M1 · Kinematics of Motion in a Straight Line' },
+    { id: 'm1-momentum',        title: 'M1 · Momentum' },
+    { id: 'm1-newtons-laws',    title: "M1 · Newton's Laws of Motion" },
+    { id: 'm1-energy-work',     title: 'M1 · Energy, Work and Power' },
+    { id: 's1-data-rep',        title: 'S1 · Representation of Data' },
+    { id: 's1-permutations',    title: 'S1 · Permutations and Combinations' },
+    { id: 's1-probability',     title: 'S1 · Probability' },
+    { id: 's1-discrete-rv',     title: 'S1 · Discrete Random Variables' },
+    { id: 's1-normal',          title: 'S1 · The Normal Distribution' },
+  ],
+  A2: [
+    { id: 'p3-algebra',         title: 'P3 · Algebra' },
+    { id: 'p3-log-exp',         title: 'P3 · Logarithmic and Exponential Functions' },
+    { id: 'p3-trig',            title: 'P3 · Trigonometry' },
+    { id: 'p3-differentiation', title: 'P3 · Differentiation' },
+    { id: 'p3-integration',     title: 'P3 · Integration' },
+    { id: 'p3-numerical',       title: 'P3 · Numerical Solution of Equations' },
+    { id: 'p3-vectors',         title: 'P3 · Vectors' },
+    { id: 'p3-diff-eq',         title: 'P3 · Differential Equations' },
+    { id: 'p3-complex',         title: 'P3 · Complex Numbers' },
+    { id: 's2-poisson',         title: 'S2 · The Poisson Distribution' },
+    { id: 's2-linear-comb',     title: 'S2 · Linear Combinations of Random Variables' },
+    { id: 's2-continuous-rv',   title: 'S2 · Continuous Random Variables' },
+    { id: 's2-sampling',        title: 'S2 · Sampling and Estimation' },
+    { id: 's2-hypothesis',      title: 'S2 · Hypothesis Tests' },
+  ],
 };
 
-const MODULE_KEYS = ['P1', 'P3', 'M1', 'S1', 'S2'];
+const STATIC_ADMIN_NOTES = [];
+let ADMIN_NOTES = [...STATIC_ADMIN_NOTES];
 
-/* =========================================================
-   EDIT HERE: official notes. Visible to everyone, read-only.
-   module: 'P1' | 'P3' | 'M1' | 'S1' | 'S2',
-   chapter: a chapter id from MODULES.
-   ========================================================= */
-const ADMIN_NOTES = [];
-
-/* ---------- Storage (metadata in localStorage, files in IndexedDB) ---------- */
-const VISITOR_KEY = 'revise.visitorId';
+const VISITOR_KEY = 'revipedia.visitorId';
 function getVisitorId() {
   try {
     let id = localStorage.getItem(VISITOR_KEY);
@@ -263,10 +252,10 @@ function getVisitorId() {
     return id;
   } catch { return 'anonymous'; }
 }
-const NOTES_KEY = `revise.maths.notes.${getVisitorId()}`;
-const MODULE_KEY = 'revise.maths.module';
+const NOTES_KEY = `revipedia.math.notes.${getVisitorId()}`;
+const LEVEL_KEY = 'revipedia.math.level';
 
-const DB_NAME = 'RevisePortalMathsDB';
+const DB_NAME = 'ReviPediaMathDB';
 const FILE_STORE = 'files';
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
@@ -323,25 +312,72 @@ const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
 
 let myNotes = loadMyNotes();
-let activeModule = (() => {
+let level = (() => {
   const fromHash = location.hash.replace('#', '').toUpperCase();
-  if (MODULE_KEYS.includes(fromHash)) return fromHash;
-  try { const s = localStorage.getItem(MODULE_KEY); if (MODULE_KEYS.includes(s)) return s; } catch {}
-  return 'P1';
+  if (fromHash === 'AS' || fromHash === 'A2') return fromHash;
+  try { const s = localStorage.getItem(LEVEL_KEY); if (s === 'AS' || s === 'A2') return s; } catch {}
+  return 'AS';
 })();
 const openChapters = new Set();
 
-/* ---------- Helpers ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const chapterById = (id) => {
-  for (const modKey of MODULE_KEYS) {
-    const found = MODULES[modKey].chapters.find((c) => c.id === id);
-    if (found) return { ...found, module: modKey, moduleLabel: MODULES[modKey].label };
-  }
-  return null;
-};
+const allChapters = () => [
+  ...CHAPTERS.AS.map((c, idx) => ({ ...c, level: 'AS', code: `AS.${String(idx + 1).padStart(2, '0')}` })),
+  ...CHAPTERS.A2.map((c, idx) => ({ ...c, level: 'A2', code: `A2.${String(idx + 1).padStart(2, '0')}` })),
+];
+const chapterById = (id) => allChapters().find((c) => c.id === id);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function normalizeTopicKey(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/\b(as|a2|level|year\s*1|year\s*2)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function resolveChapterFromTopic(rawTopic, rawLevel) {
+  const chapters = allChapters();
+  const raw = String(rawTopic || '').trim();
+  if (!raw) return null;
+
+  const direct = chapters.find((c) => c.id.toLowerCase() === raw.toLowerCase());
+  if (direct) return direct;
+
+  const normalizedInput = normalizeTopicKey(raw);
+  const preferredLevel = ['AS', 'A2'].includes(String(rawLevel || '').toUpperCase())
+    ? String(rawLevel).toUpperCase()
+    : /\ba2\b/i.test(raw)
+      ? 'A2'
+      : /\bas\b/i.test(raw)
+        ? 'AS'
+        : null;
+
+  const candidates = preferredLevel
+    ? chapters.filter((c) => c.level === preferredLevel)
+    : chapters;
+
+  for (const ch of candidates) {
+    const titleNorm = normalizeTopicKey(ch.title);
+    const idNorm = normalizeTopicKey(ch.id);
+    const codeNorm = normalizeTopicKey(ch.code);
+    if (
+      normalizedInput === titleNorm ||
+      normalizedInput === idNorm ||
+      normalizedInput === `${codeNorm} ${titleNorm}`.trim() ||
+      normalizedInput.includes(titleNorm) ||
+      titleNorm.includes(normalizedInput)
+    ) {
+      return ch;
+    }
+  }
+
+  return chapters.find((c) => {
+    const titleNorm = normalizeTopicKey(c.title);
+    return normalizedInput && (normalizedInput.includes(titleNorm) || titleNorm.includes(normalizedInput));
+  }) || null;
+}
 
 function toast(msg) {
   const t = $('toast');
@@ -364,6 +400,20 @@ function triggerDownload(blob, filename) {
 }
 
 async function downloadNote(note, source) {
+  const fileUrl = note.fileUrl || note.pdfUrl || '';
+  if (source === 'admin' && fileUrl) {
+    const a = document.createElement('a');
+    a.href = fileUrl;
+    a.download = fileUrl.split('/').pop() || `${slug(note.title) || 'note'}.pdf`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('Download started');
+    return;
+  }
+
   if (note.kind === 'file') {
     try {
       const blob = await getFileFromDb(note.id);
@@ -376,16 +426,15 @@ async function downloadNote(note, source) {
   const ch = chapterById(note.chapter);
   const header = [
     note.title,
-    `Mathematics · ${ch ? ch.moduleLabel + ' · ' + ch.title : ''}`,
-    source === 'admin' ? 'Official note — Revise.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
+    `Mathematics · ${ch ? ch.level + ' Level · ' + ch.title : ''}`,
+    source === 'admin' ? 'Official note — ReviPedia.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
     '─'.repeat(40),
     '',
   ].join('\n');
-  const blob = new Blob([header + note.content + '\n'], { type: 'text/plain;charset=utf-8' });
-  triggerDownload(blob, `maths-${slug(ch ? ch.moduleLabel : 'mod')}-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
+  const blob = new Blob([header + (note.content || '') + '\n'], { type: 'text/plain;charset=utf-8' });
+  triggerDownload(blob, `mathematics-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
-/* ---------- Rendering ---------- */
 const icons = {
   download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>`,
   trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`,
@@ -395,16 +444,37 @@ const icons = {
   lock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
 };
 
+function buildNoteViewerUrl(note) {
+  const fileUrl = note.fileUrl || note.pdfUrl || '';
+  const params = new URLSearchParams({
+    file: fileUrl,
+    title: note.title || 'Official Note',
+  });
+  return `note-viewer.html?${params.toString()}`;
+}
+
 function noteItem(note, source) {
   const isAdmin = source === 'admin';
-  const isFile = note.kind === 'file';
-  const isImage = isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
-  const meta = isAdmin ? 'Official'
+  const adminFileUrl = note.fileUrl || note.pdfUrl || '';
+  const isFile = isAdmin ? Boolean(adminFileUrl) : note.kind === 'file';
+  const isImage = !isAdmin && isFile && /^image\/(png|jpe?g|gif|webp)$/i.test(note.mimeType || '');
+
+  const meta = isAdmin
+    ? (isFile ? `Official · ${esc(fileExt(adminFileUrl))}` : 'Official')
     : (isFile ? `${esc(fileExt(note.fileName))} · ${esc(fmtSize(note.size))} · ` : 'Typed · ') + 'Added ' + esc(new Date(note.createdAt).toLocaleDateString());
-  const body = !isFile
-    ? `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>`
-    : `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
-       <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
+
+  let body = '';
+  if (!isFile) {
+    body = `<p class="whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content || '')}</p>`;
+  } else if (isAdmin) {
+    const fileLabel = adminFileUrl.split('/').pop() || 'Attached file';
+    body = `${note.content ? `<p class="mb-3 whitespace-pre-wrap text-sm leading-relaxed text-fg/90">${esc(note.content)}</p>` : ''}
+      <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(fileLabel)}</span></p>`;
+  } else {
+    body = `${isImage ? `<img data-preview-id="${esc(note.id)}" alt="${esc(note.title)}" class="hidden mb-3 max-h-72 w-auto rounded-lg border border-line" />` : ''}
+      <p class="flex items-center gap-2 text-sm text-fg/90">${icons.file}<span class="truncate">${esc(note.fileName)}</span><span class="shrink-0 text-xs text-muted">${esc(fmtSize(note.size))}</span></p>`;
+  }
+
   return `
   <li class="rounded-xl border border-line bg-ink">
     <details class="group">
@@ -421,7 +491,10 @@ function noteItem(note, source) {
       <div class="border-t border-line px-4 py-4">
         ${body}
         <div class="mt-4 flex flex-wrap gap-2">
-          <button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>
+          ${isAdmin && adminFileUrl
+            ? `<a href="${esc(buildNoteViewerUrl(note))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.file} View note</a>`
+            : `<button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>`
+          }
           ${isAdmin ? '' : `<button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>`}
         </div>
       </div>
@@ -445,33 +518,33 @@ async function hydrateFilePreviews() {
   }
 }
 
-function renderModuleTabs() {
-  document.querySelectorAll('.module-tab').forEach((btn) => {
-    const modKey = btn.dataset.module;
-    const active = modKey === activeModule;
+function renderLevelTabs() {
+  document.querySelectorAll('.level-tab').forEach((btn) => {
+    const active = btn.dataset.level === level;
     btn.setAttribute('aria-selected', String(active));
     btn.tabIndex = active ? 0 : -1;
-    btn.className = `module-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi text-ink' : 'border-line bg-panel text-fg hover:border-muted'}`;
-    const adminCount = ADMIN_NOTES.filter((n) => n.module === modKey).length;
-    const myCount = myNotes.filter((n) => chapterById(n.chapter)?.module === modKey).length;
-    const countEl = btn.querySelector('.module-count');
-    countEl.textContent = `${MODULES[modKey].chapters.length} chapters · ${adminCount + myCount} notes`;
-    countEl.className = `module-count mt-1 text-xs ${active ? 'text-ink/70' : 'text-muted'}`;
-    btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-ink/70' : 'text-muted'}`;
+    btn.className = `level-tab flex flex-col items-start rounded-2xl border p-4 md:p-5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi/15 text-fg shadow-[0_0_0_1px_rgba(251,113,133,0.25)]' : 'border-line bg-panel text-fg hover:border-lineStrong hover:bg-elevated'}`;
+    const lv = btn.dataset.level;
+    const adminCount = ADMIN_NOTES.filter((n) => n.level === lv).length;
+    const myCount = myNotes.filter((n) => chapterById(n.chapter)?.level === lv).length;
+    const countEl = btn.querySelector('.level-count');
+    countEl.textContent = `${CHAPTERS[lv].length} chapters · ${adminCount + myCount} notes`;
+    countEl.className = `level-count mt-1 text-xs ${active ? 'text-hi/90' : 'text-muted'}`;
+    btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-hi' : 'text-dim'}`;
   });
 }
 
 function renderChapters() {
-  const chapters = MODULES[activeModule].chapters;
-  $('chapterList').setAttribute('aria-labelledby', `tab-${activeModule}`);
+  const chapters = CHAPTERS[level];
+  $('chapterList').setAttribute('aria-labelledby', `tab-${level}`);
   $('chapterList').innerHTML = chapters.map((ch, i) => {
     const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
     const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
     const open = openChapters.has(ch.id);
     return `
-    <details class="rise rounded-2xl border border-line bg-panel transition open:border-muted/60" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.03}s">
-      <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-        <span class="font-mono text-sm text-hi">${activeModule}.${String(i + 1).padStart(2, '0')}</span>
+    <details class="rise rounded-2xl border border-line bg-panel transition open:border-hi/40" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.025}s">
+      <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 hover:bg-white/[0.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
+        <span class="font-mono text-sm font-semibold text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
         <span class="min-w-0 flex-1">
           <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
           <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
@@ -483,7 +556,7 @@ function renderChapters() {
         <section aria-label="Official notes for ${esc(ch.title)}">
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-semibold">Official Notes</h3>
-            <span class="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
           </div>
           ${admin.length
             ? `<ul class="mt-3 flex flex-col gap-2">${admin.map((n) => noteItem(n, 'admin')).join('')}</ul>`
@@ -494,12 +567,12 @@ function renderChapters() {
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <h3 class="text-sm font-semibold">My Notes</h3>
-              <span class="rounded-full border border-hi/50 px-2 py-0.5 text-[11px] text-hi">Personal</span>
+              <span class="rounded-full border border-hi/40 bg-hi/10 px-2 py-0.5 text-[11px] text-hi">Personal</span>
             </div>
           </div>
           <div class="mt-3 grid grid-cols-2 gap-2">
-            <button data-add-to="${ch.id}" data-mode="type" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.pen} Type a note</button>
-            <button data-add-to="${ch.id}" data-mode="file" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.upload} Upload a file</button>
+            <button data-add-to="${ch.id}" data-mode="type" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.pen} Type a note</button>
+            <button data-add-to="${ch.id}" data-mode="file" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.upload} Upload a file</button>
           </div>
           ${mine.length
             ? `<ul class="mt-3 flex flex-col gap-2">${mine.map((n) => noteItem(n, 'mine')).join('')}</ul>`
@@ -513,40 +586,61 @@ function renderChapters() {
 }
 
 function updateToggleAll() {
-  const all = MODULES[activeModule].chapters.every((c) => openChapters.has(c.id));
+  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
   $('toggleAll').textContent = all ? 'Collapse all' : 'Expand all';
 }
 
 function render() {
-  renderModuleTabs();
+  renderLevelTabs();
   renderChapters();
 }
 
-/* ---------- Module switching ---------- */
-function setModule(next) {
-  if (!MODULE_KEYS.includes(next) || next === activeModule) return;
-  activeModule = next;
-  try { localStorage.setItem(MODULE_KEY, activeModule); } catch {}
-  history.replaceState(null, '', '#' + activeModule.toLowerCase());
+window.setOfficialAdminNotes = function setOfficialAdminNotes(rows) {
+  const mapped = (Array.isArray(rows) ? rows : [])
+    .map((row, idx) => {
+      const matchedChapter = resolveChapterFromTopic(row.topic, row.level);
+      if (!matchedChapter) return null;
+      const fileUrl = row.file_url || '';
+      const pdfUrl = row.pdf_url || '';
+      return {
+        id: row.id || `json-${idx}-${Date.now()}`,
+        kind: fileUrl || pdfUrl ? 'file' : 'text',
+        level: matchedChapter.level,
+        chapter: matchedChapter.id,
+        title: row.title || 'Untitled Note',
+        content: row.content || '',
+        fileUrl,
+        pdfUrl,
+        createdAt: row.created_at ? Date.parse(row.created_at) : Date.now(),
+      };
+    })
+    .filter(Boolean);
+
+  ADMIN_NOTES = [...STATIC_ADMIN_NOTES, ...mapped];
+  render();
+};
+
+function setLevel(next) {
+  if (next === level) return;
+  level = next;
+  try { localStorage.setItem(LEVEL_KEY, level); } catch {}
+  history.replaceState(null, '', '#' + level.toLowerCase());
   render();
 }
-document.querySelectorAll('.module-tab').forEach((btn, idx) => {
-  btn.addEventListener('click', () => setModule(btn.dataset.module));
+document.querySelectorAll('.level-tab').forEach((btn) => {
+  btn.addEventListener('click', () => setLevel(btn.dataset.level));
   btn.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
       ev.preventDefault();
-      const delta = ev.key === 'ArrowRight' ? 1 : -1;
-      const nextKey = MODULE_KEYS[(idx + delta + MODULE_KEYS.length) % MODULE_KEYS.length];
-      setModule(nextKey);
-      $(`tab-${nextKey}`).focus();
+      setLevel(level === 'AS' ? 'A2' : 'AS');
+      $(`tab-${level}`).focus();
     }
   });
 });
 
 $('toggleAll').addEventListener('click', () => {
-  const chapters = MODULES[activeModule].chapters;
-  const all = chapters.every((c) => openChapters.has(c.id));
-  chapters.forEach((c) => (all ? openChapters.delete(c.id) : openChapters.add(c.id)));
+  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
+  CHAPTERS[level].forEach((c) => (all ? openChapters.delete(c.id) : openChapters.add(c.id)));
   renderChapters();
 });
 
@@ -557,14 +651,14 @@ $('chapterList').addEventListener('toggle', (ev) => {
   updateToggleAll();
 }, true);
 
-/* ---------- Note actions ---------- */
 let pendingDelete = null;
 $('chapterList').addEventListener('click', (ev) => {
   const dl = ev.target.closest('[data-download]');
   if (dl) {
-    const list = dl.dataset.source === 'admin' ? ADMIN_NOTES : myNotes;
+    const source = dl.dataset.source;
+    const list = source === 'admin' ? ADMIN_NOTES : myNotes;
     const note = list.find((n) => n.id === dl.dataset.download);
-    if (note) downloadNote(note, dl.dataset.source);
+    if (note) downloadNote(note, source);
     return;
   }
   const del = ev.target.closest('[data-delete]');
@@ -594,10 +688,9 @@ $('confirmOk').addEventListener('click', async () => {
   toast('Note deleted');
 });
 
-/* ---------- Add note modal ---------- */
 const dialog = $('noteDialog');
-$('noteChapter').innerHTML = MODULE_KEYS.map((modKey) =>
-  `<optgroup label="${esc(MODULES[modKey].label)}">${MODULES[modKey].chapters.map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
+$('noteChapter').innerHTML = ['AS', 'A2'].map((lv) =>
+  `<optgroup label="${lv} Level">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
 ).join('');
 
 let noteMode = 'type';
@@ -611,7 +704,7 @@ function setMode(mode) {
     t.tabIndex = active ? 0 : -1;
     t.classList.toggle('bg-hi', active);
     t.classList.toggle('text-ink', active);
-    t.classList.toggle('font-medium', active);
+    t.classList.toggle('font-semibold', active);
     t.classList.toggle('text-muted', !active);
   });
   $('typePanel').classList.toggle('hidden', noteMode !== 'type');
@@ -650,7 +743,7 @@ function openNoteDialog(chapterId, mode) {
   $('noteForm').reset();
   setSelectedFile(null);
   setMode(mode);
-  $('noteChapter').value = chapterId || MODULES[activeModule].chapters[0].id;
+  $('noteChapter').value = chapterId || CHAPTERS[level][0].id;
   dialog.showModal();
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
@@ -695,28 +788,78 @@ $('noteForm').addEventListener('submit', async (ev) => {
 
   myNotes.push(note);
   if (!saveMyNotes()) {
+    toast('Saved file, but note list could not update localStorage');
+    myNotes.pop();
     if (note.kind === 'file') {
-      toast('Saved file, but note list could not update localStorage');
-    } else {
-      myNotes.pop();
-      return showError('Your browser storage is full. Delete some notes and try again.');
+      try { await deleteFileFromDb(id); } catch {}
     }
+    return showError('Your browser storage is full. Delete some notes and try again.');
   }
   dialog.close();
   openChapters.add(chapter);
-  if (ch.module !== activeModule) {
-    activeModule = ch.module;
-    try { localStorage.setItem(MODULE_KEY, activeModule); } catch {}
-    history.replaceState(null, '', '#' + activeModule.toLowerCase());
+  if (ch.level !== level) {
+    level = ch.level;
+    try { localStorage.setItem(LEVEL_KEY, level); } catch {}
+    history.replaceState(null, '', '#' + level.toLowerCase());
   }
   render();
   document.querySelector(`[data-chapter="${chapter}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   toast('Note saved');
 });
 
-/* ---------- Init ---------- */
-openChapters.add(MODULES[activeModule].chapters[0].id);
+openChapters.add(CHAPTERS[level][0].id);
 render();
+</script>
+
+<!-- Official Notes JSON Loader -->
+<script>
+(async function loadOfficialNotesFromJson() {
+  try {
+    const res = await fetch('./official-notes.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const mathRows = (Array.isArray(rows) ? rows : []).filter(
+      (r) => String(r.subject || '').toLowerCase() === 'mathematics' || String(r.subject || '').toLowerCase() === 'math'
+    );
+    if (typeof window.setOfficialAdminNotes === 'function') {
+      window.setOfficialAdminNotes(mathRows);
+    }
+  } catch (err) {
+    console.error('Could not load official-notes.json:', err);
+  }
+})();
+</script>
+
+<!-- Docked Side-Window Gemini Launcher -->
+<div class="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+  <button id="openGeminiDocked" type="button" class="inline-flex items-center gap-2 rounded-full border border-hi/40 bg-panel px-4 py-3 text-sm font-semibold text-fg shadow-lg hover:border-hi hover:bg-elevated transition">
+    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-hi/15 text-hi text-xs font-mono">&#10022;</span>
+    <span>Open Gemini &nearr;</span>
+  </button>
+</div>
+
+<script>
+(() => {
+  const AI_SUBJECT = 'Mathematics';
+  const btn = document.getElementById('openGeminiDocked');
+
+  btn.addEventListener('click', () => {
+    const panelWidth = Math.min(440, Math.floor(window.screen.availWidth * 0.35));
+    const left = window.screen.availLeft + window.screen.availWidth - panelWidth;
+    const top = window.screen.availTop;
+    const height = window.screen.availHeight;
+
+    const win = window.open(
+      'https://gemini.google.com/app',
+      'geminiDockedPane',
+      `width=${panelWidth},height=${height},left=${left},top=${top},noopener=no`
+    );
+
+    if (!win) {
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    }
+  });
+})();
 </script>
 </body>
 </html>
