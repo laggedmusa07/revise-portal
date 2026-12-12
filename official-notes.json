@@ -30,5 +30,21 @@
     "topic": "AS.02 Atoms, Molecules and Stoichiometry",
     "title": "Atoms, Molecules and Stoichiometry Notes",
     "file_url": "chem-notes/Topic02_Atoms_Molecules_Stoichiometry.pdf"
+  },
+  {
+    "id": "chem-as-03-chemical-bonding-1",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.03 Chemical Bonding",
+    "title": "Chemical Bonding Notes",
+    "file_url": "chem-notes/Topic03_Chemical_Bonding.pdf"
+  },
+  {
+    "id": "chem-as-04-states-of-matter",
+    "subject": "Chemistry",
+    "level": "AS",
+    "topic": "AS.04 States of Matter",
+    "title": "States of Matter Notes",
+    "file_url": "chem-notes/Topic04_States_of_Matter.pdf"
   }
 ]
