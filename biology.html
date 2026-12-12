@@ -388,7 +388,16 @@ const icons = {
   lock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
 };
 
-function noteItem(note, source) {
+function buildNoteViewerUrl(note) {
+  const fileUrl = note.fileUrl || note.pdfUrl || '';
+  const params = new URLSearchParams({
+    file: fileUrl,
+    title: note.title || 'Official Note',
+  });
+  return `note-viewer.html?${params.toString()}`;
+}
+  
+  function noteItem(note, source) {
   const isAdmin = source === 'admin';
   const adminFileUrl = note.fileUrl || note.pdfUrl || '';
   const isFile = isAdmin ? Boolean(adminFileUrl) : note.kind === 'file';
@@ -426,7 +435,10 @@ function noteItem(note, source) {
       <div class="border-t border-line px-4 py-4">
         ${body}
         <div class="mt-4 flex flex-wrap gap-2">
-          <button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>
+          ${isAdmin && adminFileUrl
+            ? `<a href="${esc(buildNoteViewerUrl(note))}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.file} View note</a>`
+            : `<button data-download="${esc(note.id)}" data-source="${source}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs hover:border-hi hover:text-hi transition">${icons.download} Download</button>`
+          }
           ${isAdmin ? '' : `<button data-delete="${esc(note.id)}" class="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:border-muted hover:text-fg transition">${icons.trash} Delete</button>`}
         </div>
       </div>
