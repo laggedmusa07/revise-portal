@@ -1,351 +1,1196 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-ink">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0F1218" />
-<title>Revise. — Student Revision Portal</title>
-<meta name="description" content="Exam countdowns, a daily study planner and subject notes — all in your browser." />
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          ink: '#0F1218',
-          panel: '#171B23',
-          line: '#272D38',
-          fg: '#E8EAED',
-          muted: '#9AA3B2',
-          hi: '#F2C94C',
-        },
-        fontFamily: {
-          sans: ['Geist', 'system-ui', 'sans-serif'],
-          mono: ['Geist Mono', 'ui-monospace', 'monospace'],
-        },
-      },
-    },
-  };
-</script>
-<style>
-  body { -webkit-font-smoothing: antialiased; }
-  .hl { background: linear-gradient(transparent 58%, rgba(242,201,76,0.35) 58%); }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise .5s ease both; }
-  input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
-  .tick { font-variant-numeric: tabular-nums; }
-  .subject-card:hover .subject-mark, .subject-card:focus-visible .subject-mark { background-size: 100% 100%; }
-  .subject-mark { background: linear-gradient(rgba(242,201,76,0.3), rgba(242,201,76,0.3)) no-repeat 0 85% / 0% 40%; transition: background-size .35s ease; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revise. — Cambridge AS &amp; A Level Study Portal</title>
+  <meta name="description" content="Count down to your Cambridge AS & A Level exams, plan daily study tasks, and access structured revision notes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --bg-elevated: #11141c;
+      --card: rgba(20, 24, 34, 0.78);
+      --card-hover: rgba(27, 32, 46, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #f4f6fb;
+      --text-muted: #949eb3;
+      --text-dim: #646e82;
+
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(245, 158, 11, 0.35);
+
+      --chem: #38bdf8;
+      --chem-soft: rgba(56, 189, 248, 0.12);
+      --bio: #34d399;
+      --bio-soft: rgba(52, 211, 153, 0.12);
+      --phys: #a78bfa;
+      --phys-soft: rgba(167, 139, 250, 0.12);
+      --math: #fb7185;
+      --math-soft: rgba(251, 113, 133, 0.12);
+
+      --danger: #f87171;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.07), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 12, 16, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-badge {
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+    }
+
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .highlight {
+      color: var(--gold);
+      background: linear-gradient(180deg, transparent 58%, rgba(245, 158, 11, 0.22) 58%);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin-top: 8px;
+    }
+
+    /* Quick Search Bar */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .kbd {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #141822;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .search-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .search-item-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .search-item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .search-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Bento Planner Grid */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 840px) {
+      .planner-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b0d12;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    /* Countdown Display */
+    .countdown-hero {
+      background: rgba(10, 12, 16, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .countdown-exam-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .timer-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto 14px;
+    }
+
+    .timer-unit {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .timer-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .timer-lbl {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .exam-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 135px;
+      overflow-y: auto;
+    }
+
+    .exam-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .exam-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .exam-days-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .icon-del {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .icon-del:hover {
+      color: var(--danger);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    /* Inline Exam Form */
+    .exam-form {
+      display: none;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exam-form.open {
+      display: grid;
+    }
+
+    @media (max-width: 520px) {
+      .exam-form.open {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-field {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold);
+    }
+
+    /* Today's Plan */
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #fbbf24);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .task-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .task-input-row input {
+      flex: 1;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+
+    .task-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.86rem;
+    }
+
+    .task-left input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    .empty-state {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      padding: 18px 10px;
+    }
+
+    /* Subjects Section */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      padding-bottom: 64px;
+    }
+
+    @media (max-width: 720px) {
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      overflow: hidden;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+    }
+
+    .subject-card[data-accent="chem"]:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .subject-card[data-accent="bio"]:hover  { border-color: rgba(52, 211, 153, 0.45); }
+    .subject-card[data-accent="phys"]:hover { border-color: rgba(167, 139, 250, 0.45); }
+    .subject-card[data-accent="math"]:hover { border-color: rgba(251, 113, 133, 0.45); }
+
+    .subject-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .subject-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-chem { background: var(--chem-soft); color: var(--chem); border: 1px solid rgba(56, 189, 248, 0.25); }
+    .icon-bio  { background: var(--bio-soft);  color: var(--bio);  border: 1px solid rgba(52, 211, 153, 0.25); }
+    .icon-phys { background: var(--phys-soft); color: var(--phys); border: 1px solid rgba(167, 139, 250, 0.25); }
+    .icon-math { background: var(--math-soft); color: var(--math); border: 1px solid rgba(251, 113, 133, 0.25); }
+
+    .syllabus-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .subject-body h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .subject-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .subject-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .note-count {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .open-arrow {
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.18s ease;
+    }
+
+    .subject-card:hover .open-arrow {
+      transform: translateX(3px);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+  </style>
 </head>
-<body class="bg-ink text-fg font-sans min-h-screen">
-
-<header class="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
-  <div class="mx-auto max-w-6xl flex items-center justify-between gap-4 px-4 py-3 md:px-6">
-    <a href="#top" class="text-xl font-semibold tracking-tight">Revise<span class="text-hi">.</span></a>
-    <nav class="flex items-center gap-5 text-sm text-muted" aria-label="Sections">
-      <a href="#planner" class="hover:text-fg transition-colors">Planner</a>
-      <a href="#notes" class="hover:text-fg transition-colors">Notes</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top" class="mx-auto max-w-6xl px-4 md:px-6">
-
-  <section class="py-10 md:py-14 rise">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted" id="todayLabel"></p>
-    <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-balance leading-tight">
-      Count down, plan the day, <span class="hl">revise smarter.</span>
-    </h1>
-    <p class="mt-4 max-w-xl text-muted leading-relaxed text-pretty">
-      Add your exams and today&apos;s study tasks below. Everything is saved in this browser — no account needed.
-    </p>
-  </section>
-
-  <!-- Countdown & Planner -->
-  <section id="planner" class="scroll-mt-20 grid gap-6 lg:grid-cols-5" aria-labelledby="plannerHeading">
-    <h2 id="plannerHeading" class="sr-only">Exam countdown and daily planner</h2>
-
-    <div class="lg:col-span-3 rounded-2xl border border-line bg-panel p-5 md:p-6 rise" style="animation-delay:.08s">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h3 class="text-lg font-semibold">Exam countdown</h3>
-          <p class="text-sm text-muted">Sorted by what&apos;s coming up first.</p>
-        </div>
-        <button id="toggleExamForm" aria-expanded="false" aria-controls="examForm" class="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-muted transition">+ Add exam</button>
-      </div>
-
-      <form id="examForm" class="hidden mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
-        <label class="sr-only" for="examName">Exam name</label>
-        <input id="examName" required maxlength="60" placeholder="e.g. Physics Paper 2" class="rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
-        <label class="sr-only" for="examDate">Exam date and time</label>
-        <input id="examDate" type="datetime-local" required class="rounded-lg border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none" />
-        <button class="rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Save</button>
-      </form>
-
-      <div id="nextExam" class="mt-6"></div>
-      <ul id="examList" class="mt-4 grid gap-3 sm:grid-cols-2"></ul>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>Revise.</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#planner" class="nav-link">Planner</a>
+        <a href="#subjects" class="nav-link">Notes</a>
+        <span class="nav-pill">9701 · 9700 · AS &amp; A2</span>
+      </nav>
     </div>
+  </header>
 
-    <div class="lg:col-span-2 rounded-2xl border border-line bg-panel p-5 md:p-6 flex flex-col rise" style="animation-delay:.16s">
-      <div class="flex items-start justify-between gap-3">
+  <main class="container">
+    <!-- Hero + Global Topic Search -->
+    <section class="hero">
+      <div class="hero-top">
         <div>
-          <h3 class="text-lg font-semibold">Today&apos;s plan</h3>
-          <p class="text-sm text-muted" id="taskSummary"></p>
+          <div class="eyebrow">
+            <span id="liveDate">Study Dashboard</span>
+            <span class="eyebrow-badge">Local-first · No account needed</span>
+          </div>
+          <h1>Count down, plan the day, <span class="highlight">revise smarter.</span></h1>
+          <p class="hero-sub">Track your exam dates, check off daily study goals, and jump straight into structured AS &amp; A2 syllabus notes.</p>
         </div>
-        <button id="clearDone" class="hidden text-sm text-muted hover:text-fg underline-offset-4 hover:underline">Clear done</button>
-      </div>
 
-      <div class="mt-4 h-1.5 w-full rounded-full bg-line overflow-hidden" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
-        <div id="progressBar" class="h-full bg-hi transition-all duration-500" style="width:0%"></div>
-      </div>
-
-      <form id="taskForm" class="mt-5 flex gap-2">
-        <label for="taskInput" class="sr-only">New study task</label>
-        <input id="taskInput" maxlength="120" autocomplete="off" placeholder="Add a study task…" class="min-w-0 flex-1 rounded-lg border border-line bg-ink px-3 py-2 text-sm placeholder:text-muted focus:border-hi focus:outline-none" />
-        <button class="rounded-lg bg-fg px-4 py-2 text-sm font-medium text-ink hover:bg-hi transition">Add</button>
-      </form>
-
-      <ul id="taskList" class="mt-4 flex flex-col gap-1.5" aria-live="polite"></ul>
-    </div>
-  </section>
-
-  <!-- Notes -->
-  <section id="notes" class="scroll-mt-20 py-14 md:py-20" aria-labelledby="notesHeading">
-    <p class="font-mono text-xs uppercase tracking-widest text-muted">Notes</p>
-    <h2 id="notesHeading" class="mt-2 text-2xl md:text-3xl font-semibold tracking-tight">Pick a subject</h2>
-    <p class="mt-2 text-sm text-muted leading-relaxed">Each subject opens its own page of topic notes.</p>
-
-    <ul id="subjectGrid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
-  </section>
-</main>
-
-<footer class="border-t border-line">
-  <div class="mx-auto max-w-6xl flex flex-col gap-2 px-4 py-6 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-6">
-    <p>Revise<span class="text-hi">.</span> — runs entirely in your browser.</p>
-    <p>Exams and tasks are stored locally on this device.</p>
-  </div>
-</footer>
-
-<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-line bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
-
-<script>
-const SUBJECTS = [
-  { name: 'Physics', href: 'physics.html', code: 'PHY', blurb: 'Mechanics, electricity, waves, fields and quantum physics.' },
-  { name: 'Chemistry', href: 'chemistry.html', code: 'CHE', blurb: 'Atomic structure, bonding, energetics, kinetics and organic chemistry.' },
-  { name: 'Biology', href: 'biology.html', code: 'BIO', blurb: 'Cells, biological molecules, genetics, ecology and physiology.' },
-  { name: 'Mathematics', href: 'math.html', code: 'MAT', blurb: 'Pure maths, calculus, statistics and mechanics.' },
-  { name: 'Computer Science', href: 'computer-science.html', code: 'CSC', blurb: 'Algorithms, data structures, programming, networks and systems.' },
-];
-
-const store = {
-  get(key) {
-    try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch { return []; }
-  },
-  set(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
-  },
-};
-
-const EXAMS_KEY = 'revise.v2.exams';
-const TASKS_KEY = 'revise.v2.tasks';
-let exams = store.get(EXAMS_KEY);
-let tasks = store.get(TASKS_KEY);
-
-const $ = (id) => document.getElementById(id);
-const uid = () => Math.random().toString(36).slice(2, 10);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const pad = (n) => String(n).padStart(2, '0');
-
-function toast(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.style.opacity = '1';
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => (t.style.opacity = '0'), 2200);
-}
-
-$('todayLabel').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-/* ---------- Countdown ---------- */
-function diff(dateStr) {
-  const ms = new Date(dateStr) - Date.now();
-  if (!(ms > 0)) return null;
-  const s = Math.floor(ms / 1000);
-  return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
-}
-const fmtDate = (d) => {
-  const date = new Date(d);
-  return date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-};
-
-function setExamForm(open) {
-  $('examForm').classList.toggle('hidden', !open);
-  $('toggleExamForm').setAttribute('aria-expanded', String(open));
-  if (open) $('examName').focus();
-}
-
-const removeIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
-
-function renderExams() {
-  const list = [...exams].sort((a, b) => new Date(a.date) - new Date(b.date));
-  const next = list.find((e) => diff(e.date));
-
-  if (!exams.length) {
-    $('nextExam').innerHTML = `
-      <div class="rounded-xl border border-dashed border-line p-8 text-center">
-        <p class="font-mono tick text-4xl font-semibold text-line">--:--:--</p>
-        <p class="mt-3 text-sm text-muted">No exams yet. Add your first exam to start a countdown.</p>
-        <button data-open-exam class="mt-4 rounded-lg bg-hi px-4 py-2 text-sm font-medium text-ink hover:brightness-110">Add an exam</button>
-      </div>`;
-  } else if (next) {
-    $('nextExam').innerHTML = `
-      <div class="rounded-xl border border-hi/40 bg-ink p-5">
-        <div class="flex items-center justify-between gap-2">
-          <p class="font-mono text-xs uppercase tracking-widest text-hi">Next up</p>
-          <button data-remove-exam="${esc(next.id)}" class="rounded p-1 text-muted hover:text-fg" aria-label="Remove ${esc(next.name)}">${removeIcon}</button>
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#949eb3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="globalSearch" type="text" placeholder="Search any topic (e.g. Energetics, Cell Structure)..." autocomplete="off" />
+            <span class="kbd">/</span>
+          </div>
+          <div id="searchResults" class="search-results"></div>
         </div>
-        <p class="mt-1 text-lg font-medium">${esc(next.name)}</p>
-        <p class="text-xs text-muted">${esc(fmtDate(next.date))}</p>
-        <div class="mt-4 grid grid-cols-4 gap-2 md:gap-3" data-countdown="${esc(next.id)}"></div>
-      </div>`;
-  } else {
-    $('nextExam').innerHTML = `<div class="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">All your exams are done. Well done!</div>`;
-  }
-
-  $('examList').innerHTML = list.filter((e) => e !== next).map((e) => {
-    const past = !diff(e.date);
-    return `
-    <li class="flex items-center justify-between gap-3 rounded-xl border border-line bg-ink px-4 py-3 ${past ? 'opacity-50' : ''}">
-      <div class="min-w-0">
-        <p class="truncate text-sm font-medium">${esc(e.name)}</p>
-        <p class="text-xs text-muted">${esc(fmtDate(e.date))}</p>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="font-mono tick text-sm" data-days="${esc(e.id)}"></span>
-        <button data-remove-exam="${esc(e.id)}" class="rounded p-1 text-muted hover:text-fg" aria-label="Remove ${esc(e.name)}">${removeIcon}</button>
+    </section>
+
+    <!-- Planner Bento Row -->
+    <section id="planner" class="planner-grid">
+      <!-- Exam Countdown Card -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div>
+              <div class="card-title">Exam countdown</div>
+              <div class="card-sub">Sorted by what's coming up first.</div>
+            </div>
+            <button id="toggleExamForm" class="btn" type="button">+ Add exam</button>
+          </div>
+
+          <form id="examForm" class="exam-form">
+            <input id="examNameInput" class="input-field" type="text" placeholder="e.g. Chemistry 9701 P2" required />
+            <input id="examDateInput" class="input-field" type="date" required />
+            <button class="btn btn-gold" type="submit">Save</button>
+          </form>
+
+          <div id="countdownBox" class="countdown-hero">
+            <div class="empty-state">No exams yet. Add your first exam to start a live countdown.</div>
+          </div>
+        </div>
+
+        <div id="examList" class="exam-list"></div>
       </div>
-    </li>`;
-  }).join('');
-  tick();
-}
 
-function tick() {
-  let stale = false;
-  document.querySelectorAll('[data-countdown]').forEach((el) => {
-    const e = exams.find((x) => x.id === el.dataset.countdown);
-    const t = e && diff(e.date);
-    if (!t) { stale = true; return; }
-    el.innerHTML = [['Days', t.d], ['Hrs', pad(t.h)], ['Min', pad(t.m)], ['Sec', pad(t.s)]].map(([l, v]) => `
-      <div class="rounded-lg border border-line bg-panel px-2 py-3 text-center">
-        <div class="font-mono tick text-2xl sm:text-4xl font-semibold ${l === 'Days' ? 'text-hi' : 'text-fg'}">${v}</div>
-        <div class="mt-1 text-[11px] uppercase tracking-wider text-muted">${l}</div>
-      </div>`).join('');
-  });
-  document.querySelectorAll('[data-days]').forEach((el) => {
-    const e = exams.find((x) => x.id === el.dataset.days);
-    const t = e && diff(e.date);
-    el.textContent = t ? `${t.d}d ${pad(t.h)}h` : 'Done';
-    el.classList.toggle('text-muted', !t);
-  });
-  if (stale) renderExams();
-}
-setInterval(tick, 1000);
+      <!-- Today's Plan Card -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div>
+              <div class="card-title">Today's plan</div>
+              <div id="taskSummary" class="card-sub">No tasks yet. Add your first one below.</div>
+            </div>
+            <button id="clearDoneBtn" class="btn" type="button" style="display:none;">Clear done</button>
+          </div>
 
-$('toggleExamForm').addEventListener('click', () => setExamForm($('examForm').classList.contains('hidden')));
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Daily completion</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
 
-$('examForm').addEventListener('submit', (ev) => {
-  ev.preventDefault();
-  const name = $('examName').value.trim();
-  const date = $('examDate').value;
-  if (!name || !date) return;
-  if (!diff(date)) return toast('Pick a date in the future');
-  exams.push({ id: uid(), name, date });
-  store.set(EXAMS_KEY, exams);
-  ev.target.reset();
-  setExamForm(false);
-  renderExams();
-  toast('Exam added');
-});
+          <form id="taskForm" class="task-input-row">
+            <input id="taskInput" class="input-field" type="text" placeholder="Add a study task (e.g. Revise Topic 5 Hess's Law)..." required />
+            <button class="btn btn-gold" type="submit">Add</button>
+          </form>
 
-document.addEventListener('click', (ev) => {
-  if (ev.target.closest('[data-open-exam]')) return setExamForm(true);
-  const btn = ev.target.closest('[data-remove-exam]');
-  if (!btn) return;
-  exams = exams.filter((e) => e.id !== btn.dataset.removeExam);
-  store.set(EXAMS_KEY, exams);
-  renderExams();
-});
-
-/* ---------- Today's plan ---------- */
-function renderTasks() {
-  const done = tasks.filter((t) => t.done).length;
-  const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
-  $('progressBar').style.width = pct + '%';
-  $('progressWrap').setAttribute('aria-valuenow', String(pct));
-  $('clearDone').classList.toggle('hidden', done === 0);
-  $('taskSummary').textContent = tasks.length
-    ? `${done} of ${tasks.length} done${done === tasks.length ? ' — nice work.' : ''}`
-    : 'No tasks yet. Add your first one below.';
-
-  $('taskList').innerHTML = tasks.map((t) => `
-    <li class="group flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-ink">
-      <input type="checkbox" id="task-${esc(t.id)}" data-toggle="${esc(t.id)}" ${t.done ? 'checked' : ''} class="h-4 w-4 shrink-0 cursor-pointer accent-[#F2C94C]" />
-      <label for="task-${esc(t.id)}" class="flex-1 cursor-pointer text-sm leading-relaxed ${t.done ? 'text-muted line-through' : 'text-fg'}">${esc(t.text)}</label>
-      <button data-delete="${esc(t.id)}" class="rounded p-1 text-muted md:opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-fg transition" aria-label="Delete task: ${esc(t.text)}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
-      </button>
-    </li>`).join('');
-}
-
-$('taskInput').addEventListener('keydown', (ev) => {
-  if (ev.key === 'Enter' && (ev.isComposing || ev.keyCode === 229)) ev.preventDefault();
-});
-$('taskForm').addEventListener('submit', (ev) => {
-  ev.preventDefault();
-  const text = $('taskInput').value.trim();
-  if (!text) return;
-  tasks.push({ id: uid(), text, done: false });
-  store.set(TASKS_KEY, tasks);
-  $('taskInput').value = '';
-  renderTasks();
-});
-$('taskList').addEventListener('change', (ev) => {
-  const id = ev.target.dataset.toggle;
-  if (!id) return;
-  tasks = tasks.map((t) => (t.id === id ? { ...t, done: ev.target.checked } : t));
-  store.set(TASKS_KEY, tasks);
-  renderTasks();
-});
-$('taskList').addEventListener('click', (ev) => {
-  const btn = ev.target.closest('[data-delete]');
-  if (!btn) return;
-  tasks = tasks.filter((t) => t.id !== btn.dataset.delete);
-  store.set(TASKS_KEY, tasks);
-  renderTasks();
-});
-$('clearDone').addEventListener('click', () => {
-  tasks = tasks.filter((t) => !t.done);
-  store.set(TASKS_KEY, tasks);
-  renderTasks();
-});
-
-/* ---------- Notes ---------- */
-$('subjectGrid').innerHTML = SUBJECTS.map((s) => `
-  <li>
-    <a href="${s.href}" class="subject-card group flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition hover:border-hi focus:outline-none focus-visible:border-hi focus-visible:ring-2 focus-visible:ring-hi/40">
-      <div class="flex items-center justify-between">
-        <span class="font-mono text-xs tracking-widest text-muted group-hover:text-hi transition-colors">${s.code}</span>
-        <svg class="text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-hi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <div id="taskList" class="task-list"></div>
+        </div>
       </div>
-      <h3 class="mt-8 text-2xl font-semibold tracking-tight"><span class="subject-mark">${s.name}</span></h3>
-      <p class="mt-2 text-sm leading-relaxed text-muted">${s.blurb}</p>
-      <span class="mt-6 font-mono text-xs text-muted">${s.href}</span>
-    </a>
-  </li>`).join('');
+    </section>
 
-renderExams();
-renderTasks();
-</script>
+    <!-- Subject Picker Section -->
+    <section id="subjects">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Notes Library</div>
+          <h2>Pick a subject</h2>
+        </div>
+        <p>Each subject opens its own syllabus-mapped page of AS &amp; A2 topic notes.</p>
+      </div>
+
+      <div class="subjects-grid">
+        <!-- Chemistry -->
+        <a href="chemistry.html" class="subject-card" data-accent="chem">
+          <div>
+            <div class="subject-top">
+              <div class="subject-icon icon-chem">Ch</div>
+              <span class="syllabus-badge">Cambridge 9701</span>
+            </div>
+            <div class="subject-body" style="margin-top: 16px;">
+              <h3>Chemistry</h3>
+              <p>Physical, Inorganic, Organic Chemistry &amp; Analytical Techniques (AS.01–A2.37).</p>
+            </div>
+          </div>
+          <div class="subject-footer">
+            <span id="count-Chemistry" class="note-count">Loading notes...</span>
+            <span class="open-arrow" style="color: var(--chem);">Open notes &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Biology -->
+        <a href="biology.html" class="subject-card" data-accent="bio">
+          <div>
+            <div class="subject-top">
+              <div class="subject-icon icon-bio">Bi</div>
+              <span class="syllabus-badge">Cambridge 9700</span>
+            </div>
+            <div class="subject-body" style="margin-top: 16px;">
+              <h3>Biology</h3>
+              <p>Cell structure, biological molecules, enzymes, transport, immunity &amp; genetics.</p>
+            </div>
+          </div>
+          <div class="subject-footer">
+            <span id="count-Biology" class="note-count">Loading notes...</span>
+            <span class="open-arrow" style="color: var(--bio);">Open notes &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Physics -->
+        <a href="physics.html" class="subject-card" data-accent="phys">
+          <div>
+            <div class="subject-top">
+              <div class="subject-icon icon-phys">Ph</div>
+              <span class="syllabus-badge">Cambridge 9702</span>
+            </div>
+            <div class="subject-body" style="margin-top: 16px;">
+              <h3>Physics</h3>
+              <p>Mechanics, waves, electricity, fields, quantum &amp; nuclear physics.</p>
+            </div>
+          </div>
+          <div class="subject-footer">
+            <span id="count-Physics" class="note-count">Coming soon</span>
+            <span class="open-arrow" style="color: var(--phys);">Open page &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Mathematics -->
+        <a href="mathematics.html" class="subject-card" data-accent="math">
+          <div>
+            <div class="subject-top">
+              <div class="subject-icon icon-math">Ma</div>
+              <span class="syllabus-badge">Cambridge 9709</span>
+            </div>
+            <div class="subject-body" style="margin-top: 16px;">
+              <h3>Mathematics</h3>
+              <p>Pure Mathematics (P1 &amp; P3), Mechanics (M1), and Probability &amp; Statistics (S1).</p>
+            </div>
+          </div>
+          <div class="subject-footer">
+            <span id="count-Mathematics" class="note-count">Coming soon</span>
+            <span class="open-arrow" style="color: var(--math);">Open page &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Revise. · Everything you save stays locally in your browser.</div>
+  </footer>
+
+  <script>
+    // 1. Live Date Header
+    const dateEl = document.getElementById('liveDate');
+    dateEl.textContent = new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    }).toUpperCase();
+
+    // 2. Exam Countdown Logic (localStorage)
+    const EXAMS_KEY = 'revise.exams.v1';
+    let exams = JSON.parse(localStorage.getItem(EXAMS_KEY) || '[]');
+
+    const toggleExamForm = document.getElementById('toggleExamForm');
+    const examForm = document.getElementById('examForm');
+    const examNameInput = document.getElementById('examNameInput');
+    const examDateInput = document.getElementById('examDateInput');
+    const countdownBox = document.getElementById('countdownBox');
+    const examList = document.getElementById('examList');
+
+    toggleExamForm.addEventListener('click', () => {
+      examForm.classList.toggle('open');
+      if (examForm.classList.contains('open')) examNameInput.focus();
+    });
+
+    examForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = examNameInput.value.trim();
+      const date = examDateInput.value;
+      if (!name || !date) return;
+      exams.push({ id: Date.now().toString(), name, date });
+      saveExams();
+      examNameInput.value = '';
+      examDateInput.value = '';
+      examForm.classList.remove('open');
+    });
+
+    function saveExams() {
+      exams.sort((a, b) => new Date(a.date) - new Date(b.date));
+      localStorage.setItem(EXAMS_KEY, JSON.stringify(exams));
+      renderExams();
+    }
+
+    function deleteExam(id) {
+      exams = exams.filter(item => item.id !== id);
+      saveExams();
+    }
+
+    function renderExams() {
+      if (!exams.length) {
+        countdownBox.innerHTML = `<div class="empty-state">No exams yet. Add your first exam to start a live countdown.</div>`;
+        examList.innerHTML = '';
+        return;
+      }
+
+      const now = new Date();
+      const next = exams[0];
+      const target = new Date(next.date + 'T09:00:00');
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      countdownBox.innerHTML = `
+        <div class="countdown-exam-name">Next up: ${escapeHtml(next.name)}</div>
+        <div class="timer-row">
+          <div class="timer-unit"><div class="timer-val">${days}</div><div class="timer-lbl">Days</div></div>
+          <div class="timer-unit"><div class="timer-val">${String(hours).padStart(2, '0')}</div><div class="timer-lbl">Hours</div></div>
+          <div class="timer-unit"><div class="timer-val">${String(mins).padStart(2, '0')}</div><div class="timer-lbl">Mins</div></div>
+          <div class="timer-unit"><div class="timer-val">${String(secs).padStart(2, '0')}</div><div class="timer-lbl">Secs</div></div>
+        </div>
+      `;
+
+      examList.innerHTML = exams.map(item => {
+        const d = Math.ceil((new Date(item.date + 'T09:00:00') - now) / (1000 * 60 * 60 * 24));
+        const label = d > 0 ? `${d}d left` : d === 0 ? 'Today' : 'Passed';
+        return `
+          <div class="exam-pill">
+            <div class="exam-pill-left">
+              <span>${escapeHtml(item.name)}</span>
+              <span class="exam-days-badge">${label}</span>
+            </div>
+            <button class="icon-del" type="button" title="Remove" onclick="deleteExam('${item.id}')">&times;</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    setInterval(renderExams, 1000);
+    renderExams();
+
+    // 3. Daily Tasks Logic (localStorage)
+    const TASKS_KEY = 'revise.tasks.v1';
+    let tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+    const taskSummary = document.getElementById('taskSummary');
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+    const clearDoneBtn = document.getElementById('clearDoneBtn');
+
+    taskForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = taskInput.value.trim();
+      if (!text) return;
+      tasks.unshift({ id: Date.now().toString(), text, done: false });
+      taskInput.value = '';
+      saveTasks();
+    });
+
+    clearDoneBtn.addEventListener('click', () => {
+      tasks = tasks.filter(t => !t.done);
+      saveTasks();
+    });
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+    }
+
+    function saveTasks() {
+      localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const total = tasks.length;
+      const doneCount = tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+      clearDoneBtn.style.display = doneCount > 0 ? 'inline-flex' : 'none';
+
+      if (!total) {
+        taskSummary.textContent = 'No tasks yet. Add your first one below.';
+        taskList.innerHTML = `<div class="empty-state">Plan a chapter, past paper, or flashcard session for today.</div>`;
+        return;
+      }
+
+      taskSummary.textContent = `${doneCount} of ${total} completed`;
+      taskList.innerHTML = tasks.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <label class="task-left">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+            <span class="task-text">${escapeHtml(t.text)}</span>
+          </label>
+          <button class="icon-del" type="button" title="Delete" onclick="deleteTask('${t.id}')">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    renderTasks();
+
+    // 4. Load official-notes.json for Live Counts & Global Search
+    let allOfficialNotes = [];
+    const globalSearch = document.getElementById('globalSearch');
+    const searchResults = document.getElementById('searchResults');
+
+    fetch('./official-notes.json')
+      .then(res => res.ok ? res.json() : [])
+      .then(data => {
+        if (!Array.isArray(data)) return;
+        allOfficialNotes = data;
+
+        const counts = data.reduce((acc, item) => {
+          if (item.subject) acc[item.subject] = (acc[item.subject] || 0) + 1;
+          return acc;
+        }, {});
+
+        ['Chemistry', 'Biology', 'Physics', 'Mathematics'].forEach(subj => {
+          const el = document.getElementById('count-' + subj);
+          if (!el) return;
+          const n = counts[subj] || 0;
+          if (n > 0) {
+            el.textContent = `${n} official ${n === 1 ? 'note' : 'notes'} ready`;
+          } else if (subj === 'Chemistry' || subj === 'Biology') {
+            el.textContent = 'Ready for notes';
+          }
+        });
+      })
+      .catch(() => {});
+
+    globalSearch.addEventListener('input', () => {
+      const q = globalSearch.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.remove('open');
+        searchResults.innerHTML = '';
+        return;
+      }
+
+      const matches = allOfficialNotes.filter(n =>
+        (n.title || '').toLowerCase().includes(q) ||
+        (n.topic || '').toLowerCase().includes(q) ||
+        (n.subject || '').toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="search-item"><span class="search-item-meta">No matching notes found for "${escapeHtml(q)}"</span></div>`;
+        searchResults.classList.add('open');
+        return;
+      }
+
+      searchResults.innerHTML = matches.map(n => {
+        const viewerUrl = `note-viewer.html?file=${encodeURIComponent(n.file_url)}&title=${encodeURIComponent(n.title || n.topic)}`;
+        return `
+          <a href="${viewerUrl}" target="_blank" rel="noopener" class="search-item">
+            <div>
+              <div class="search-item-title">${escapeHtml(n.title || n.topic)}</div>
+              <div class="search-item-meta">${escapeHtml(n.topic || '')}</div>
+            </div>
+            <span class="search-tag">${escapeHtml(n.subject || 'Note')}</span>
+          </a>
+        `;
+      }).join('');
+      searchResults.classList.add('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrap')) {
+        searchResults.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        globalSearch.focus();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+  </script>
 </body>
 </html>
