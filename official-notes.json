@@ -190,5 +190,117 @@
     "topic": "AS.22 Analytical Techniques",
     "title": "Analytical Techniques Notes",
     "file_url": "chem-notes/Topic22_Analytical_Techniques.pdf"
+  },
+  {
+    "id": "chem-a2-23-chemical-energetics-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.23 Chemical Energetics",
+    "title": "Chemical Energetics Notes",
+    "file_url": "chem-notes/Topic23_Chemical_Energetics_A2.pdf"
+  },
+  {
+    "id": "chem-a2-24-electrochemistry-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.24 Electrochemistry",
+    "title": "Electrochemistry Notes",
+    "file_url": "chem-notes/Topic24_Electrochemistry_A2.pdf"
+  },
+  {
+    "id": "chem-a2-25-equilibria-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.25 Equilibria",
+    "title": "Equilibria Notes",
+    "file_url": "chem-notes/Topic25_Equilibria_A2.pdf"
+  },
+  {
+    "id": "chem-a2-26-reaction-kinetics-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.26 Reaction Kinetics",
+    "title": "Reaction Kinetics Notes",
+    "file_url": "chem-notes/Topic26_Reaction_Kinetics_A2.pdf"
+  },
+  {
+    "id": "chem-a2-27-group-2-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.27 Group 2",
+    "title": "Group 2 Notes",
+    "file_url": "chem-notes/Topic27_Group2_A2.pdf"
+  },
+  {
+    "id": "chem-a2-28-transition-elements-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.28 Transition Elements",
+    "title": "Transition Elements Notes",
+    "file_url": "chem-notes/Topic28_Transition_Elements_A2.pdf"
+  },
+  {
+    "id": "chem-a2-29-an-introduction-to-a-level-organic-chemistry-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.29 An Introduction to A Level Organic Chemistry",
+    "title": "An Introduction to A Level Organic Chemistry Notes",
+    "file_url": "chem-notes/Topic29_Intro_to_A_Level_Organic_Chemistry.pdf"
+  },
+  {
+    "id": "chem-a2-30-hydrocarbons-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.30 Hydrocarbons",
+    "title": "Hydrocarbons Notes",
+    "file_url": "chem-notes/Topic30_Hydrocarbons_Arenes_A2.pdf"
+  },
+  {
+    "id": "chem-a2-31-halogen-compounds-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.31 Halogen Compounds",
+    "title": "Halogen Compounds Notes",
+    "file_url": "chem-notes/Topic31_Halogen_Compounds_A2.pdf"
+  },
+  {
+    "id": "chem-a2-32-hydroxy-compounds-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.32 Hydroxy Compounds",
+    "title": "Hydroxy Compounds Notes",
+    "file_url": "chem-notes/Topic32_Hydroxy_Compounds_A2.pdf"
+  },
+  {
+    "id": "chem-a2-33-carboxylic-acids-and-derivatives-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.33 Carboxylic Acids and Derivatives",
+    "title": "Carboxylic Acids and Derivatives Notes",
+    "file_url": "chem-notes/Topic33_Carboxylic_Acids_and_Derivatives_A2.pdf"
+  },
+  {
+    "id": "chem-a2-34-nitrogen-compounds-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.34 Nitrogen Compounds",
+    "title": "Nitrogen Compounds Notes",
+    "file_url": "chem-notes/Topic34_Nitrogen_Compounds_A2.pdf"
+  },
+  {
+    "id": "chem-a2-35-polymerisation-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.35 Polymerisation",
+    "title": "Polymerisation Notes",
+    "file_url": "chem-notes/Topic35_Polymerisation_A2.pdf"
+  },
+  {
+    "id": "chem-a2-36-organic-synthesis-1",
+    "subject": "Chemistry",
+    "level": "A2",
+    "topic": "A2.36 Organic Synthesis",
+    "title": "Organic Synthesis Notes",
+    "file_url": "chem-notes/Topic36_Organic_Synthesis_A2.pdf"
   }
 ]
