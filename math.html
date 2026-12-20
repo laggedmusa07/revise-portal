@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0a0c10" />
 <title>Mathematics Notes — ReviPedia.</title>
-<meta name="description" content="Cambridge 9709 Mathematics notes across Pure 1, Pure 3, Mechanics, Statistics 1, and Statistics 2 on ReviPedia." />
+<meta name="description" content="Cambridge 9709 Mathematics chapter notes on ReviPedia.: official revision notes plus your own personal notes, saved in your browser." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311141c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -98,17 +98,49 @@
       </button>
     </div>
     <p class="mt-4 max-w-2xl text-muted leading-relaxed text-pretty">
-      Browse all five Cambridge 9709 sections—Pure 1, Pure 3, Mechanics, Statistics 1, and Statistics 2—and read official notes alongside your personal notes saved in this browser.
+      Choose a section, open a chapter, and read the official notes alongside your own. Personal notes stay saved in this browser.
     </p>
   </section>
 
-  <!-- Quick jump bar across the 5 sections -->
-  <nav aria-label="Jump to section" class="mt-8 rise" style="animation-delay:.06s">
-    <div id="sectionJumpBar" class="flex flex-wrap gap-2"></div>
-  </nav>
+  <!-- 5-Section selector -->
+  <section class="mt-8 rise" style="animation-delay:.06s" aria-label="Choose section">
+    <div role="tablist" aria-label="Mathematics Sections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <button role="tab" id="tab-P1" data-level="P1" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Section 1 · Paper 1</span>
+        <span class="mt-1 font-display text-lg md:text-xl font-bold">Pure 1</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-P3" data-level="P3" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Section 2 · Paper 3</span>
+        <span class="mt-1 font-display text-lg md:text-xl font-bold">Pure 3</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-M1" data-level="M1" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Section 3 · Paper 4</span>
+        <span class="mt-1 font-display text-lg md:text-xl font-bold">Mechanics</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-S1" data-level="S1" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Section 4 · Paper 5</span>
+        <span class="mt-1 font-display text-lg md:text-xl font-bold">Statistics 1</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+      <button role="tab" id="tab-S2" data-level="S2" aria-controls="chapterList" class="level-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50">
+        <span class="font-mono text-xs uppercase tracking-widest">Section 5 · Paper 6</span>
+        <span class="mt-1 font-display text-lg md:text-xl font-bold">Statistics 2</span>
+        <span class="level-count mt-1 text-xs"></span>
+      </button>
+    </div>
+  </section>
 
-  <!-- 5 Distinct Syllabus Sections -->
-  <div id="sectionsContainer" class="mt-10 flex flex-col gap-12"></div>
+  <!-- Chapters -->
+  <section class="mt-10" aria-labelledby="chaptersHeading">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="chaptersHeading" class="font-display text-lg font-bold">Chapters</h2>
+      <button id="toggleAll" class="rounded-lg px-2.5 py-1 text-sm text-muted hover:text-fg hover:bg-white/5 transition">Expand all</button>
+    </div>
+    <div id="chapterList" role="tabpanel" class="mt-4 flex flex-col gap-3"></div>
+  </section>
 </main>
 
 <!-- Add Note modal -->
@@ -140,7 +172,7 @@
       <input id="noteTitle" maxlength="80" placeholder="e.g. Chain rule &amp; integration tricks" class="rounded-xl border border-line bg-ink px-3 py-2 text-sm placeholder:text-dim focus:border-hi focus:outline-none" />
     </div>
     <div class="flex flex-col gap-1.5">
-      <label for="noteChapter" class="text-sm font-medium">Topic</label>
+      <label for="noteChapter" class="text-sm font-medium">Chapter</label>
       <select id="noteChapter" required class="rounded-xl border border-line bg-ink px-3 py-2 text-sm focus:border-hi focus:outline-none"></select>
     </div>
     <div id="typePanel" role="tabpanel" aria-labelledby="modeType" class="flex flex-col gap-1.5">
@@ -182,75 +214,60 @@
 <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-20 right-5 z-50 rounded-xl border border-lineStrong bg-panel px-4 py-2 text-sm opacity-0 transition-opacity duration-300"></div>
 
 <script>
-const SECTIONS = [
-  {
-    key: 'P1',
-    name: 'Pure 1',
-    paper: 'Paper 1 · Pure Mathematics 1',
-    topics: [
-      { id: 'p1-quadratics',      title: 'Quadratics' },
-      { id: 'p1-functions',       title: 'Functions' },
-      { id: 'p1-coord-geom',      title: 'Coordinate Geometry' },
-      { id: 'p1-circular',        title: 'Circular Measure' },
-      { id: 'p1-trigonometry',    title: 'Trigonometry' },
-      { id: 'p1-series',          title: 'Series' },
-      { id: 'p1-differentiation', title: 'Differentiation' },
-      { id: 'p1-integration',     title: 'Integration' },
-    ],
-  },
-  {
-    key: 'P3',
-    name: 'Pure 3',
-    paper: 'Paper 3 · Pure Mathematics 3',
-    topics: [
-      { id: 'p3-algebra',         title: 'Algebra' },
-      { id: 'p3-log-exp',         title: 'Logarithmic and Exponential Functions' },
-      { id: 'p3-trigonometry',    title: 'Trigonometry' },
-      { id: 'p3-differentiation', title: 'Differentiation' },
-      { id: 'p3-integration',     title: 'Integration' },
-      { id: 'p3-numerical',       title: 'Numerical Solution of Equations' },
-      { id: 'p3-vectors',         title: 'Vectors' },
-      { id: 'p3-diff-eq',         title: 'Differential Equations' },
-      { id: 'p3-complex',         title: 'Complex Numbers' },
-    ],
-  },
-  {
-    key: 'M1',
-    name: 'Mechanics',
-    paper: 'Paper 4 · Mechanics',
-    topics: [
-      { id: 'm1-forces',          title: 'Forces and Equilibrium' },
-      { id: 'm1-kinematics',      title: 'Kinematics of Motion in a Straight Line' },
-      { id: 'm1-momentum',        title: 'Momentum' },
-      { id: 'm1-newtons-laws',    title: "Newton's Laws of Motion" },
-      { id: 'm1-energy-work',     title: 'Energy, Work and Power' },
-    ],
-  },
-  {
-    key: 'S1',
-    name: 'Statistics 1',
-    paper: 'Paper 5 · Probability & Statistics 1',
-    topics: [
-      { id: 's1-data-rep',        title: 'Representation of Data' },
-      { id: 's1-permutations',    title: 'Permutations and Combinations' },
-      { id: 's1-probability',     title: 'Probability' },
-      { id: 's1-discrete-rv',     title: 'Discrete Random Variables' },
-      { id: 's1-normal',          title: 'The Normal Distribution' },
-    ],
-  },
-  {
-    key: 'S2',
-    name: 'Statistics 2',
-    paper: 'Paper 6 · Probability & Statistics 2',
-    topics: [
-      { id: 's2-poisson',         title: 'The Poisson Distribution' },
-      { id: 's2-linear-comb',     title: 'Linear Combinations of Random Variables' },
-      { id: 's2-continuous-rv',   title: 'Continuous Random Variables' },
-      { id: 's2-sampling',        title: 'Sampling and Estimation' },
-      { id: 's2-hypothesis',      title: 'Hypothesis Tests' },
-    ],
-  },
-];
+const SECTION_ORDER = ['P1', 'P3', 'M1', 'S1', 'S2'];
+
+const SECTION_META = {
+  P1: { label: 'Pure 1',       paper: 'Paper 1' },
+  P3: { label: 'Pure 3',       paper: 'Paper 3' },
+  M1: { label: 'Mechanics',    paper: 'Paper 4' },
+  S1: { label: 'Statistics 1', paper: 'Paper 5' },
+  S2: { label: 'Statistics 2', paper: 'Paper 6' },
+};
+
+const CHAPTERS = {
+  P1: [
+    { id: 'p1-quadratics',      title: 'P1 · Quadratics' },
+    { id: 'p1-functions',       title: 'P1 · Functions' },
+    { id: 'p1-coord-geom',      title: 'P1 · Coordinate Geometry' },
+    { id: 'p1-circular',        title: 'P1 · Circular Measure' },
+    { id: 'p1-trig',            title: 'P1 · Trigonometry' },
+    { id: 'p1-series',          title: 'P1 · Series' },
+    { id: 'p1-differentiation', title: 'P1 · Differentiation' },
+    { id: 'p1-integration',     title: 'P1 · Integration' },
+  ],
+  P3: [
+    { id: 'p3-algebra',         title: 'P3 · Algebra' },
+    { id: 'p3-log-exp',         title: 'P3 · Logarithmic and Exponential Functions' },
+    { id: 'p3-trig',            title: 'P3 · Trigonometry' },
+    { id: 'p3-differentiation', title: 'P3 · Differentiation' },
+    { id: 'p3-integration',     title: 'P3 · Integration' },
+    { id: 'p3-numerical',       title: 'P3 · Numerical Solution of Equations' },
+    { id: 'p3-vectors',         title: 'P3 · Vectors' },
+    { id: 'p3-diff-eq',         title: 'P3 · Differential Equations' },
+    { id: 'p3-complex',         title: 'P3 · Complex Numbers' },
+  ],
+  M1: [
+    { id: 'm1-forces',          title: 'M1 · Forces and Equilibrium' },
+    { id: 'm1-kinematics',      title: 'M1 · Kinematics of Motion in a Straight Line' },
+    { id: 'm1-momentum',        title: 'M1 · Momentum' },
+    { id: 'm1-newtons-laws',    title: "M1 · Newton's Laws of Motion" },
+    { id: 'm1-energy-work',     title: 'M1 · Energy, Work and Power' },
+  ],
+  S1: [
+    { id: 's1-data-rep',        title: 'S1 · Representation of Data' },
+    { id: 's1-permutations',    title: 'S1 · Permutations and Combinations' },
+    { id: 's1-probability',     title: 'S1 · Probability' },
+    { id: 's1-discrete-rv',     title: 'S1 · Discrete Random Variables' },
+    { id: 's1-normal',          title: 'S1 · The Normal Distribution' },
+  ],
+  S2: [
+    { id: 's2-poisson',         title: 'S2 · The Poisson Distribution' },
+    { id: 's2-linear-comb',     title: 'S2 · Linear Combinations of Random Variables' },
+    { id: 's2-continuous-rv',   title: 'S2 · Continuous Random Variables' },
+    { id: 's2-sampling',        title: 'S2 · Sampling and Estimation' },
+    { id: 's2-hypothesis',      title: 'S2 · Hypothesis Tests' },
+  ],
+};
 
 const STATIC_ADMIN_NOTES = [];
 let ADMIN_NOTES = [...STATIC_ADMIN_NOTES];
@@ -267,6 +284,7 @@ function getVisitorId() {
   } catch { return 'anonymous'; }
 }
 const NOTES_KEY = `revipedia.math.notes.${getVisitorId()}`;
+const LEVEL_KEY = 'revipedia.math.section';
 
 const DB_NAME = 'ReviPediaMathDB';
 const FILE_STORE = 'files';
@@ -325,60 +343,61 @@ const fmtSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0
 const fileExt = (name) => (name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE');
 
 let myNotes = loadMyNotes();
-const openTopics = new Set([SECTIONS[0].topics[0].id]);
+let level = (() => {
+  const fromHash = location.hash.replace('#', '').toUpperCase();
+  if (SECTION_ORDER.includes(fromHash)) return fromHash;
+  try {
+    const s = localStorage.getItem(LEVEL_KEY);
+    if (SECTION_ORDER.includes(s)) return s;
+  } catch {}
+  return 'P1';
+})();
+const openChapters = new Set();
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-function allTopics() {
-  return SECTIONS.flatMap((sec) =>
-    sec.topics.map((t, idx) => ({
-      ...t,
-      sectionKey: sec.key,
-      sectionName: sec.name,
-      code: `${sec.key}.${String(idx + 1).padStart(2, '0')}`,
-      fullTitle: `${sec.name} · ${t.title}`,
-    }))
+const allChapters = () =>
+  SECTION_ORDER.flatMap((lv) =>
+    CHAPTERS[lv].map((c, idx) => ({ ...c, level: lv, code: `${lv}.${String(idx + 1).padStart(2, '0')}` }))
   );
-}
-
-const topicById = (id) => allTopics().find((t) => t.id === id);
+const chapterById = (id) => allChapters().find((c) => c.id === id);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function normalizeTopicKey(raw) {
   return String(raw || '')
     .toLowerCase()
-    .replace(/\b(pure|mechanics|statistics|stats|paper|level)\b/g, ' ')
+    .replace(/\b(pure|mechanics|statistics|stats|paper|level|year\s*1|year\s*2)\b/g, ' ')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
 
-function resolveTopicFromInput(rawTopic, rawSection) {
-  const topics = allTopics();
+function resolveChapterFromTopic(rawTopic, rawSection) {
+  const chapters = allChapters();
   const raw = String(rawTopic || '').trim();
   if (!raw) return null;
 
-  const direct = topics.find((t) => t.id.toLowerCase() === raw.toLowerCase());
+  const direct = chapters.find((c) => c.id.toLowerCase() === raw.toLowerCase());
   if (direct) return direct;
 
   const normalizedInput = normalizeTopicKey(raw);
-  const secHint = String(rawSection || '').trim().toUpperCase();
-  const preferredSection =
-    ['P1', 'P3', 'M1', 'S1', 'S2'].includes(secHint) ? secHint :
-    /\bp1\b|pure\s*1/i.test(raw) ? 'P1' :
-    /\bp3\b|pure\s*3/i.test(raw) ? 'P3' :
-    /\bm1\b|mech/i.test(raw) ? 'M1' :
-    /\bs1\b|stat.*1/i.test(raw) ? 'S1' :
-    /\bs2\b|stat.*2/i.test(raw) ? 'S2' : null;
+  const secUpper = String(rawSection || '').trim().toUpperCase();
+  const preferredSection = SECTION_ORDER.includes(secUpper)
+    ? secUpper
+    : /\bp1\b|pure\s*1/i.test(raw) ? 'P1'
+    : /\bp3\b|pure\s*3/i.test(raw) ? 'P3'
+    : /\bm1\b|mech/i.test(raw) ? 'M1'
+    : /\bs1\b|stat.*1/i.test(raw) ? 'S1'
+    : /\bs2\b|stat.*2/i.test(raw) ? 'S2'
+    : null;
 
   const candidates = preferredSection
-    ? topics.filter((t) => t.sectionKey === preferredSection)
-    : topics;
+    ? chapters.filter((c) => c.level === preferredSection)
+    : chapters;
 
-  for (const tp of candidates) {
-    const titleNorm = normalizeTopicKey(tp.title);
-    const idNorm = normalizeTopicKey(tp.id);
-    const codeNorm = normalizeTopicKey(tp.code);
+  for (const ch of candidates) {
+    const titleNorm = normalizeTopicKey(ch.title);
+    const idNorm = normalizeTopicKey(ch.id);
+    const codeNorm = normalizeTopicKey(ch.code);
     if (
       normalizedInput === titleNorm ||
       normalizedInput === idNorm ||
@@ -386,12 +405,12 @@ function resolveTopicFromInput(rawTopic, rawSection) {
       normalizedInput.includes(titleNorm) ||
       titleNorm.includes(normalizedInput)
     ) {
-      return tp;
+      return ch;
     }
   }
 
-  return topics.find((t) => {
-    const titleNorm = normalizeTopicKey(t.title);
+  return chapters.find((c) => {
+    const titleNorm = normalizeTopicKey(c.title);
     return normalizedInput && (normalizedInput.includes(titleNorm) || titleNorm.includes(normalizedInput));
   }) || null;
 }
@@ -440,16 +459,16 @@ async function downloadNote(note, source) {
       return toast('Could not read this file');
     }
   }
-  const tp = topicById(note.chapter);
+  const ch = chapterById(note.chapter);
   const header = [
     note.title,
-    `Mathematics · ${tp ? tp.sectionName + ' · ' + tp.title : ''}`,
+    `Mathematics · ${ch ? SECTION_META[ch.level].label + ' · ' + ch.title : ''}`,
     source === 'admin' ? 'Official note — ReviPedia.' : `Personal note — saved ${new Date(note.createdAt).toLocaleString()}`,
     '─'.repeat(40),
     '',
   ].join('\n');
   const blob = new Blob([header + (note.content || '') + '\n'], { type: 'text/plain;charset=utf-8' });
-  triggerDownload(blob, `mathematics-${slug(tp ? tp.fullTitle : 'note')}-${slug(note.title) || 'note'}.txt`);
+  triggerDownload(blob, `mathematics-${slug(ch ? ch.title : 'note')}-${slug(note.title) || 'note'}.txt`);
 }
 
 const icons = {
@@ -535,101 +554,96 @@ async function hydrateFilePreviews() {
   }
 }
 
-function renderJumpBar() {
-  $('sectionJumpBar').innerHTML = SECTIONS.map((sec) => `
-    <a href="#section-${sec.key.toLowerCase()}" class="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-3.5 py-2 text-xs font-medium text-muted hover:border-hi hover:text-fg transition">
-      <span class="font-mono text-hi">${sec.key}</span>
-      <span>${esc(sec.name)}</span>
-      <span class="text-dim">(${sec.topics.length})</span>
-    </a>
-  `).join('');
+function renderLevelTabs() {
+  document.querySelectorAll('.level-tab').forEach((btn) => {
+    const lv = btn.dataset.level;
+    const active = lv === level;
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
+    btn.className = `level-tab flex flex-col items-start rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/50 ${active ? 'border-hi bg-hi/15 text-fg shadow-[0_0_0_1px_rgba(251,113,133,0.25)]' : 'border-line bg-panel text-fg hover:border-lineStrong hover:bg-elevated'}`;
+    const adminCount = ADMIN_NOTES.filter((n) => n.level === lv).length;
+    const myCount = myNotes.filter((n) => chapterById(n.chapter)?.level === lv).length;
+    const countEl = btn.querySelector('.level-count');
+    countEl.textContent = `${CHAPTERS[lv].length} chapters · ${adminCount + myCount} notes`;
+    countEl.className = `level-count mt-1 text-xs ${active ? 'text-hi/90' : 'text-muted'}`;
+    btn.querySelector('.font-mono').className = `font-mono text-xs uppercase tracking-widest ${active ? 'text-hi' : 'text-dim'}`;
+  });
 }
 
-function renderSections() {
-  $('sectionsContainer').innerHTML = SECTIONS.map((sec, sIdx) => {
-    const allOpen = sec.topics.every((t) => openTopics.has(t.id));
+function renderChapters() {
+  const chapters = CHAPTERS[level];
+  $('chaptersHeading').textContent = `${SECTION_META[level].label} Chapters`;
+  $('chapterList').setAttribute('aria-labelledby', `tab-${level}`);
+  $('chapterList').innerHTML = chapters.map((ch, i) => {
+    const admin = ADMIN_NOTES.filter((n) => n.chapter === ch.id);
+    const mine = myNotes.filter((n) => n.chapter === ch.id).sort((a, b) => b.createdAt - a.createdAt);
+    const open = openChapters.has(ch.id);
     return `
-    <section id="section-${sec.key.toLowerCase()}" aria-labelledby="heading-${sec.key}" class="rise" style="animation-delay:${sIdx * 0.04}s">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-hi">${esc(sec.paper)}</span>
-          <h2 id="heading-${sec.key}" class="mt-0.5 font-display text-2xl font-bold tracking-tight">${esc(sec.name)}</h2>
-        </div>
-        <button type="button" data-toggle-section="${sec.key}" class="rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs text-muted hover:border-hi hover:text-fg transition">
-          ${allOpen ? 'Collapse all' : 'Expand all'}
-        </button>
-      </div>
+    <details class="rise rounded-2xl border border-line bg-panel transition open:border-hi/40" data-chapter="${ch.id}" ${open ? 'open' : ''} style="animation-delay:${i * 0.025}s">
+      <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 hover:bg-white/[0.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
+        <span class="font-mono text-sm font-semibold text-hi">${level}.${String(i + 1).padStart(2, '0')}</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(ch.title)}</span>
+          <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
+        </span>
+        <svg class="chev shrink-0 text-muted transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
 
-      <div class="mt-4 flex flex-col gap-3">
-        ${sec.topics.map((tp, tIdx) => {
-          const code = `${sec.key}.${String(tIdx + 1).padStart(2, '0')}`;
-          const admin = ADMIN_NOTES.filter((n) => n.chapter === tp.id);
-          const mine = myNotes.filter((n) => n.chapter === tp.id).sort((a, b) => b.createdAt - a.createdAt);
-          const isOpen = openTopics.has(tp.id);
-          return `
-          <details class="rounded-2xl border border-line bg-panel transition open:border-hi/40" data-chapter="${tp.id}" ${isOpen ? 'open' : ''}>
-            <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 hover:bg-white/[0.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-hi/40">
-              <span class="font-mono text-sm font-semibold text-hi">${code}</span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-base md:text-lg font-semibold leading-snug text-balance">${esc(tp.title)}</span>
-                <span class="block text-xs text-muted">${admin.length} official · ${mine.length} mine</span>
-              </span>
-              <svg class="chev shrink-0 text-muted transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
+      <div class="grid gap-6 border-t border-line px-5 py-5 md:grid-cols-2">
+        <section aria-label="Official notes for ${esc(ch.title)}">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-semibold">Official Notes</h3>
+            <span class="inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
+          </div>
+          ${admin.length
+            ? `<ul class="mt-3 flex flex-col gap-2">${admin.map((n) => noteItem(n, 'admin')).join('')}</ul>`
+            : `<p class="mt-3 rounded-xl border border-dashed border-line px-4 py-5 text-sm text-muted">Official notes for this chapter are coming soon.</p>`}
+        </section>
 
-            <div class="grid gap-6 border-t border-line px-5 py-5 md:grid-cols-2">
-              <section aria-label="Official notes for ${esc(tp.title)}">
-                <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-semibold">Official Notes</h3>
-                  <span class="inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-2 py-0.5 text-[11px] text-muted">${icons.lock} Admin</span>
-                </div>
-                ${admin.length
-                  ? `<ul class="mt-3 flex flex-col gap-2">${admin.map((n) => noteItem(n, 'admin')).join('')}</ul>`
-                  : `<p class="mt-3 rounded-xl border border-dashed border-line px-4 py-5 text-sm text-muted">Official notes for this topic are coming soon.</p>`}
-              </section>
-
-              <section aria-label="My notes for ${esc(tp.title)}">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <h3 class="text-sm font-semibold">My Notes</h3>
-                    <span class="rounded-full border border-hi/40 bg-hi/10 px-2 py-0.5 text-[11px] text-hi">Personal</span>
-                  </div>
-                </div>
-                <div class="mt-3 grid grid-cols-2 gap-2">
-                  <button data-add-to="${tp.id}" data-mode="type" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.pen} Type a note</button>
-                  <button data-add-to="${tp.id}" data-mode="file" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.upload} Upload a file</button>
-                </div>
-                ${mine.length
-                  ? `<ul class="mt-3 flex flex-col gap-2">${mine.map((n) => noteItem(n, 'mine')).join('')}</ul>`
-                  : `<p class="mt-3 rounded-xl border border-dashed border-line px-4 py-5 text-sm text-muted">No personal notes yet. Type one or upload your own file.</p>`}
-              </section>
+        <section aria-label="My notes for ${esc(ch.title)}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-semibold">My Notes</h3>
+              <span class="rounded-full border border-hi/40 bg-hi/10 px-2 py-0.5 text-[11px] text-hi">Personal</span>
             </div>
-          </details>`;
-        }).join('')}
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <button data-add-to="${ch.id}" data-mode="type" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.pen} Type a note</button>
+            <button data-add-to="${ch.id}" data-mode="file" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-2 text-xs hover:border-hi hover:text-hi transition">${icons.upload} Upload a file</button>
+          </div>
+          ${mine.length
+            ? `<ul class="mt-3 flex flex-col gap-2">${mine.map((n) => noteItem(n, 'mine')).join('')}</ul>`
+            : `<p class="mt-3 rounded-xl border border-dashed border-line px-4 py-5 text-sm text-muted">No personal notes yet. Type one or upload your own file.</p>`}
+        </section>
       </div>
-    </section>`;
+    </details>`;
   }).join('');
-
+  updateToggleAll();
   hydrateFilePreviews();
 }
 
+function updateToggleAll() {
+  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
+  $('toggleAll').textContent = all ? 'Collapse all' : 'Expand all';
+}
+
 function render() {
-  renderJumpBar();
-  renderSections();
+  renderLevelTabs();
+  renderChapters();
 }
 
 window.setOfficialAdminNotes = function setOfficialAdminNotes(rows) {
   const mapped = (Array.isArray(rows) ? rows : [])
     .map((row, idx) => {
-      const matchedTopic = resolveTopicFromInput(row.topic, row.section || row.level);
-      if (!matchedTopic) return null;
+      const matchedChapter = resolveChapterFromTopic(row.topic, row.section || row.level);
+      if (!matchedChapter) return null;
       const fileUrl = row.file_url || '';
       const pdfUrl = row.pdf_url || '';
       return {
         id: row.id || `json-${idx}-${Date.now()}`,
         kind: fileUrl || pdfUrl ? 'file' : 'text',
-        section: matchedTopic.sectionKey,
-        chapter: matchedTopic.id,
+        level: matchedChapter.level,
+        chapter: matchedChapter.id,
         title: row.title || 'Untitled Note',
         content: row.content || '',
         fileUrl,
@@ -643,18 +657,43 @@ window.setOfficialAdminNotes = function setOfficialAdminNotes(rows) {
   render();
 };
 
-$('sectionsContainer').addEventListener('click', (ev) => {
-  const toggleBtn = ev.target.closest('[data-toggle-section]');
-  if (toggleBtn) {
-    const secKey = toggleBtn.dataset.toggleSection;
-    const sec = SECTIONS.find((s) => s.key === secKey);
-    if (!sec) return;
-    const allOpen = sec.topics.every((t) => openTopics.has(t.id));
-    sec.topics.forEach((t) => (allOpen ? openTopics.delete(t.id) : openTopics.add(t.id)));
-    renderSections();
-    return;
-  }
+function setLevel(next) {
+  if (!SECTION_ORDER.includes(next) || next === level) return;
+  level = next;
+  try { localStorage.setItem(LEVEL_KEY, level); } catch {}
+  history.replaceState(null, '', '#' + level.toLowerCase());
+  render();
+}
 
+document.querySelectorAll('.level-tab').forEach((btn, idx, arr) => {
+  btn.addEventListener('click', () => setLevel(btn.dataset.level));
+  btn.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+      ev.preventDefault();
+      const delta = ev.key === 'ArrowRight' ? 1 : -1;
+      const nextIdx = (idx + delta + arr.length) % arr.length;
+      const nextKey = arr[nextIdx].dataset.level;
+      setLevel(nextKey);
+      $(`tab-${nextKey}`).focus();
+    }
+  });
+});
+
+$('toggleAll').addEventListener('click', () => {
+  const all = CHAPTERS[level].every((c) => openChapters.has(c.id));
+  CHAPTERS[level].forEach((c) => (all ? openChapters.delete(c.id) : openChapters.add(c.id)));
+  renderChapters();
+});
+
+$('chapterList').addEventListener('toggle', (ev) => {
+  const el = ev.target;
+  if (!el.dataset || !el.dataset.chapter) return;
+  el.open ? openChapters.add(el.dataset.chapter) : openChapters.delete(el.dataset.chapter);
+  updateToggleAll();
+}, true);
+
+let pendingDelete = null;
+$('chapterList').addEventListener('click', (ev) => {
   const dl = ev.target.closest('[data-download]');
   if (dl) {
     const source = dl.dataset.source;
@@ -663,7 +702,6 @@ $('sectionsContainer').addEventListener('click', (ev) => {
     if (note) downloadNote(note, source);
     return;
   }
-
   const del = ev.target.closest('[data-delete]');
   if (del) {
     const note = myNotes.find((n) => n.id === del.dataset.delete);
@@ -673,25 +711,10 @@ $('sectionsContainer').addEventListener('click', (ev) => {
     $('confirmDialog').showModal();
     return;
   }
-
   const add = ev.target.closest('[data-add-to]');
   if (add) openNoteDialog(add.dataset.addTo, add.dataset.mode);
 });
 
-$('sectionsContainer').addEventListener('toggle', (ev) => {
-  const el = ev.target;
-  if (!el.dataset || !el.dataset.chapter) return;
-  el.open ? openTopics.add(el.dataset.chapter) : openTopics.delete(el.dataset.chapter);
-  const sec = SECTIONS.find((s) => s.topics.some((t) => t.id === el.dataset.chapter));
-  if (sec) {
-    const btn = document.querySelector(`[data-toggle-section="${sec.key}"]`);
-    if (btn) {
-      btn.textContent = sec.topics.every((t) => openTopics.has(t.id)) ? 'Collapse all' : 'Expand all';
-    }
-  }
-}, true);
-
-let pendingDelete = null;
 $('confirmCancel').addEventListener('click', () => $('confirmDialog').close());
 $('confirmOk').addEventListener('click', async () => {
   const idToDelete = pendingDelete;
@@ -707,10 +730,8 @@ $('confirmOk').addEventListener('click', async () => {
 });
 
 const dialog = $('noteDialog');
-$('noteChapter').innerHTML = SECTIONS.map((sec) =>
-  `<optgroup label="${esc(sec.name)} (${sec.key})">${sec.topics.map((t, i) =>
-    `<option value="${t.id}">${sec.key}.${String(i + 1).padStart(2, '0')} · ${esc(t.title)}</option>`
-  ).join('')}</optgroup>`
+$('noteChapter').innerHTML = SECTION_ORDER.map((lv) =>
+  `<optgroup label="${esc(SECTION_META[lv].label)} (${lv})">${CHAPTERS[lv].map((c) => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</optgroup>`
 ).join('');
 
 let noteMode = 'type';
@@ -763,7 +784,7 @@ function openNoteDialog(chapterId, mode) {
   $('noteForm').reset();
   setSelectedFile(null);
   setMode(mode);
-  $('noteChapter').value = chapterId || SECTIONS[0].topics[0].id;
+  $('noteChapter').value = chapterId || CHAPTERS[level][0].id;
   dialog.showModal();
   (noteMode === 'file' ? $('dropZone') : $('noteTitle')).focus();
 }
@@ -778,11 +799,11 @@ $('noteForm').addEventListener('submit', async (ev) => {
   const title = $('noteTitle').value.trim();
   const chapter = $('noteChapter').value;
   const content = $('noteContent').value.trim();
-  const tp = topicById(chapter);
+  const ch = chapterById(chapter);
   const id = 'my-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36));
   let note;
 
-  if (!tp) return showError('Please choose a topic.');
+  if (!ch) return showError('Please choose a chapter.');
   if (noteMode === 'file') {
     if (!selectedFile) return showError('Please choose a file to upload.');
     if (selectedFile.size > MAX_FILE_BYTES) {
@@ -816,12 +837,18 @@ $('noteForm').addEventListener('submit', async (ev) => {
     return showError('Your browser storage is full. Delete some notes and try again.');
   }
   dialog.close();
-  openTopics.add(chapter);
+  openChapters.add(chapter);
+  if (ch.level !== level) {
+    level = ch.level;
+    try { localStorage.setItem(LEVEL_KEY, level); } catch {}
+    history.replaceState(null, '', '#' + level.toLowerCase());
+  }
   render();
   document.querySelector(`[data-chapter="${chapter}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   toast('Note saved');
 });
 
+openChapters.add(CHAPTERS[level][0].id);
 render();
 </script>
 
@@ -854,6 +881,7 @@ render();
 
 <script>
 (() => {
+  const AI_SUBJECT = 'Mathematics';
   const btn = document.getElementById('openGeminiDocked');
 
   btn.addEventListener('click', () => {
