@@ -302,7 +302,7 @@
     "topic": "A2.36 Organic Synthesis",
     "title": "Organic Synthesis Notes",
     "file_url": "chem-notes/Topic36_Organic_Synthesis_A2.pdf"
-  }
+  },
   {
     "id": "chem-a2-37-organic-synthesis-1",
     "subject": "Chemistry",
@@ -310,6 +310,53 @@
     "topic": "A2.36 Organic Synthesis",
     "title": "Organic Synthesis Notes",
     "file_url": ""
+  },
+  {
+    "id": "cs-as-01-information-representation-1",
+    "subject": "Computer Science",
+    "level": "AS",
+    "topic": "AS.01 Information Representation",
+    "title": "Information Representation Notes",
+    "file_url": "cs-notes/AS01_Information_Representation.pdf"
+  },
+  {
+    "id": "cs-as-02-communication-1",
+    "subject": "Computer Science",
+    "level": "AS",
+    "topic": "AS.02 Communication",
+    "title": "Communication Notes",
+    "file_url": "cs-notes/AS02_Communication.pdf"
+  },
+  {
+    "id": "cs-as-03-hardware-1",
+    "subject": "Computer Science",
+    "level": "AS",
+    "topic": "AS.03 Hardware",
+    "title": "Hardware Notes",
+    "file_url": "cs-notes/AS03_Hardware.pdf"
+  },
+  {
+    "id": "cs-as-04-processor-fundamentals-1",
+    "subject": "Computer Science",
+    "level": "AS",
+    "topic": "AS.04 Processor Fundamentals",
+    "title": "Processor Fundamentals Notes",
+    "file_url": "cs-notes/AS04_Processor_Fundamentals.pdf"
+  },
+  {
+    "id": "cs-as-05-system-software-1",
+    "subject": "Computer Science",
+    "level": "AS",
+    "topic": "AS.05 System Software",
+    "title": "System Software Notes",
+    "file_url": "cs-notes/AS05_System_Software.pdf"
+  },
+  {
+    "id": "cs-as-06-security-privacy-and-data-integrity-1",
+    "subject": "Computer Science",
+    "level": "AS",
+    "topic": "AS.06 Security, Privacy and Data Integrity",
+    "title": "Security, Privacy and Data Integrity Notes",
+    "file_url": "cs-notes/AS06_Security_Privacy_and_Data_Integrity.pdf"
   }
-  
 ]
