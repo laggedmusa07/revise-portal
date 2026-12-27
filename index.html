@@ -9,10 +9,8 @@
     "url": "https://revise-portal.vercel.app/"
   }
   </script>
-  <!-- Favicon (point href to the actual file path in your repo, e.g. /favicon.ico or /favicon.svg) -->
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311141c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
   <!-- Open Graph tags for link previews -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://revise-portal.vercel.app/" />
@@ -21,7 +19,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ReviPedia — Cambridge AS &amp; A Level Study Portal</title>
-  <meta name="description" content="Count down to your Cambridge AS & A Level exams, plan daily study tasks, and access structured revision notes." />
+  <meta name="description" content="Count down to your Cambridge AS &amp; A Level exams, plan daily study tasks, and access structured revision notes." />
   <link rel="canonical" href="https://revise-portal.vercel.app/" />
   <meta property="og:site_name" content="ReviPedia" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,14 +121,6 @@
       font-weight: 800;
       font-size: 1.25rem;
       letter-spacing: -0.03em;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
     }
 
     .nav-links {
@@ -782,8 +772,7 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="brand">
-        <span class="brand-dot"></span>
-        <span>ReviPedia.</span>
+        <span>ReviPedia</span>
       </a>
       <nav class="nav-links">
         <a href="#planner" class="nav-link">Planner</a>
@@ -808,7 +797,7 @@
 
         <div class="search-wrap">
           <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#949eb3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#949eb3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
@@ -902,7 +891,7 @@
             </div>
           </div>
           <div class="subject-footer">
-            <span id="count-Chemistry" class="note-count">Loading notes...</span>
+            <span id="count-Chemistry" class="note-count">Ready for notes</span>
             <span class="open-arrow" style="color: var(--chem);">Open notes &rarr;</span>
           </div>
         </a>
@@ -920,7 +909,7 @@
             </div>
           </div>
           <div class="subject-footer">
-            <span id="count-Biology" class="note-count">Loading notes...</span>
+            <span id="count-Biology" class="note-count">Ready for notes</span>
             <span class="open-arrow" style="color: var(--bio);">Open notes &rarr;</span>
           </div>
         </a>
@@ -960,21 +949,22 @@
             <span class="open-arrow" style="color: var(--math);">Open page &rarr;</span>
           </div>
         </a>
+
         <!-- Computer Science -->
         <a href="computer-science.html" class="subject-card" data-accent="cs">
-         <div>
-          <div class="subject-top">
-            <div class="subject-icon icon-cs">Cs</div>
-            <span class="syllabus-badge">Cambridge 9618</span>
-           </div>
-           <div class="subject-body" style="margin-top: 16px;">
-            <h3>Computer Science</h3>
-            <p>Information representation, communication, hardware, algorithms &amp; programming.</p>
-           </div>
+          <div>
+            <div class="subject-top">
+              <div class="subject-icon icon-cs">Cs</div>
+              <span class="syllabus-badge">Cambridge 9618</span>
+            </div>
+            <div class="subject-body" style="margin-top: 16px;">
+              <h3>Computer Science</h3>
+              <p>Information representation, communication, hardware, algorithms &amp; programming.</p>
+            </div>
           </div>
           <div class="subject-footer">
-           <span id="count-Computer Science" class="note-count">Ready for notes</span>
-           <span class="open-arrow" style="color: var(--cs);">Open notes &rarr;</span>
+            <span id="count-Computer Science" class="note-count">Ready for notes</span>
+            <span class="open-arrow" style="color: var(--cs);">Open notes &rarr;</span>
           </div>
         </a>
       </div>
@@ -1154,25 +1144,26 @@
     const globalSearch = document.getElementById('globalSearch');
     const searchResults = document.getElementById('searchResults');
 
-    fetch('./official-notes.json')
+    fetch('./official-notes.json', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : [])
       .then(data => {
         if (!Array.isArray(data)) return;
         allOfficialNotes = data;
 
         const counts = data.reduce((acc, item) => {
-          if (item.subject) acc[item.subject] = (acc[item.subject] || 0) + 1;
+          if (item.subject) {
+            const key = String(item.subject).toLowerCase();
+            acc[key] = (acc[key] || 0) + 1;
+          }
           return acc;
         }, {});
 
         ['Chemistry', 'Biology', 'Physics', 'Mathematics', 'Computer Science'].forEach(subj => {
           const el = document.getElementById('count-' + subj);
           if (!el) return;
-          const n = counts[subj] || 0;
+          const n = counts[subj.toLowerCase()] || 0;
           if (n > 0) {
             el.textContent = `${n} official ${n === 1 ? 'note' : 'notes'} ready`;
-          } else if (subj === 'Chemistry' || subj === 'Biology') {
-            el.textContent = 'Ready for notes';
           }
         });
       })
@@ -1199,11 +1190,12 @@
       }
 
       searchResults.innerHTML = matches.map(n => {
-        const viewerUrl = `note-viewer.html?file=${encodeURIComponent(n.file_url)}&title=${encodeURIComponent(n.title || n.topic)}`;
+        const fileUrl = n.file_url || n.pdf_url || '';
+        const viewerUrl = `note-viewer.html?file=${encodeURIComponent(fileUrl)}&title=${encodeURIComponent(n.title || n.topic || 'Official Note')}`;
         return `
-          <a href="${viewerUrl}" target="_blank" rel="noopener" class="search-item">
+          <a href="${escapeHtml(viewerUrl)}" target="_blank" rel="noopener noreferrer" class="search-item">
             <div>
-              <div class="search-item-title">${escapeHtml(n.title || n.topic)}</div>
+              <div class="search-item-title">${escapeHtml(n.title || n.topic || 'Official Note')}</div>
               <div class="search-item-meta">${escapeHtml(n.topic || '')}</div>
             </div>
             <span class="search-tag">${escapeHtml(n.subject || 'Note')}</span>
